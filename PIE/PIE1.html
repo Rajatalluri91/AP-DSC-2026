@@ -1,1 +1,773 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారతదేశ విద్యా చరిత్ర - సమగ్ర నోట్స్</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --header-grad: linear-gradient(135deg, #1d4ed8, #7c3aed);
+      --badge-bg: rgba(255, 255, 255, 0.18);
 
+      /* Section Accent Colors (Day) */
+      --c1-bg: #eff6ff; --c1-border: #2563eb; --c1-title: #1e40af;
+      --c2-bg: #f5f3ff; --c2-border: #7c3aed; --c2-title: #5b21b6;
+      --c3-bg: #ecfdf5; --c3-border: #059669; --c3-title: #065f46;
+      --c4-bg: #fffbeb; --c4-border: #d97706; --c4-title: #92400e;
+      --c5-bg: #fff1f2; --c5-border: #e11d48; --c5-title: #9f1239;
+      --c6-bg: #ecfeff; --c6-border: #0891b2; --c6-title: #155e75;
+      --c7-bg: #fefce8; --c7-border: #ca8a04; --c7-title: #854d0e;
+      --c8-bg: #f0fdf4; --c8-border: #16a34a; --c8-title: #166534;
+    }
+
+    body.dark-mode {
+      --bg-color: #0b1120;
+      --surface-color: #131c31;
+      --text-color: #f1f5f9;
+      --muted-text: #cbd5e1;
+      --border-color: #26334d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --header-grad: linear-gradient(135deg, #1e3a8a, #4c1d95);
+
+      /* Section Accent Colors (Dark) */
+      --c1-bg: #172554; --c1-border: #60a5fa; --c1-title: #93c5fd;
+      --c2-bg: #2e1065; --c2-border: #a78bfa; --c2-title: #c4b5fd;
+      --c3-bg: #064e3b; --c3-border: #34d399; --c3-title: #6ee7b7;
+      --c4-bg: #451a03; --c4-border: #fbbf24; --c4-title: #fde68a;
+      --c5-bg: #4c0519; --c5-border: #fb7185; --c5-title: #fda4af;
+      --c6-bg: #083344; --c6-border: #22d3ee; --c6-title: #67e8f9;
+      --c7-bg: #422006; --c7-border: #facc15; --c7-title: #fef08a;
+      --c8-bg: #052e16; --c8-border: #4ade80; --c8-title: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mandali', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 50px;
+    }
+
+    /* Top Sticky Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.35s ease;
+    }
+
+    .brand-tag {
+      font-weight: bold;
+      font-size: 19px;
+      color: var(--c1-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Animated Day/Dark Toggle Switch */
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--muted-text);
+    }
+
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 64px;
+      height: 32px;
+    }
+
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      transition: 0.4s;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-size: 14px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #ffffff;
+      transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #312e81, #0f172a);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(32px);
+      background-color: #fde047;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--header-grad);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      border-top: 6px solid var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      color: var(--accent-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .card-header h2 {
+      font-size: 24px;
+      color: var(--accent-title);
+      line-height: 1.3;
+    }
+
+    /* Theme Color Mappings per Section */
+    .sec-1 { --accent-bg: var(--c1-bg); --accent-border: var(--c1-border); --accent-title: var(--c1-title); }
+    .sec-2 { --accent-bg: var(--c2-bg); --accent-border: var(--c2-border); --accent-title: var(--c2-title); }
+    .sec-3 { --accent-bg: var(--c3-bg); --accent-border: var(--c3-border); --accent-title: var(--c3-title); }
+    .sec-4 { --accent-bg: var(--c4-bg); --accent-border: var(--c4-border); --accent-title: var(--c4-title); }
+    .sec-5 { --accent-bg: var(--c5-bg); --accent-border: var(--c5-border); --accent-title: var(--c5-title); }
+    .sec-6 { --accent-bg: var(--c6-bg); --accent-border: var(--c6-border); --accent-title: var(--c6-title); }
+    .sec-7 { --accent-bg: var(--c7-bg); --accent-border: var(--c7-border); --accent-title: var(--c7-title); }
+    .sec-8 { --accent-bg: var(--c8-bg); --accent-border: var(--c8-border); --accent-title: var(--c8-title); }
+
+    /* Lists */
+    ul.styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    ul.styled-list li {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    ul.styled-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-border);
+      font-weight: bold;
+    }
+
+    .highlight-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--accent-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .kw {
+      font-weight: bold;
+      color: var(--accent-title);
+    }
+
+    /* Definitions Grid */
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .def-item {
+      background: var(--accent-bg);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .def-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .def-quote {
+      font-size: 17.5px;
+      margin-bottom: 8px;
+    }
+
+    .def-author {
+      align-self: flex-end;
+      background: var(--surface-color);
+      color: var(--accent-title);
+      border: 1px solid var(--accent-border);
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* Aim Timeline / Badges */
+    .aims-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .aim-card {
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .aim-era {
+      font-weight: bold;
+      color: var(--accent-title);
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* 3-Column Sub-cards (Functions, Types, Poles) */
+    .tri-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .sub-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-color);
+    }
+
+    .sub-card.blue { border-top: 5px solid #2563eb; }
+    .sub-card.green { border-top: 5px solid #059669; }
+    .sub-card.orange { border-top: 5px solid #d97706; }
+
+    .sub-card h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-card.blue h3 { color: var(--c1-title); }
+    .sub-card.green h3 { color: var(--c3-title); }
+    .sub-card.orange h3 { color: var(--c4-title); }
+
+    .sub-desc {
+      font-size: 16px;
+      color: var(--muted-text);
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+
+    ol.num-list {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--accent-bg);
+      color: var(--accent-title);
+      font-size: 18px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note-banner {
+      background: var(--accent-bg);
+      border: 1px dashed var(--accent-border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .card { padding: 18px 16px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar with Day/Dark Toggle -->
+  <div class="top-bar">
+    <div class="brand-tag">📘 విద్యా దృక్పథాలు (PIE) - స్టడీ నోట్స్</div>
+    <div class="theme-switch-wrapper">
+      <span class="theme-label" id="modeText">☀️ Day</span>
+      <label class="theme-switch" aria-label="Toggle Day and Dark Mode">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider">
+          <span>☀️</span>
+          <span>🌙</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <h1>భారతదేశ విద్యా చరిత్ర</h1>
+      <p>విద్య అర్థం • నిర్వచనాలు • స్వభావం • ధ్యేయాలు • విధులు • రకాలు • ధ్రువ ప్రక్రియలు </p>
+      <div class="hero-badges">
+        <span class="badge">AP DSC / TRT ప్రత్యేక నోట్స్</span>
+        <span class="badge">100% పూర్తి సమాచారం</span>
+      </div>
+    </header>
+
+    <!-- 1. భారతదేశ విద్యా చరిత్ర & విద్య అర్థం -->
+    <section class="card sec-1">
+      <div class="card-header">
+        <div class="icon-box">📖</div>
+        <h2>1. భారతదేశ విద్యా చరిత్ర – విద్య అనే పదానికి అర్థం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>భారతదేశ విద్యా చరిత్ర గురించి తెలుసుకునే ముందు <span class="kw">విద్య అనే పదానికి అర్థం, నిర్వచనాలు</span> గురించి తెలుసుకోవడం చాలా అవసరం.</li>
+        <li>విద్యా వ్యవస్థ <span class="kw">సామాజిక వ్యవస్థలో అంతర్భాగం</span>.</li>
+        <li>విద్యా వ్యవస్థలో మార్పులు సామాజిక వ్యవస్థ ప్రయోజనాలకు అనుగుణంగా ఉంటాయి.</li>
+        <li>కావున సామాజిక వ్యవస్థలో కాలానుగుణంగా వచ్చిన మార్పులను తెలుసుకోవడం ద్వారా విద్యా వ్యవస్థలో వచ్చిన మార్పులు కూడా తెలుసుకోవచ్చు.</li>
+        <li>విద్య అనే పదం <span class="kw">'విద్'</span> అనే సంస్కృత ధాతువు నుండి వచ్చింది.</li>
+        <li><span class="kw">'విద్'</span> అనగా అర్థము: <span class="kw">తెలుసుకోవడం, సంభవించడం, కనుగొనడం</span>.</li>
+        <li><span class="kw">జ్ఞానం:</span> అంటే కేవలం సమాచార సేకరణే కాకుండా పొందిన జ్ఞానాన్ని సరైన రీతిలో జీవనస్థితిగతులలో ఆచరించే నైపుణ్యం. అలా ఆచరించినప్పుడు అది <span class="kw">విజ్ఞానం</span> అవుతుంది.</li>
+        <li>విద్యను ఆంగ్ల భాషలో <span class="kw">Education</span> అంటారు.</li>
+        <li>Education అనే ఆంగ్ల భాష పదం <span class="kw">Educare (ఎడ్యుకేర్)</span>, <span class="kw">Edusar / Educere (ఎడ్యుసర్)</span> అనే లాటిన్ భాషా పదాల నుంచి వచ్చింది.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <ul class="styled-list">
+          <li><span class="kw">Educare (ఎడ్యుకేర్)</span> అనగా అర్థం: పెంచడం లేదా వృద్ధి చేయడం.</li>
+          <li><span class="kw">Education</span> లో <span class="kw">E</span> అనగా <em>out of</em> అని, <span class="kw">duco</span> అనగా <em>వృద్ధిలోకి తీసుకురావడం</em>.</li>
+          <li><span class="kw">Edusar (ఎడ్యుసర్)</span> అనగా అర్థం: దారి చూపించడం.</li>
+          <li>ప్రాచీన భారతీయ అవ్యవస్థీకృత విద్యా విధానంలో విద్యా లక్ష్యాలు, ప్రస్తుత విద్యా విధానంలో విద్యా లక్ష్యాలు వేరువేరుగా ఉన్నాయి.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. విద్య - నిర్వచనాలు -->
+    <section class="card sec-2">
+      <div class="card-header">
+        <div class="icon-box">💬</div>
+        <h2>2. విద్య – ప్రముఖుల నిర్వచనాలు (32 నిర్వచనాలు)</h2>
+      </div>
+      <div class="def-grid">
+        <div class="def-item"><div class="def-quote">1. దుఃఖాన్ని నివారించడమే విద్య.</div><span class="def-author">బౌద్ధ సిద్ధాంతం</span></div>
+        <div class="def-item"><div class="def-quote">2. మోక్ష సాధనకు దారి తీసేది విద్య.</div><span class="def-author">ఉపనిషత్తులు</span></div>
+        <div class="def-item"><div class="def-quote">3. ఆత్మ సాక్షాత్కారమే విద్య.</div><span class="def-author">శంకరాచార్యులు</span></div>
+        <div class="def-item"><div class="def-quote">4. మనిషిని స్వావలంబకుడిగా, నిస్వార్థపరుడుగా తయారు చేసేది విద్య.</div><span class="def-author">ఋగ్వేదం</span></div>
+        <div class="def-item"><div class="def-quote">5. ఆత్మ జ్ఞానమే విద్య. మానవుని కర్మణ్యునిగా తయారు చేసేది విద్య.</div><span class="def-author">భగవద్గీత</span></div>
+        <div class="def-item"><div class="def-quote">6. మనిషిని శీలవంతుడిగాను, సమాజానికి ఉపయోగపడేవాడిగాను తయారు చేసేది విద్య.</div><span class="def-author">యాజ్ఞవల్క్యుడు</span></div>
+        <div class="def-item"><div class="def-quote">7. జీవితంలో వచ్చే సమస్యలకు పరిష్కారం చూపించేదే విద్య.</div><span class="def-author">జిడ్డు కృష్ణమూర్తి</span></div>
+        <div class="def-item"><div class="def-quote">8. మనుషులను సార్థకులుగా తయారు చేసేది విద్య.</div><span class="def-author">కొమినియస్</span></div>
+        <div class="def-item"><div class="def-quote">9. పరిణితి చెందిన వారు పరిణితిని చెందని వారిపై చూపించే ప్రభావమే విద్య.</div><span class="def-author">రెడిన్</span></div>
+        <div class="def-item"><div class="def-quote">10. ప్రతి మనిషిలోను దైవత్వాన్ని వెలికి తీసేదే విద్య.</div><span class="def-author">సర్వేపల్లి రాధాకృష్ణన్</span></div>
+        <div class="def-item"><div class="def-quote">11. మనిషిలోని శారీరక, మానసిక, ఆధ్యాత్మిక శక్తులను బహిర్గతం చేయడమే విద్య.</div><span class="def-author">మహాత్మా గాంధీ</span></div>
+        <div class="def-item"><div class="def-quote">12. వ్యక్తి పరిపూర్ణమైన మూర్తిమత్వం రూపకల్పన చేయడం ద్వారా మంచి వ్యక్తిగా రూపొందుటకు తోడ్పడేదే విద్య.</div><span class="def-author">మహాత్మా గాంధీ</span></div>
+        <div class="def-item"><div class="def-quote">13. వ్యక్తి పరిపూర్ణ వికాసం పురోగతిని పొంది ఎదురయ్యే సమస్యల పరిష్కారం ఇవ్వగలిగేది విద్య.</div><span class="def-author">రవీంద్రనాథ్ ఠాగూర్</span></div>
+        <div class="def-item"><div class="def-quote">14. శిశువు అభివృద్ధి జీవితాంతం కొనసాగే ప్రక్రియ.</div><span class="def-author">జాకీర్ హుస్సేన్</span></div>
+        <div class="def-item"><div class="def-quote">15. ఆత్మ ఎదుగుదలకు కావలసిన అంతర్గత శక్తులను బహిర్గతం చేయుటకు సహాయపడేది విద్య.</div><span class="def-author">అరవిందుడు</span></div>
+        <div class="def-item"><div class="def-quote">16. శీల నిర్మాణమే విద్య.</div><span class="def-author">స్వామి దయానంద సరస్వతి</span></div>
+        <div class="def-item"><div class="def-quote">17. ప్రజల అవసరాలకు, ఆశయాలకు తగినట్లుగా ఉన్నది అసలైన విద్య.</div><span class="def-author">కొఠారి కమిషన్</span></div>
+        <div class="def-item"><div class="def-quote">18. భవిష్యత్తు భారతదేశం తరగతి గదిలోనే రూపుదిద్దుకుంటుంది.</div><span class="def-author">కొఠారి కమిషన్</span></div>
+        <div class="def-item"><div class="def-quote">19. దేని ద్వారానైతే శీలం ఏర్పడుతుందో, బుద్ధి వికసిస్తుందో, మానవుడు స్వశక్తితో నిలబడగలుగుతాడో అదే విద్య.</div><span class="def-author">స్వామి వివేకానంద</span></div>
+        <div class="def-item"><div class="def-quote">20. ఆరోగ్యవంతమైన శరీరంలో ఆరోగ్యవంతమైన మనసును సృష్టించడమే విద్య.</div><span class="def-author">అరిస్టాటిల్</span></div>
+        <div class="def-item"><div class="def-quote">21. మానవునిలో అంతర్గతంగా ఉన్న దైవాంశ పరిపూర్ణతను అభివ్యక్తం చేయడమే విద్య.</div><span class="def-author">స్వామి వివేకానంద</span></div>
+        <div class="def-item"><div class="def-quote">22. తప్పులను తొలగించి సత్యాన్ని అన్వేషణ చేయడమే విద్య.</div><span class="def-author">సోక్రటీస్</span></div>
+        <div class="def-item"><div class="def-quote">23. సంతోషాన్ని, బాధను సరిసమానంగా పొందగల సామర్థ్యాన్ని కలిగించేదే విద్య.</div><span class="def-author">ప్లాటో</span></div>
+        <div class="def-item"><div class="def-quote">24. సంపూర్ణ జీవితానికి సమాయత్త పరచడమే విద్య.</div><span class="def-author">స్పెన్సర్</span></div>
+        <div class="def-item"><div class="def-quote">25. వ్యక్తి ఆలోచన శక్తిని పెంపొందించేదే విద్య.</div><span class="def-author">డెక్టార్</span></div>
+        <div class="def-item"><div class="def-quote">26. సహజమైన, సుశీలమైన, ప్రగతిశీల వికాసాన్ని కలిగించేదే విద్య.</div><span class="def-author">పెస్టాలజీ</span></div>
+        <div class="def-item"><div class="def-quote">27. జీవిలో ఆవరించి ఉన్నదాన్ని వివర్తనం చేసేదే విద్య.</div><span class="def-author">ఫ్రోబెల్</span></div>
+        <div class="def-item"><div class="def-quote">28. శిశువు తన ఉత్తమ సామర్థ్యాల ద్వారా తన వంతు కర్తవ్యాన్ని నిర్వహించుటకు జీవితానికి సంబంధించిన సంపూర్ణ వ్యక్తిత్వ వికాసాన్ని కలిగించేదే విద్య.</div><span class="def-author">టి.పి. నన్ (T.P. Nunn)</span></div>
+        <div class="def-item"><div class="def-quote">29. మనసును నియంత్రించడమే విద్య.</div><span class="def-author">ఎమర్సన్</span></div>
+        <div class="def-item"><div class="def-quote">30. తన పరిసరాలను (పరికరాలను) నియంత్రించగలిగి, తన అవకాశాలు అందిపుచ్చుకోగలిగే విధంగా వ్యక్తి సకల శక్తి సామర్థ్యాలను వికాసం చెందించేదే విద్య.</div><span class="def-author">జాన్ డ్యూయీ</span></div>
+        <div class="def-item"><div class="def-quote">31. రాజకీయంగా, ఆర్థికంగా, సాంస్కృతికంగా అణచివేసే సమాజ నిర్మితిలో అణగారిన వ్యక్తుల సృజనాత్మకతను వెలికి తీసి స్వేచ్ఛను ప్రసాదించే శక్తులను పెంపొందింపజేసేదే విద్య.</div><span class="def-author">పాలో ఫ్రీరే (పాలో ప్రిమరి)</span></div>
+      </div>
+    </section>
+
+    <!-- 3. విద్య - స్వభావం & విద్యా ధ్యేయం -->
+    <section class="card sec-3">
+      <div class="card-header">
+        <div class="icon-box">🌱</div>
+        <h2>3. విద్య - స్వభావం & విద్యా ధ్యేయం</h2>
+      </div>
+
+      <h3 style="color: var(--accent-title); margin-bottom: 8px;">🔹 విద్య - స్వభావం:</h3>
+      <ul class="styled-list">
+        <li>మానవ పరిణామ క్రమంలో విద్య స్వభావం కూడా <span class="kw">గతిశీలకమైనది</span>.</li>
+        <li>విద్య భావం <span class="kw">అపరిమితమైనది</span>.</li>
+        <li>విద్య <span class="kw">జననం నుంచి మరణం వరకు నిరంతర ప్రక్రియ</span>.</li>
+        <li>విద్య ఒక <span class="kw">క్రమమైన పద్ధతిలో కొనసాగే ప్రక్రియ</span>.</li>
+      </ul>
+
+      <h3 style="color: var(--accent-title); margin: 18px 0 8px;">🎯 విద్యా ధ్యేయం:</h3>
+      <p style="margin-bottom: 10px;">విద్యా ధ్యేయాలు ఒక్కొక్క కాలంలో ఒక్కొక్క రకంగా ఉన్నాయి:</p>
+      <div class="aims-grid">
+        <div class="aim-card">
+          <span class="aim-era">🕉️ వేద కాలం</span>
+          మోక్షానికి దారి చూపడం
+        </div>
+        <div class="aim-card">
+          <span class="aim-era">☸️ బౌద్ధమత కాలం</span>
+          దుఃఖాన్ని నివారించడం
+        </div>
+        <div class="aim-card">
+          <span class="aim-era">☪️ మధ్యయుగం</span>
+          ఇస్లాం మత వ్యాప్తికి ప్రాధాన్యత ఇవ్వడం
+        </div>
+        <div class="aim-card">
+          <span class="aim-era">✝️ యూరోపియన్ల కాలం</span>
+          క్రైస్తవ మత వ్యాప్తికి ప్రాధాన్యం ఇవ్వడం
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <ul class="styled-list">
+          <li>విద్యా ధ్యేయమనేది <span class="kw">కాలానికి అనుగుణంగా, పరిస్థితులకు అనుగుణంగా</span> మారుతుంది.</li>
+          <li>విద్య మానవుడిని <span class="kw">సుఖమైన జీవనం కోసం, సమాజాభివృద్ధికి దోహదపడే వ్యక్తిగా</span> తయారు చేయడం విద్య యొక్క ప్రధాన ధ్యేయంగా చెప్పవచ్చు.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. విద్యా విధులు -->
+    <section class="card sec-4">
+      <div class="card-header">
+        <div class="icon-box">⚙️</div>
+        <h2>4. విద్యా విధులు (3 రకాలు)</h2>
+      </div>
+      <p>విద్య వ్యక్తిని సంపూర్ణ మూర్తిమత్వం గలవాడిగా తీర్చిదిద్దే విధంగా సహాయపడుతుంది. విద్య యొక్క విధులను <span class="kw">మూడు రకాలుగా</span> విభజించవచ్చు:</p>
+
+      <div class="tri-grid">
+        <div class="sub-card blue">
+          <h3>1. వైయక్తిక విధులు</h3>
+          <p class="sub-desc">విద్య నేర్చుకోవడం వల్ల వ్యక్తిగతంగా సాధించవలసిన విధులు:</p>
+          <ol class="num-list">
+            <li>మూర్తిమత్వాన్ని అభివృద్ధి చేయడం</li>
+            <li>నైతిక విలువల పెంపుదల</li>
+            <li>విశాల హృదయంతో జీవితాన్ని కొనసాగించడం</li>
+            <li>పర్యావరణ పరిరక్షకుడిగా తీర్చిదిద్దడం</li>
+            <li>భవిష్యత్తు వ్యక్తిగా తీర్చిదిద్దడం</li>
+            <li>తార్కిక మరియు ఆలోచన శక్తిని పెంచడం</li>
+          </ol>
+        </div>
+
+        <div class="sub-card green">
+          <h3>2. సామాజిక విధులు</h3>
+          <p class="sub-desc">విద్య నేర్చుకోవడం వల్ల సమాజంలో పాటించవలసిన విధులు:</p>
+          <ol class="num-list">
+            <li>మూఢనమ్మకాల నిర్మూలన</li>
+            <li>శాస్త్ర సాంకేతికతను పెంపొందించడం</li>
+            <li>సమాన అవకాశాల కల్పన</li>
+            <li>ప్రకృతిని పరిరక్షించడం</li>
+          </ol>
+        </div>
+
+        <div class="sub-card orange">
+          <h3>3. జాతీయ విధులు</h3>
+          <p class="sub-desc">విద్య నేర్చుకోవడం వలన దేశం అభివృద్ధికి కృషి చేయడం:</p>
+          <ol class="num-list">
+            <li>హక్కులు మరియు విధుల సాధన</li>
+            <li>నాయకత్వ అభివృద్ధి</li>
+            <li>జాతీయ సమైక్యత పెంచడం</li>
+            <li>దేశ అభివృద్ధికి పాటుపడడం</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. విద్యా రకాలు -->
+    <section class="card sec-5">
+      <div class="card-header">
+        <div class="icon-box">🏫</div>
+        <h2>5. విద్యా రకాలు (3 రకాలు)</h2>
+      </div>
+      <p>మనం పాటించే <span class="kw">బోధనా పద్ధతులు మరియు పాఠ్యప్రణాళికను</span> ఆధారంగా చేసుకుని విద్యను మూడు రకాలుగా విభజించవచ్చు: <span class="kw">1. నియత విద్య, 2. యాదృచ్ఛిక విద్య, 3. అనియత విద్య</span>.</p>
+
+      <div class="tri-grid">
+        <!-- నియత విద్య -->
+        <div class="sub-card blue">
+          <h3>1. నియత విద్య (Formal)</h3>
+          <ul class="styled-list">
+            <li>ఒక ప్రణాళిక ప్రకారం ముందుగా లక్ష్యాన్ని నిర్ణయించుకుని దానికి అనుగుణంగా నియమిత కాలంలో జరిగే విద్యను <span class="kw">నియత విద్య</span> అంటారు.</li>
+            <li>నియత విద్య <span class="kw">స్థలబద్ధమైనది</span>.</li>
+            <li>నియత విద్య <span class="kw">కాలబద్ధమైనది</span>.</li>
+            <li>బోధన లక్ష్యాలు, బోధనా పద్ధతులు, శిక్షణ పొందిన ఉపాధ్యాయులు, సర్టిఫికెట్లు ఇవ్వడం వంటి అంశాలు ఉంటాయి.</li>
+            <li><span class="kw">ఉదాహరణ:</span> పాఠశాలలు, కళాశాలలలో జరిగే విద్య.</li>
+            <li>వీటితోపాటుగా <span class="kw">గ్రంథాలయాలు, మ్యూజియంలు, జంతుప్రదర్శనశాలలు</span> మొదలగు వాటిని కూడా నియత విద్యాసంస్థలుగా గుర్తించారు.</li>
+          </ul>
+        </div>
+
+        <!-- యాదృచ్ఛిక విద్య -->
+        <div class="sub-card green">
+          <h3>2. యాదృచ్ఛిక విద్య (Informal)</h3>
+          <ul class="styled-list">
+            <li>వ్యక్తి పుట్టిన దగ్గర నుంచి చనిపోయే వరకు ప్రతి సందర్భంలోనూ నేర్చుకునే విద్య.</li>
+            <li>ముందుగా ఒక లక్ష్యం గాని, నిర్ణీత ప్రణాళిక గాని లేకుండా అభ్యసనం జరుగుతుంది.</li>
+            <li>అభ్యాసకునికి తెలియకుండా, తెలుపకుండా జరిగే విద్యను <span class="kw">యాదృచ్ఛిక విద్య</span> అంటారు.</li>
+            <li>ఇది <span class="kw">స్థలబద్ధము కాదు, కాలబద్ధము కాదు</span>.</li>
+            <li>బోధన లక్ష్యాలు, పాఠ్యప్రణాళిక, ఉపాధ్యాయులు, పరీక్షలు, సర్టిఫికెట్లు లాంటివి ఏమీ ఉండవు.</li>
+            <li>మన జీవితంలో మనం పాటించే అనేక రకాల అంశాలన్నీ కూడా యాదృచ్ఛిక విద్య ద్వారా నేర్చుకుంటాము.</li>
+            <li><span class="kw">ఉదాహరణ:</span> కుటుంబము, సమాజము, పరిసరాల వలన, సాంఘిక మత పరిస్థితుల వలన నేర్చుకునే అన్ని అంశాలు.</li>
+          </ul>
+        </div>
+
+        <!-- అనియత విద్య -->
+        <div class="sub-card orange">
+          <h3>3. అనియత విద్య (Non-Formal)</h3>
+          <ul class="styled-list">
+            <li>పాఠశాలలకు, కళాశాలలకు వెళ్లి విద్య నేర్చుకోకుండా, విద్య మధ్యలో బడి మానివేసిన వారి కోసం నూతనంగా వచ్చిన విద్యా ప్రక్రియ <span class="kw">అనియత విద్య</span>.</li>
+            <li>దీనిని <span class="kw">దూర విద్య</span> అని, <span class="kw">నిరంతర విద్య</span> అని కూడా అంటారు.</li>
+            <li>ఇది <span class="kw">స్థలబద్ధమైనది</span>; <span class="kw">కాలబద్ధమైనది కాదు</span>.</li>
+            <li>విద్యా లక్ష్యాలు, ప్రణాళిక, ఉపాధ్యాయులు, పరీక్షలు, సర్టిఫికెట్లు మొదలైనవి ఉంటాయి. కానీ <span class="kw">నియమ నిబంధనలు సరళీకృతంగా</span> ఉంటాయి.</li>
+            <li><span class="kw">ఉదాహరణ:</span> దూర విద్యా కేంద్రాల ద్వారా జరిగే విద్య, వయోజన విద్యా కేంద్రాలు, కరస్పాండెంట్ కోర్సులు.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Open Universities Important Points -->
+      <div class="note-banner">
+        <h3 style="color: var(--accent-title); margin-bottom: 6px;">🏛️ సార్వత్రిక విశ్వవిద్యాలయాలు (ముఖ్యమైన బిట్స్):</h3>
+        <ul class="styled-list">
+          <li>మనదేశంలో అనియత విద్య ప్రోత్సహించే దిశలో భాగంగా మొట్టమొదటి సార్వత్రిక విశ్వవిద్యాలయం <span class="kw">1982 సంవత్సరంలో</span> స్థాపించబడింది.</li>
+          <li>1982 సంవత్సరంలో స్థాపించబడిన మొట్టమొదటి సార్వత్రిక విశ్వవిద్యాలయం: <span class="kw">డాక్టర్ బి.ఆర్. అంబేద్కర్ సార్వత్రిక విశ్వవిద్యాలయం</span>.</li>
+          <li><span class="kw">1985 సంవత్సరంలో</span> ఇందిరాగాంధీ సార్వత్రిక విశ్వవిద్యాలయం (IGNOU) స్థాపించబడింది.</li>
+          <li>ప్రపంచంలోనే అతిపెద్ద సార్వత్రిక విశ్వవిద్యాలయం: <span class="kw">ఇందిరాగాంధీ సార్వత్రిక విశ్వవిద్యాలయం</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. విద్యా ధ్రువ ప్రక్రియలు -->
+    <section class="card sec-6">
+      <div class="card-header">
+        <div class="icon-box">🧭</div>
+        <h2>6. విద్యా ధ్రువ ప్రక్రియలు (3 రకాలు)</h2>
+      </div>
+      <p>విద్యలో మూడు రకాల ప్రక్రియలను పేర్కొనవచ్చు: <span class="kw">1. ఏక ధ్రువ ప్రక్రియ, 2. ద్విధ్రువ ప్రక్రియ, 3. త్రిధ్రువ ప్రక్రియ</span>.</p>
+
+      <div class="tri-grid">
+        <div class="sub-card blue">
+          <h3>1. ఏక ధ్రువ ప్రక్రియ</h3>
+          <ul class="styled-list">
+            <li><span class="kw">అతి పురాతన</span> విద్యా ప్రక్రియ.</li>
+            <li><span class="kw">వేద కాలంలో</span> జరిగిన విద్యా ప్రక్రియ.</li>
+            <li>విద్యార్థితో సంబంధం లేకుండా <span class="kw">ఉపాధ్యాయుడు ప్రధాన పాత్రధారుడుగా</span> జరిగే విద్యా ప్రక్రియ.</li>
+            <li>ఈ విద్యా విధానంలో ఉపాధ్యాయుడు ప్రధాన పాత్ర పోషిస్తాడు.</li>
+          </ul>
+        </div>
+
+        <div class="sub-card green">
+          <h3>2. ద్విధ్రువ ప్రక్రియ</h3>
+          <ul class="styled-list">
+            <li>ద్విధ్రువ ప్రక్రియను ప్రతిపాదించింది: <span class="kw">జాన్ ఆడమ్స్</span>.</li>
+            <li>ఈ రకమైన విద్యా ప్రక్రియలో <span class="kw">ఉపాధ్యాయుడు, విద్యార్థి ఇద్దరూ</span> పాల్గొంటారు.</li>
+            <li>ఉపాధ్యాయుడు, విద్యార్థి ఒకరిపై ఒకరు ప్రభావం చూపిస్తారు.</li>
+            <li>ఉపాధ్యాయుడు బోధిస్తే విద్యార్థి నేర్చుకుంటారు.</li>
+            <li>ఉపాధ్యాయునికి విద్యార్థికి మధ్య సంబంధం బలంగా ఉంటుంది.</li>
+          </ul>
+        </div>
+
+        <div class="sub-card orange">
+          <h3>3. త్రిధ్రువ ప్రక్రియ</h3>
+          <ul class="styled-list">
+            <li>త్రిధ్రువ ప్రక్రియ ప్రతిపాదించింది: <span class="kw">జాన్ డ్యూయీ</span>.</li>
+            <li>ఈ రకమైన ప్రక్రియలో <span class="kw">ఉపాధ్యాయుడు, విద్యార్థితో పాటు పరిసరాలు (సమాజం)</span> కూడా ప్రాధాన్యత వహిస్తాయి.</li>
+            <li>త్రిధ్రువ ప్రక్రియ <span class="kw">ఆధునిక విద్యా ప్రక్రియ</span>.</li>
+            <li>బోధన అభ్యసన ప్రక్రియలో ఉపాధ్యాయుడికి ఎంతటి ప్రాధాన్యత ఉందో, విద్యార్థికి, సమాజానికి అంతే ప్రాధాన్యత ఉన్నది అని జాన్ డ్యూయీ భావించారు.</li>
+            <li><span class="kw">వ్యవహారిక సత్తా వాదాన్ని</span> ప్రతిపాదించింది: <span class="kw">జాన్ డ్యూయీ</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <footer class="footer">
+      ✨ విద్యా దృక్పథాలు (Perspectives in Education)@RajaTalluri ✨
+    </footer>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const modeText = document.getElementById('modeText');
+    const body = document.body;
+
+    // Load saved theme preference
+    if (localStorage.getItem('pieTheme') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.checked = true;
+      modeText.textContent = '🌙 Dark';
+    }
+
+    themeToggle.addEventListener('change', () => {
+      if (themeToggle.checked) {
+        body.classList.add('dark-mode');
+        modeText.textContent = '🌙 Dark';
+        localStorage.setItem('pieTheme', 'dark');
+      } else {
+        body.classList.remove('dark-mode');
+        modeText.textContent = '☀️ Day';
+        localStorage.setItem('pieTheme', 'light');
+      }
+    });
+  </script>
+</body>
+</html>
