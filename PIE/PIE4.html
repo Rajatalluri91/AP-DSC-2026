@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారతదేశ విద్యా చరిత్ర - భాగము 3 & 4 (బ్రిటిష్ విద్యా విధానాలు & కమిషన్లు)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --header-grad: linear-gradient(135deg, #1e3a8a, #6d28d9);
+      --badge-bg: rgba(255, 255, 255, 0.18);
+
+      /* Section Accent Colors (Day) */
+      --c1-bg: #eff6ff; --c1-border: #2563eb; --c1-title: #1e40af;
+      --c2-bg: #fffbeb; --c2-border: #d97706; --c2-title: #92400e;
+      --c3-bg: #f5f3ff; --c3-border: #7c3aed; --c3-title: #5b21b6;
+      --c4-bg: #ecfdf5; --c4-border: #059669; --c4-title: #065f46;
+      --c5-bg: #fff1f2; --c5-border: #e11d48; --c5-title: #9f1239;
+      --c6-bg: #ecfeff; --c6-border: #0891b2; --c6-title: #155e75;
+      --c7-bg: #fefce8; --c7-border: #ca8a04; --c7-title: #854d0e;
+      --c8-bg: #eef2ff; --c8-border: #4f46e5; --c8-title: #3730a3;
+      --c9-bg: #fdf4ff; --c9-border: #c026d3; --c9-title: #86198f;
+      --c10-bg: #f0fdf4; --c10-border: #16a34a; --c10-title: #166534;
+    }
+
+    body.dark-mode {
+      --bg-color: #0b1120;
+      --surface-color: #131c31;
+      --text-color: #f1f5f9;
+      --muted-text: #cbd5e1;
+      --border-color: #26334d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --header-grad: linear-gradient(135deg, #172554, #4c1d95);
+
+      /* Section Accent Colors (Dark) */
+      --c1-bg: #172554; --c1-border: #60a5fa; --c1-title: #93c5fd;
+      --c2-bg: #451a03; --c2-border: #fbbf24; --c2-title: #fde68a;
+      --c3-bg: #2e1065; --c3-border: #a78bfa; --c3-title: #c4b5fd;
+      --c4-bg: #064e3b; --c4-border: #34d399; --c4-title: #6ee7b7;
+      --c5-bg: #4c0519; --c5-border: #fb7185; --c5-title: #fda4af;
+      --c6-bg: #083344; --c6-border: #22d3ee; --c6-title: #67e8f9;
+      --c7-bg: #422006; --c7-border: #facc15; --c7-title: #fef08a;
+      --c8-bg: #1e1b4b; --c8-border: #818cf8; --c8-title: #a5b4fc;
+      --c9-bg: #4a044e; --c9-border: #e879f9; --c9-title: #f5d0fe;
+      --c10-bg: #052e16; --c10-border: #4ade80; --c10-title: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mandali', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 50px;
+    }
+
+    /* Top Sticky Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.35s ease;
+    }
+
+    .brand-tag {
+      font-weight: bold;
+      font-size: 19px;
+      color: var(--c1-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Animated Day/Dark Toggle Switch */
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--muted-text);
+    }
+
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 64px;
+      height: 32px;
+    }
+
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      transition: 0.4s;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-size: 14px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #ffffff;
+      transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #312e81, #0f172a);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(32px);
+      background-color: #fde047;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--header-grad);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      border-top: 6px solid var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      color: var(--accent-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .card-header h2 {
+      font-size: 25px;
+      color: var(--accent-title);
+      line-height: 1.3;
+    }
+
+    /* Section Colors */
+    .sec-1 { --accent-bg: var(--c1-bg); --accent-border: var(--c1-border); --accent-title: var(--c1-title); }
+    .sec-2 { --accent-bg: var(--c2-bg); --accent-border: var(--c2-border); --accent-title: var(--c2-title); }
+    .sec-3 { --accent-bg: var(--c3-bg); --accent-border: var(--c3-border); --accent-title: var(--c3-title); }
+    .sec-4 { --accent-bg: var(--c4-bg); --accent-border: var(--c4-border); --accent-title: var(--c4-title); }
+    .sec-5 { --accent-bg: var(--c5-bg); --accent-border: var(--c5-border); --accent-title: var(--c5-title); }
+    .sec-6 { --accent-bg: var(--c6-bg); --accent-border: var(--c6-border); --accent-title: var(--c6-title); }
+    .sec-7 { --accent-bg: var(--c7-bg); --accent-border: var(--c7-border); --accent-title: var(--c7-title); }
+    .sec-8 { --accent-bg: var(--c8-bg); --accent-border: var(--c8-border); --accent-title: var(--c8-title); }
+    .sec-9 { --accent-bg: var(--c9-bg); --accent-border: var(--c9-border); --accent-title: var(--c9-title); }
+    .sec-10 { --accent-bg: var(--c10-bg); --accent-border: var(--c10-border); --accent-title: var(--c10-title); }
+
+    /* Sub-headings */
+    h3.sub-title {
+      font-size: 21px;
+      color: var(--accent-title);
+      margin: 20px 0 10px;
+      padding: 6px 14px;
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      border-radius: 8px;
+    }
+
+    /* Lists */
+    ul.styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    ul.styled-list li {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    ul.styled-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-border);
+      font-weight: bold;
+    }
+
+    ol.num-list {
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    ol.sub-num-list {
+      padding-left: 24px;
+      margin: 8px 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--accent-bg);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-right: 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-border);
+    }
+
+    .kw {
+      font-weight: bold;
+      color: var(--accent-title);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .mini-card h4 {
+      color: var(--accent-title);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: var(--accent-bg);
+      border: 1px dashed var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .results-box {
+      background: var(--c4-bg);
+      border: 1px solid var(--c4-border);
+      border-left: 6px solid var(--c4-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+
+    .results-box h3 {
+      color: var(--c4-title);
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-box ul.styled-list li::before {
+      color: var(--c4-border);
+    }
+
+    .results-box .kw {
+      color: var(--c4-title);
+    }
+
+    .quote-box {
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .card { padding: 18px 16px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar with Day/Dark Toggle -->
+  <div class="top-bar">
+    <div class="brand-tag">📘 విద్యా దృక్పథాలు (PIE) - చార్టర్ చట్టాలు & కమిషన్లు</div>
+    <div class="theme-switch-wrapper">
+      <span class="theme-label" id="modeText">☀️ Day</span>
+      <label class="theme-switch" aria-label="Toggle Day and Dark Mode">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider">
+          <span>☀️</span>
+          <span>🌙</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <h1>📜 భారతదేశ విద్యా చరిత్ర – బ్రిటిష్ చట్టాలు, నివేదికలు & కమిషన్లు</h1>
+      <p>చార్లెస్ గ్రాంట్ • 1813 & 1833 ఛార్టర్ చట్టాలు • మెకాలే • వుడ్స్ డిస్పాచ్ • హంటర్ కమిషన్ • కర్జన్ • గోఖలే • శాడ్లర్ • హార్టాగ్ • అబట్-వుడ్ • బేసిక్ విద్య (1937)</p>
+      <div class="hero-badges">
+        <span class="badge">AP DSC / TRT పూర్తి నోట్స్</span>
+        <span class="badge">100% సమాచారం</span>
+      </div>
+    </header>
+
+    <!-- 1. చార్లెస్ గ్రాంట్ -->
+    <section class="card sec-1">
+      <div class="card-header">
+        <div class="icon-box">👤</div>
+        <h2>1. చార్లెస్ గ్రాంట్ (ఆధునిక భారతీయ విద్యకు పితామహుడు)</h2>
+      </div>
+      <ul class="styled-list">
+        <li><span class="kw">చార్లెస్ గ్రాంట్</span> ను <span class="kw">"ఆధునిక భారతీయ విద్యకు పితామహుడు"</span> లాంటి వారు అని పిలుస్తారు.</li>
+        <li>భారతీయులకు <span class="kw">ఇంగ్లీష్ విద్య ప్రాధాన్యత గురించి మొట్టమొదటగా నొక్కి చెప్పింది</span> చార్లెస్ గ్రాంట్.</li>
+        <li><span class="kw">1773 వ సంవత్సరంలో</span> సామాన్య కంపెనీ అధికారిగా భారతదేశం వచ్చి ఇక్కడ సంస్కృతి, విధానాన్ని ఆకళింపు చేసుకుని భారతీయులు అత్యంత వెనుకబడిన పరిస్థితుల్లో నీచమైన జీవితాన్ని గడుపుతున్నారని చార్లెస్ గ్రాంట్ పేర్కొన్నారు.</li>
+        <li>భారతీయుల యొక్క ఈ స్థితిని బాగు చేయడానికి <span class="kw">ఆంగ్ల భాష, క్రైస్తవ మత వ్యాప్తి</span> ఈ రెండు మార్గాలే వారిని నాగరికులను చేయుటకు ప్రధాన సాధనాలు అని చార్లెస్ గ్రాంట్ పేర్కొన్నారు.</li>
+        <li><span class="kw">1792 సంవత్సరంలో</span> కంపెనీ ప్రతినిధిగా బ్రిటిష్ పార్లమెంటులో <span class="kw">"అబ్జర్వేషన్స్" (Observations)</span> అనే ఒక పుస్తకాన్ని సమర్పించాడు.</li>
+        <li>ఈ గ్రంథంలో ఇంగ్లీష్ భాష, క్రైస్తవ మత వ్యాప్తి భారతీయుల నీచమైన దౌర్భాగ్య పరిస్థితుల నుంచి మేలుకొలుపుతుందని పేర్కొన్నారు.</li>
+      </ul>
+
+      <div class="quote-box">💬 "ఇంగ్లీష్ భాష నూతన భావాలు నేర్చుకోవడానికి తాళం చెవి లాంటిది." — చార్లెస్ గ్రాంట్</div>
+
+      <ul class="styled-list">
+        <li>భారతదేశంలో ఇంగ్లీష్ బోధనా భాషగా ఉండాలని తన వాదనను బలపరిచి బ్రిటిష్ పార్లమెంట్లో తీర్మానం ప్రవేశపెట్టడానికి చార్లెస్ గ్రాంట్ <span class="kw">విల్ బర్ ఫోర్స్ (Wilberforce)</span> అనే సభ్యుని సహాయం తీసుకున్నాడు.</li>
+        <li>బ్రిటిష్ పార్లమెంట్ ఈ తీర్మానాన్ని ఆమోదించకపోయినా, ఆచరణలో ఈస్ట్ ఇండియా కంపెనీ చార్లెస్ గ్రాంట్ సూచనలను అమలుపరిచింది.</li>
+        <li>చార్లెస్ గ్రాంట్ యొక్క సూచనల ఫలితంగా <span class="kw">1813 వ సంవత్సరంలో ఛార్టర్ చట్టం</span> రూపొందించబడింది.</li>
+      </ul>
+    </section>
+
+    <!-- 2. 1813 ఛార్టర్ చట్టం -->
+    <section class="card sec-2">
+      <div class="card-header">
+        <div class="icon-box">⚖️</div>
+        <h2>2. 1813 ఛార్టర్ చట్టం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>భారతీయ విద్యా చరిత్రలో <span class="kw">కీలక మలుపుగా</span> దీనిని పేర్కొనవచ్చు. భారతదేశంలో విద్యకు ఒక నూతన మార్గాన్ని ఇచ్చింది.</li>
+        <li>ఈ చట్టం <span class="kw">స్టేట్ ఎడ్యుకేషన్ సిస్టం (State Education System)</span> ఆవిర్భావానికి నాంది పలికింది.</li>
+        <li>చార్లెస్ గ్రాంట్ సూచనల ఆధారంగా 1813 ఛార్టర్ చట్టాన్ని బ్రిటిష్ పార్లమెంట్ ఆమోదించింది.</li>
+        <li><span class="kw">ఛార్టర్</span> అనగా <span class="kw">ఒప్పందం</span> అని అర్థం.</li>
+        <li>ఈ చట్టాన్ని <span class="kw">ఈస్ట్ ఇండియా కంపెనీ నిబంధనల చట్టం</span> అని పిలుస్తారు.</li>
+        <li><span class="kw">"భారత ప్రజల విద్యాభివృద్ధి బాధ్యతను పెంచిన చట్టం"</span> అని కూడా 1813 ఛార్టర్ చట్టాన్ని పిలుస్తారు.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 1813 ఛార్టర్ చట్టంలోని ముఖ్యమైన అంశాలు</h3>
+      <ul class="styled-list">
+        <li>క్రైస్తవ మిషనరీలకు తమ మతాన్ని ప్రచారం చేసుకోవడానికి స్వేచ్ఛ ఇవ్వాలి, చక్కటి వసతులు కల్పించాలి.</li>
+        <li>భారతీయులకు విద్యను, శాస్త్ర సాహిత్య విజ్ఞాన పరిజ్ఞానాన్ని అందించి విద్యావంతులను చేసే బాధ్యత పూర్తిగా ఈస్టిండియా కంపెనీ తీసుకోవాలి.</li>
+        <li>భారతీయ విద్య కోసం <span class="kw">సంవత్సరానికి లక్ష రూపాయలు (₹1,00,000)</span> కేటాయించి భారతదేశ సంస్కృతి, సాహిత్యాలు, కవులు, పండితులను కూడా ప్రోత్సహించాలి.</li>
+        <li>భారతీయ పౌరులను ప్రభుత్వ ఉద్యోగాలలో జాతి, కులం ఆధారంగా వివక్ష చూపకూడదు (తీసుకోకూడదు).</li>
+        <li>బెంగాల్ గవర్నర్ ను ఉన్నతాధికారిగా గుర్తిస్తూ ఇతర గవర్నర్లు కూడా అతను అనుసరించిన విధానాలే పాటించాలి.</li>
+        <li>భారతదేశంలో ఆంగ్ల భాష మాత్రమే భారతీయులలో విప్లవాత్మకమైన మార్పు తీసుకువచ్చి నాగరికులను చేస్తుందని నమ్మి, మొదట పాఠశాలల్లో ఆంగ్లేయ ఉపాధ్యాయులను నియమించి, భారతీయులు అందుబాటులోకి వచ్చిన తర్వాత వారిని నియమించాలి.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 style="color: var(--accent-title); margin-bottom: 6px;">⚠️ 1813 ఛార్టర్ చట్టం అమలులో వివాదాలు - 3 ప్రధాన కారణాలు:</h4>
+        <p style="margin-bottom: 8px;">ఈ చట్టం ఫలితంగా అనేక ప్రభుత్వ, ప్రైవేటు పాఠశాలలు స్థాపించబడినా, వాటిని అమలు చేయడంలో అనేక వివాదాలు వచ్చాయి:</p>
+        <ol class="num-list">
+          <li>1813 ఛార్టర్ చట్టంలో <span class="kw">బోధనా భాషగా ఏ భాష ఉండాలి</span> అనే అంశం పైన స్పష్టత లేదు. అందువలన కొందరు స్వదేశీ భాషలే బోధనా భాషగా ఉండాలి అన్నారు.</li>
+          <li>చట్టంలో <span class="kw">విద్యా లక్ష్యం స్పష్టంగా లేదు</span>. ఏ విద్యార్థికి ఎంత ఖర్చు చేయాలి, స్వదేశీ విద్యా లేదా పాశ్చాత్య విద్య దేనిని ప్రోత్సహించాలనే విషయం తెలియజేయలేదు.</li>
+          <li>కంపెనీనే పూర్తిగా విద్యా బాధ్యత చేపట్టాలా లేక ప్రైవేట్ వ్యక్తులకే ఈ బాధ్యతను వదిలివేయాలా, మిషనరీలు స్వేచ్ఛగా విద్యాసంస్థలు ఏర్పాటు చేసుకుని తమ మతాన్ని వ్యాప్తి చేసుకోవచ్చా వంటి అంశాలు తలెత్తాయి.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. ప్రాక్ - పాశ్చాత్య వాదం -->
+    <section class="card sec-3">
+      <div class="card-header">
+        <div class="icon-box">⚔️</div>
+        <h2>3. ప్రాక్ – పాశ్చాత్య వాదం (Orientalist vs Anglicist Controversy)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🪔 ప్రాచ్య వాదం (Orientalists)</h4>
+          <ul class="styled-list">
+            <li><span class="kw">ప్రాచ్య విద్య అనగా భారతీయ విద్య.</span> ఈస్ట్ ఇండియా కంపెనీలో కొందరు ప్రాచ్య విద్యకు ప్రాధాన్యత ఇవ్వాలని పేర్కొన్నారు.</li>
+            <li>వీరు భారతీయ భాష, సంస్కృతి, పాశ్చాత్య సంస్కృతి కంటే ఉన్నతమైనదని, భారతీయులు ఆంగ్లభాషను అర్థం చేసుకోలేరని, కాబట్టి భారతీయ భాషల్లోనే సంప్రదాయ భారతీయ విద్యను కొనసాగించాలని పేర్కొన్నారు.</li>
+            <li>విద్య కోసం కేటాయించిన <span class="kw">లక్ష రూపాయల నిధిని</span> ప్రాచ్య భాషలైన <span class="kw">సంస్కృతం, అరబిక్, పర్షియన్</span> బోధనా భాషల మాధ్యమంగా భారతీయ విద్యను పెంపొందించాలని వీరి వాదన.</li>
+            <li><span class="kw">ప్రాచ్య విద్యకు ప్రాధాన్యత ఇచ్చిన వారు:</span> వారన్ హేస్టింగ్స్, లార్డ్ మింటో, H. విల్సన్, ప్రిన్సెప్ (ప్రిన్ సన్).</li>
+            <li>వీరి వాదన ఫలితంగా వారణాసిలో సంస్కృత పాఠశాల, కలకత్తాలో మదరసాలు స్థాపించబడ్డాయి. ఆంగ్ల సాహిత్యాలు కూడా భారతీయ భాషలలోనికి అనువాదం చేశారు. భారతీయ విద్యార్థులకు ఉపకార వేతనం ఇస్తూ ఆసక్తి గల వారికి మాత్రమే బోధించాలని సూచించారు.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>🌐 పాశ్చాత్య వాదులు (Anglicists)</h4>
+          <ul class="styled-list">
+            <li>దీనినే <span class="kw">ఆంగ్లిస్ట్ వాదం</span> అంటారు.</li>
+            <li>భారతీయులలో నాగరికత పెంపొందించడానికి <span class="kw">ఇంగ్లీష్ భాష తప్పనిసరి</span> అని వీరు భావించారు.</li>
+            <li><span class="kw">పాశ్చాత్య వాదాన్ని బలపరిచిన ప్రముఖులు:</span> చార్లెస్ గ్రాంట్, లార్డ్ మెకాలే, ఫెర్రీ, ఎర్స్కిన్ (ఎర్క్విన్).</li>
+            <li>పాశ్చాత్య వాదుల ప్రకారం భారతీయులు అనాగరికులు కాబట్టి విద్యానిధి లక్ష రూపాయలను ఆంగ్లభాష, పాశ్చాత్య సంస్కృతిని పెంపొందించడానికి మాత్రమే ఖర్చు చేయాలి.</li>
+            <li>భారతీయ భాషల కంటే ఆంగ్లభాష గొప్పది, ఆంగ్ల భాషలో బోధిస్తే ప్రభుత్వ విధానానికి తోడ్పాటుగా ఉంటుంది అని పేర్కొన్నారు.</li>
+            <li>భారతీయులలో అజ్ఞానం అనే అంధకారాన్ని తొలగించడానికి, దురాచారాలను దూరం చేయడానికి ఆంగ్ల వాదం తప్పనిసరి అని <span class="kw">ఆంగ్ల వాదాన్ని బలపరిచిన భారతీయుడు: రాజా రామ్మోహన్ రాయ్</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <ul class="styled-list">
+          <li>ఈ ప్రాచ్య, పాశ్చాత్య సమస్యకు <span class="kw">1839 వ సంవత్సరంలో లార్డ్ ఆక్లాండ్ ప్రకటనలతో</span> ముగింపు వచ్చింది.</li>
+          <li><span class="kw">రెండు పక్షాలు ఏకీభవించిన రెండు అంశాలు:</span>
+            <br>1. <span class="kw">మొదటిది:</span> కంపెనీకి ఉన్న పరిమిత వనరుల దృష్ట్యా అందరికీ విద్యను అందించడం సాధ్యం కాదు. దీనివలన <span class="kw">అధోముఖ వడపోత సిద్ధాంతాన్ని (Downward Filtration Theory)</span> ప్రవేశపెట్టారు. దీని ప్రకారం కొంతమంది ఉన్నత వర్గాల వారికి మొదట విద్యా అవకాశాలు కల్పించాలని, వారి ద్వారా దిగువ తరగతి ప్రజలకు దానంతట అదే ప్రచారం అవుతుందని పేర్కొన్నారు. అధోముఖ వడపోత సిద్ధాంతం గురించి చెప్పినది <span class="kw">లార్డ్ మెకాలే</span>.
+            <br>2. <span class="kw">రెండవది:</span> ఈ రెండు పక్షాల వారు జ్ఞాన శాస్త్రాలలో విద్య <span class="kw">ఇంగ్లీష్ భాష ద్వారానే</span> సాధ్యమవుతుందని అంగీకరించారు.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 1813 ఛార్టర్ చట్టం అనంతర పరిణామాలు -->
+    <section class="card sec-4">
+      <div class="card-header">
+        <div class="icon-box">🏛️</div>
+        <h2>4. 1813 ఛార్టర్ చట్టం అనంతర పరిణామాలు</h2>
+      </div>
+      <ul class="styled-list">
+        <li>ఈ చట్టం అధికారులలో విద్యాసేవ అనధికారికంగా చేయాలనే ఆలోచన కల్పించింది. ముంబై గవర్నర్ <span class="kw">ఎల్ఫిన్ స్టన్</span>, మద్రాస్ గవర్నర్ <span class="kw">మన్రో</span>, కలకత్తా గవర్నర్ జనరల్ <span class="kw">మింటో</span> మొదలైన వారు ఈ విధంగా సేవ చేశారు.</li>
+        <li>బెంగాల్ గవర్నర్ <span class="kw">మింటో</span> మాతృభాషలో బోధన చేస్తూనే పర్షియన్, సంస్కృతం, ఇంగ్లీషులో కూడా బోధన చేయాలని సూచించాడు. అలాగే హిందూ బాలికల కోసం ప్రత్యేకంగా పాఠశాలలను ఏర్పాటు చేసి కుట్లు, అల్లికలు వంటివి నేర్పించాడు.</li>
+        <li>బొంబాయి రాష్ట్ర గవర్నర్ <span class="kw">ఎల్ఫిన్ స్టన్</span> అనేక విద్యా కార్యక్రమాలు అభివృద్ధి చేశాడు. <span class="kw">"ఎల్ఫిన్ స్టన్ స్కూల్ అండ్ స్కూల్ బుక్స్ సొసైటీ"</span> అనే సంస్థను స్థాపించి విద్యకు సేవ చేస్తూనే విద్య గురించి ఒక నివేదికను ఇచ్చారు.</li>
+        <li>భారతీయుడైన <span class="kw">ఈశ్వరచంద్ర విద్యాసాగర్</span> పర్యవేక్షణలో కలకత్తా పరిసర ప్రాంతాలలో అనేక బాలికల పాఠశాలలు ఏర్పాటు చేయబడ్డాయి.</li>
+        <li><span class="kw">రాజా రామ్మోహన్ రాయ్</span> <span class="kw">1817 లో హిందూ కళాశాల</span> స్థాపించుటకు కృషిచేసి ఉన్నత విద్యను అందించుటకు పాటుపడ్డారు.</li>
+        <li>బాలికల విద్యను ప్రోత్సహించడంలో కృషిచేసిన పాశ్చాత్య విద్యావేత్త: <span class="kw">J.E.D. బెథ్యూన్ (బెథ్యూస్)</span>.</li>
+        <li><span class="kw">పూనా సంస్కృత కళాశాల</span> ఎవరి ఆధ్వర్యంలో ఏర్పాటు చేయబడింది: <span class="kw">కెప్టెన్ జార్విస్ కాండీ</span>. ఇక్కడ భారతీయ శాస్త్రాలైన వేదాలు, వ్యాకరణం, తర్కం, ఆయుర్వేదం నేర్పించేవారు.</li>
+        <li><span class="kw">కాండీ</span> ఇంజనీరింగ్ తరగతులను భారతీయులకు అర్థమయ్యేలా ప్రాంతీయ భాష అయిన <span class="kw">కొంకణి, మరాఠీలలో</span> తర్జుమా చేసి బోధించే ప్రయత్నం చేశాడు.</li>
+        <li><span class="kw">మైసూర్ రాజు</span> మద్రాసులో విద్యాసంస్థలు ప్రారంభించారు. <span class="kw">ఫ్రేజర్</span> అనే వ్యక్తి ఢిల్లీలో విద్యాసంస్థలు ప్రారంభించారు.</li>
+        <li>కాశీలో <span class="kw">మదన మోహన మాలవ్య</span> హిందూ పాఠశాలను ప్రారంభించారు; అదే తర్వాత <span class="kw">బెనారస్ హిందూ విశ్వవిద్యాలయంగా (BHU)</span> మారింది. మదన మోహన మాలవ్య గారు ఆసియాలోనే అతిపెద్దదైన హిందూ రెసిడెన్షియల్ విశ్వవిద్యాలయాన్ని <span class="kw">అనిబిసెంట్</span> గారితో కలిసి ప్రారంభించారు.</li>
+      </ul>
+    </section>
+
+    <!-- 5. 1833 ఛార్టర్ చట్టం -->
+    <section class="card sec-5">
+      <div class="card-header">
+        <div class="icon-box">📑</div>
+        <h2>5. 1833 ఛార్టర్ చట్టం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>బ్రిటిష్ కాలం నాటి పరిస్థితుల దృష్ట్యా ప్రజలు ఎక్కువగా ఆంగ్ల విద్య వైపుకు మొగ్గు చూపడం ప్రారంభించారు. ఎందుకంటే రాజకీయ ప్రాముఖ్యతతో పాటు, మత ప్రాముఖ్యం పొంది ప్రజల జీవన విధానంపై ఎంతో ప్రభావం చూపించింది.</li>
+        <li>భారతీయ చరిత్రలో <span class="kw">1813 నుండి 1834 మధ్య కాలాన్ని "ప్రజ్ఞావంతుల కాలంగా"</span> గుర్తించారు.</li>
+        <li><span class="kw">1835 సంవత్సరం ఫిబ్రవరి 2వ తారీఖున</span> అప్పటి గవర్నర్ జనరల్/వైస్రాయ్ <span class="kw">విలియం బెంటింగ్</span> సలహా సంఘంలోని న్యాయ సభ్యుడైన <span class="kw">లార్డ్ మెకాలే</span> తన ప్రతిపాదనలను విలియం బెంటింగ్ కి సమర్పించాడు.</li>
+        <li>1833 ఛార్టర్ చట్టానికి మరొక పేరు: <span class="kw">గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం (Government of India Act)</span>.</li>
+        <li>ఈ చట్టం యొక్క ముఖ్యమైన ఉద్దేశం: <span class="kw">1813 ఛార్టర్ చట్టం</span> లేదా ఈస్ట్ ఇండియా కంపెనీ నిబంధనలను <span class="kw">మరొక 20 సంవత్సరాల పాటు పొడిగించడం</span>.</li>
+        <li>ఈ చట్టం ద్వారా విద్యకు <span class="kw">సంవత్సరానికి 10 లక్షల గ్రాంట్ (₹10,00,000)</span> విడుదల చేయాలని నిర్ణయించారు.</li>
+      </ul>
+    </section>
+
+    <!-- 6. లార్డ్ మెకాలే ప్రతిపాదనలు (1835) -->
+    <section class="card sec-6">
+      <div class="card-header">
+        <div class="icon-box">✒️</div>
+        <h2>6. లార్డ్ మెకాలే ప్రతిపాదనలు (1835)</h2>
+      </div>
+      <ul class="styled-list">
+        <li><span class="kw">లార్డ్ మెకాలే</span> అప్పటి గవర్నర్ జనరల్ అయిన <span class="kw">విలియం బెంటింగ్</span> యొక్క న్యాయ సలహాదారుడు.</li>
+        <li>భారతదేశంలోకి <span class="kw">ఆంగ్ల విద్యను ప్రవేశపెట్టిన వ్యక్తి: లార్డ్ మెకాలే</span>.</li>
+      </ul>
+
+      <div class="quote-box">
+        💬 "A single shelf of a good European literature was worth the whole native literature of India and Arabia." — లార్డ్ మెకాలే<br><br>
+        💬 "నేను భారతదేశంలో గ్రామ గ్రామాన తిరిగాను. ఎక్కడా కూడా ఒక బిక్షగాడిని చూడలేదు; దానికి కారణం వారి పాఠశాలలలో నేర్పించే నైతిక, మానవీయ విలువలే." — బ్రిటిష్ పార్లమెంటులో లార్డ్ మెకాలే
+      </div>
+
+      <ul class="styled-list">
+        <li>లార్డ్ మెకాలే విలియం బెంటింగ్ తో మాట్లాడుతూ మనం ప్రవేశపెట్టబోయే విద్య ఆంగ్లేయులకు, సామాన్య భారతీయులకు మధ్యవర్తిత్వం చేయగల ఒక వర్గాన్ని తయారు చేసే విధంగా ఉండాలని చెప్పారు.</li>
+        <li><span class="kw">"భారతీయులు రంగులో, రక్తంలో భారతీయులై ఉన్నప్పటికీ వారి ఆలోచనలు, జ్ఞానము, జీవన విధానాలు మాత్రం ఇంగ్లీషువారిగా ఉండాలి"</span> అని చెప్పారు లార్డ్ మెకాలే.</li>
+        <li>లార్డ్ మెకాలే ప్రకారం 1813 ఛార్టర్ చట్టంలోని <span class="kw">43వ నిబంధనలో</span> పేర్కొన్న <span class="kw">'సాహిత్యం'</span> అనే పదానికి అర్థం <span class="kw">ఇంగ్లీష్ సాహిత్యం</span> అని అంతేగానీ సంస్కృతం, అరబిక్, పర్షియన్ సాహిత్యం కాదు.</li>
+        <li>"భారతీయ పండితుడు అనే పదానికి అర్థం జాన్ లాక్ తత్వశాస్త్రం, మిల్టన్ కవిత్వం తెలిసినవాడే భారతీయ పండితుడు" అన్నది: <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>ఈస్టిండియా కంపెనీ అనేది అది పరిపాలించే కోట్లాది భారతీయులకు మధ్య <span class="kw">దుబాసీలుగా</span> వ్యవహరించడానికి అల్పసంఖ్యాక భారతీయ వర్గాన్ని తయారు చేసే విధంగా ఉండాలి.</li>
+        <li><span class="kw">అధోముఖ వడపోత సిద్ధాంతం:</span> మొత్తం భారతీయులను విద్యావంతులను చేయనవసరం లేదు; కేవలం వారిలో ఉన్నత వర్గాల వారిని విద్యావంతులను చేయాలి. తద్వారా వారి నుండి క్రమంగా మధ్య వర్గాల వారికి, తర్వాత సామాన్యులకు చేరుతుంది అని తెలిపింది <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>"ఇంగ్లాండ్ పునరుద్ధరణకు గ్రీకు, లాటిన్ భాషలు ఏ విధంగా తోడ్పడ్డాయో, భారత దేశ పునరుద్ధరణకు ఆంగ్లభాష ఆ విధంగా తోడ్పడుతుంది" అన్నది: <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>మెకాలే ప్రతిపాదనల ఫలితంగా బ్రిటిష్ ప్రభుత్వం విద్యపై పెట్టే ఖర్చు అంతా ఇంగ్లీష్ విద్యకి పెట్టడం ప్రారంభించింది. భారతీయ భాషలలో పుస్తకాల ప్రచురణ ఆగిపోయింది.</li>
+        <li><span class="kw">1844 లార్డ్ హార్డింజ్ ప్రకటన:</span> 1844 వ సంవత్సరంలో <span class="kw">లార్డ్ హార్డింజ్</span> <span class="kw">"ఆంగ్ల భాష అభ్యసించిన భారతీయులకు మాత్రమే ఉద్యోగాలు ఇవ్వడం జరుగుతుంది"</span> అని ప్రకటించాడు.</li>
+        <li>ఈ ప్రతిపాదనల ఫలితంగా ఆంగ్ల మాధ్యమ పాఠశాలలు ప్రారంభమయ్యాయి; అంతేగాక తనిఖీ కోసం ప్రభుత్వ వ్యవస్థ ఏర్పడింది. మద్రాస్, బెంగాల్, ముంబైలలో ప్రాంతీయ ప్రభుత్వాలు ప్రాథమిక పాఠశాలలు ప్రారంభించాయి. ఆగ్రా ప్రాంతంలో <span class="kw">హల్కా బందీ (హలక్ బంధి) పాఠశాలలు</span> ప్రారంభమయ్యాయి.</li>
+        <li>లార్డ్ మెకాలే గారి ప్రతిపాదనలను గురించి వ్యాఖ్యానిస్తూ <span class="kw">"నవభారతం అనునది 1835వ సంవత్సరంలోనే జన్మించింది"</span> అన్నది: <span class="kw">W.E.S. హాలండ్</span>.</li>
+        <li>లార్డ్ మెకాలే ప్రతిపాదనలు మరియు లార్డ్ హార్డింజ్ ప్రకటన వలన భారతదేశ విద్యా వ్యవస్థలో ఆంగ్ల మాధ్యమ పాఠశాలల సంఖ్య, కళాశాలల సంఖ్య గణనీయంగా పెరిగింది.</li>
+      </ul>
+    </section>
+
+    <!-- 7. చార్లెస్ వుడ్స్ డిస్పాచ్ (1854) -->
+    <section class="card sec-7">
+      <div class="card-header">
+        <div class="icon-box">📜</div>
+        <h2>7. చార్లెస్ వుడ్స్ డిస్పాచ్ (1854) – ఆధునిక విద్యకు మాగ్నా కార్టా</h2>
+      </div>
+      <ul class="styled-list">
+        <li>1854 నాటికి భారతీయ విద్యా వ్యవస్థలో అనేక మార్పులు చేర్పులు వచ్చి విద్యా విధానాన్ని పునఃపరిశీలన చేయవలసి వచ్చింది. బ్రిటిష్ పార్లమెంట్ మొట్టమొదటిసారిగా భారతదేశంలో ఒక విద్యా విధానం రూపొందించడమే కాకుండా దానికి చట్టబద్ధత కూడా కల్పించింది.</li>
+        <li>ఈస్ట్ ఇండియా కంపెనీ డైరెక్టర్ల బోర్డు అధ్యక్షుడు అయిన <span class="kw">చార్లెస్ వుడ్</span> నేతృత్వంలో భారతీయ విద్యా విధానం గురించి మార్గదర్శక సూత్రాలు సూచించడం కోసం <span class="kw">1854 లో</span> ఒక కమిటీని నియమించారు.</li>
+        <li>చార్లెస్ వుడ్స్ కమిటీ నియమించబడినప్పుడు అప్పటి గవర్నర్ జనరల్: <span class="kw">లార్డ్ డల్హౌసీ</span>.</li>
+        <li>వుడ్స్ కమిటీ నివేదికను <span class="kw">"భారతదేశంలో ఆధునిక విద్యకు మాగ్నా కార్టా"</span> అంటారు. (<span class="kw">మాగ్నా కార్టా</span> అనగా <span class="kw">హక్కుల పత్రం</span>).</li>
+        <li>"వుడ్స్ కమిటీ నివేదిక భారతదేశ విద్యా విధానానికి ప్రాతిపదిక" అన్నది: <span class="kw">H.R. జేమ్స్</span>.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 వుడ్స్ నివేదికలోని ముఖ్య అంశాలు (ప్రధాన సూచనలు)</h3>
+      <ol class="num-list">
+        <li>భారతీయులను దుబాసీలుగా, సేవకులుగానే పరిగణించకుండా భారతీయ ప్రజల యొక్క ప్రజ్ఞను, నైతిక లక్షణాలను అభివృద్ధి చేసే విధంగా విద్య ఉండాలి.</li>
+        <li>భారతీయ విద్యకు బ్రిటిష్ ప్రభుత్వం బాధ్యత వహించాలి.</li>
+        <li>స్వదేశీ భాషలలో పుస్తకాల కొరత వలన బోధనా భాషగా ఆంగ్ల భాష ఉండాలి. ఆంగ్ల భాష పైన అభిరుచి, జిజ్ఞాస, భాషా జ్ఞానం ఉన్నవారికి మాత్రమే ఆంగ్లం బోధించాలి; లేనివారికి <span class="kw">మాతృభాషలోనే</span> బోధించాలి.</li>
+        <li>ప్రత్యేక <span class="kw">విద్యా శాఖను</span> ఏర్పాటు చేసి విద్యా నిర్దేశక అధికారిని నియమించాలి. విద్యాశాఖ నిర్వహణ బాధ్యతను పూర్తిగా <span class="kw">రాష్ట్ర ప్రభుత్వాలకు</span> అప్పగించాలి.</li>
+        <li>రాష్ట్ర కేంద్రాలైన <span class="kw">ముంబై, మద్రాస్, కలకత్తా</span> నగరాలలో విశ్వవిద్యాలయాలు స్థాపించాలి. ఈ విశ్వవిద్యాలయాల విధులు క్రింది విధంగా ఉండాలి:
+          <ol class="sub-num-list">
+            <li>అనుబంధ కళాశాలలను పర్యవేక్షించి వాటి అభివృద్ధికి సలహాలు ఇవ్వాలి.</li>
+            <li>విద్యా ప్రమాణాలు పాటించాలి.</li>
+            <li>పరీక్షల నిర్వహణ చేసి పట్టాలు ఇవ్వాలి.</li>
+          </ol>
+        </li>
+        <li>విద్యా సంస్థలను దశలవారీగా విభజించాలి: <span class="kw">ప్రాథమిక పాఠశాలలు, మాధ్యమిక పాఠశాలలు, ఉన్నత పాఠశాలలు, కళాశాలలు, విశ్వవిద్యాలయాలు</span> అని విభజించాలి.</li>
+        <li>వుడ్స్ కమిటీ సిఫారసుల ప్రకారం ప్రైవేట్ యాజమాన్యం ఆధ్వర్యంలో నడిచే విద్యాసంస్థలను ప్రోత్సహించడానికి <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్ (Grant-in-Aid)</span> వ్యవస్థను ప్రవేశపెట్టాలి.</li>
+        <li>సుశిక్షితులైన ఉపాధ్యాయులను తయారు చేయుటకు వివిధ రకాల <span class="kw">ఉపాధ్యాయ శిక్షణా సంస్థలు</span> స్థాపించాలి.</li>
+        <li>స్త్రీ విద్యారంగంలో ప్రభుత్వం ప్రత్యక్షంగా పాల్గొనకపోయినా, ఈ రంగంలో కృషి చేసే ప్రైవేట్ విద్యాసంస్థలకు ఆర్థిక సహాయాన్ని అందించి ప్రోత్సహించాలి.</li>
+        <li>విద్యాసంస్థలలో <span class="kw">తటస్థ మత విధానాన్ని</span> అనుసరించాలి.</li>
+        <li>లార్డ్ మెకాలే ప్రతిపాదించిన <span class="kw">అధోముఖ వడపోత సిద్ధాంతం విఫలమైంది</span> కాబట్టి ప్రాథమిక, మాధ్యమిక, ఉన్నత పాఠశాలలు పెంచాలని వుడ్స్ కమిటీ సిఫారసు చేసింది.</li>
+        <li>విద్యార్థులకు <span class="kw">ఉపకార వేతనాలు (Scholarships)</span> మరియు ఇతర పథకాలను అమలు చేయాలని, <span class="kw">వృత్తి విద్యను</span> అందించే పాఠశాలలను, కళాశాలలను అవసరమైన ప్రాంతాలలో ఏర్పాటు చేయాలని వుడ్స్ కమిటీ సిఫారసు చేసింది.</li>
+      </ol>
+
+      <!-- వుడ్స్ కమిటీ సిఫార్సుల ఫలితాలు -->
+      <div class="results-box">
+        <h3>🏆 వుడ్స్ కమిటీ సిఫార్సుల ఫలితాలు</h3>
+        <ul class="styled-list">
+          <li>వుడ్స్ కమిటీ సిఫారసుల వల్ల అనేక రాష్ట్రాలలో <span class="kw">విద్యాశాఖలు (1855)</span> ఏర్పడ్డాయి. వీటికి తనిఖీ, సూచన విభాగాలు ప్రారంభమయ్యాయి. ఈ విద్యా శాఖను <span class="kw">డిపార్ట్‌మెంట్ ఆఫ్ పబ్లిక్ ఇన్‌స్ట్రక్షన్ (Department of Public Instruction - DPI)</span> అని పిలిచారు.</li>
+          <li>అనేక ప్రైవేట్ విద్యాసంస్థలకు <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్</span> అందించారు.</li>
+          <li>చార్లెస్ వుడ్ సిఫారసుల ఫలితంగా భారతదేశంలో <span class="kw">1857వ సంవత్సరంలో మద్రాస్, కలకత్తా, ముంబై</span>లలో విశ్వవిద్యాలయాలు ఏర్పాటు చేయబడ్డాయి.</li>
+          <li>ఈ విశ్వవిద్యాలయాలు ఆనాటి <span class="kw">లండన్ విశ్వవిద్యాలయాల తరహాలో</span> బోధన జరుపుతూ పరీక్షలు నిర్వహించి పట్టాలు ఇచ్చేవి.</li>
+          <li>ఉన్నత విద్య పూర్తయిన తర్వాత విద్యార్థులకు విశ్వవిద్యాలయ ప్రవేశ అర్హత పరీక్ష అయిన <span class="kw">మెట్రిక్యులేషన్ (Matriculation)</span> ను ఈ విశ్వవిద్యాలయాలు చేపట్టాయి.</li>
+          <li><span class="kw">1877 సంవత్సరంలో కలకత్తా విశ్వవిద్యాలయం</span> స్త్రీలకు ప్రవేశం కల్పించింది.</li>
+          <li>కలకత్తా విశ్వవిద్యాలయంలో స్త్రీలకు ప్రవేశ అర్హత కల్పించే కన్నా ముందు ఇంగ్లాండ్ లో కూడా ఈ అవకాశం లేదు.</li>
+          <li>స్త్రీలకు ప్రవేశ పరీక్ష నిర్వహించిన మొదటి విశ్వవిద్యాలయం: <span class="kw">కలకత్తా విశ్వవిద్యాలయం</span>.</li>
+          <li>భారతదేశంలో విశ్వవిద్యాలయాల్లో పట్టభద్రురాలైన తొలి మహిళ: <span class="kw">చంద్రముఖి బసు</span>.</li>
+          <li>ఈ కమిటీ సిఫారసుల వలన భారతదేశంలో మొదటిసారిగా ప్రైవేట్ వ్యక్తులకు విద్యాసంస్థలను స్థాపించుటకు ఇంగ్లాండు మాదిరిగా <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్ వ్యవస్థ</span> ప్రారంభమైంది. వీటిని <span class="kw">ఎయిడెడ్ స్కూల్స్ (Aided Schools)</span> అంటారు.</li>
+          <li>చార్లెస్ వుడ్స్ కమిటీ సిఫారసుల ఫలితంగా <span class="kw">1871 వ సంవత్సరంలో</span> విద్యాశాఖ నిర్వహణ బాధ్యతను పూర్తిగా <span class="kw">రాష్ట్ర ప్రభుత్వాలకు</span> అప్పచెప్పారు.</li>
+          <li>విద్యా సంస్థలకు ప్రజల నుండి <span class="kw">విద్యా పన్ను (Education Cess)</span> వసూలు చేసుకునే అవకాశం కల్పించారు.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. హంటర్ కమిషన్ (1882) -->
+    <section class="card sec-8">
+      <div class="card-header">
+        <div class="icon-box">🏛️</div>
+        <h2>8. హంటర్ కమిషన్ (1882) – తొలి భారతీయ విద్యా కమిషన్</h2>
+      </div>
+      <ul class="styled-list">
+        <li>చార్లెస్ వుడ్ తాఖీదులోని సిఫారసులను పరిశీలించి వాటిని అమలు చేయడానికి తగిన సూచనలు మరియు ప్రాథమిక విద్యలో మార్పుల గురించి ఏ చర్య తీసుకోవాలో పరిశీలించి, నివేదిక సమర్పించడం కోసం <span class="kw">హంటర్ కమిషన్</span> నియమించబడింది.</li>
+        <li>హంటర్ కమిషన్ <span class="kw">1882 ఫిబ్రవరి 3న</span> అప్పటి గవర్నర్ జనరల్ <span class="kw">లార్డ్ రిప్పన్</span> గారి చేత నియమించబడింది.</li>
+        <li>ఈ కమిషన్ లో మొత్తం సభ్యుల సంఖ్య: <span class="kw">20 మంది</span>.</li>
+        <li>ఇందులో మొదటిసారిగా <span class="kw">ముగ్గురు భారతీయ ప్రముఖులను</span> కూడా తీసుకోవడం జరిగింది: <span class="kw">1. భూదేవ్ ముఖర్జీ, 2. సర్ సయ్యద్ అహ్మద్ ఖాన్, 3. K.T. తెలాంగ్</span>.</li>
+        <li>హంటర్ కమిషన్ నియమించబడినప్పుడు భారతీయ గవర్నర్ జనరల్: <span class="kw">లార్డ్ రిప్పన్</span>.</li>
+        <li>హంటర్ కమిషన్ ను <span class="kw">"తొలి భారతీయ విద్యా కమిషన్"</span> అంటారు.</li>
+        <li><span class="kw">హంటర్ కమిషన్ ప్రధానమైన ఉద్దేశం:</span> ప్రాథమిక విద్యలో మౌలిక మార్పులు తీసుకురావడం.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 హంటర్ కమిషన్ సిఫారసులు</h3>
+      <ul class="styled-list">
+        <li>ప్రాథమిక పాఠశాలలు ఎక్కువగా స్థాపించాలి.</li>
+        <li>స్వదేశీ పాఠశాలలను ప్రోత్సహించాలి. వీటి యాజమాన్యాన్ని భారతీయులు కూడా సభ్యులుగా ఉండే స్థానిక సంస్థలకు అప్పగించాలి.</li>
+        <li>బ్రిటీష్ ప్రభుత్వం పాఠశాలలు నెలకొల్పలేని చోట భారతీయ సంస్థలు ఏర్పాటు చేసుకున్న పాఠశాలలకు మార్పులు, చేర్పులు చేసి వాటిని ప్రోత్సహించాలి.</li>
+        <li>ప్రాథమిక విద్య నిర్వహణ బాధ్యత స్థానిక సంస్థలు చేపట్టాలి. ప్రజా అవసరాలకు అనుగుణంగా పాఠ్యప్రణాళికను తయారు చేయాలి.</li>
+        <li>నిత్య జీవితంలో పనికి వచ్చే భౌతిక శాస్త్రం, వ్యవసాయం, క్షేత్రగణితం మొదలైన వాటిని ప్రాథమిక విద్యా ప్రణాళికలో చేర్చాలి.</li>
+        <li>మతపరమైన బోధనలు పాఠశాలలో చేర్చరాదు.</li>
+        <li>వెనుకబడిన వర్గాల వారికి, గిరిజనులకు, స్త్రీలకు ఫీజు లేకుండా విద్యాలయాలలోకి ప్రవేశం కల్పించాలి.</li>
+        <li>జిల్లా, మున్సిపల్ స్థాయిలలో సెకండరీ విద్యా బోర్డులు ఏర్పాటు చేయాలి. ఈ బోర్డులే పాఠశాలకు నిధులు సమకూర్చుకోవాలని, పాఠశాలలకు పర్యవేక్షకులుగా భారతీయులను కూడా నియమిస్తూ పర్యవేక్షణల సంఖ్య పెంచాలి.</li>
+        <li>ప్రాథమిక విద్య విస్తరణలో రాష్ట్ర ప్రభుత్వం యొక్క పాత్ర గురించి హంటర్ కమిషన్ నొక్కి చెప్పింది.</li>
+        <li>ప్రాథమిక విద్యా స్థాయిలో పరీక్ష ప్రమాణాలు తగ్గించి సామాన్యులకు అందుబాటులో ఉండేలా చూడాలి.</li>
+        <li>ఉపాధ్యాయ వృత్తిని శాశ్వతంగా స్వీకరించేవారు తప్పనిసరిగా బోధనా సిద్ధాంతాలు, అనుభవాలకు సంబంధించిన ప్రవేశ పరీక్షలలో ఉత్తీర్ణులు కావాలి.</li>
+        <li>మాధ్యమిక స్థాయి విద్యా నిర్వహణ బాధ్యత నుంచి ప్రభుత్వం తప్పుకోవాలి; ఈ బాధ్యతను ప్రైవేట్ సంస్థలకు విడిచిపెట్టి ప్రభుత్వం వాటికి ఆర్థిక సహాయం చేయాలి.</li>
+        <li>ఉన్నత విద్య నిర్వహణ బాధ్యత నుంచి కూడా ప్రభుత్వం తప్పుకోవాలి; కళాశాలల నిర్వహణ బాధ్యతను పూర్తిగా విశ్వవిద్యాలయాలకు అప్పజెప్పాలి, అయితే ప్రభుత్వం కళాశాలలకు సహాయక విరాళాలు ఇచ్చి ప్రోత్సహించాలి.</li>
+        <li>ఉపాధ్యాయ శిక్షణ సంస్థలను స్థాపించి, శిక్షణ పొందిన ఉపాధ్యాయులను పాఠశాలల్లో నియమించాలి.</li>
+        <li><span class="kw">ప్రాథమిక విద్య 7 నుండి 8 సంవత్సరాలుగా</span> ఉండాలి: <span class="kw">1 నుండి 5 తరగతులకు మొదటి దశ</span>, <span class="kw">6 నుండి 8వ తరగతి రెండవ దశగా</span> ఉండాలి.</li>
+        <li>చదువులో ప్రావీణ్యత చూపే విద్యార్థులను ఉన్నత విద్య కోసం విదేశాలకు ప్రభుత్వమే ఉపకార వేతనాలు అందించి పంపించాలి మరియు విదేశీ విశ్వవిద్యాలయాల్లో, ప్రభుత్వ కళాశాలలో చదివిన భారతీయులకు ఉపాధ్యాయ నియామకాలలో ప్రాధాన్యత ఇవ్వాలి.</li>
+        <li>స్త్రీల విద్య అభివృద్ధికి పాఠశాలలను ఎక్కువ సంఖ్యలో స్థాపించి విరాళాలు ఉదారంగా ఇవ్వాలి. పరదా పద్ధతి పాటించే ముస్లిం స్త్రీల కొరకు ప్రత్యేక విద్యా సౌకర్యాలు అందించాలి. పర్యవేక్షణ కొరకు <span class="kw">మహిళా పర్యవేక్షణ అధికారిని</span> నియమించాలి.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 style="color: var(--accent-title); margin-bottom: 6px;">📌 హంటర్ కమిషన్ సిఫారసుల ఫలితాలు & తదుపరి పరిణామాలు:</h4>
+        <ul class="styled-list" style="margin-bottom: 0;">
+          <li>హంటర్ కమిషన్ సిఫారసుల ఫలితంగా <span class="kw">1882 సంవత్సరంలో పంజాబ్</span>, <span class="kw">1887వ సంవత్సరంలో అలహాబాద్</span> విశ్వవిద్యాలయాలు ఏర్పడ్డాయి.</li>
+          <li>ఈయన సిఫారసుల ఫలితంగా <span class="kw">1887లో</span> భారత పాఠశాలలలో వాడుతున్న పాఠ్యపుస్తకాల పరిశీలన కోసం ఒక కమిటీ నియమించారు.</li>
+          <li><span class="kw">1899లో లార్డ్ కర్జన్</span> ప్రాథమిక విద్యకు ప్రాధాన్యత ఇచ్చారు; ఈ కాలంలో ప్రాథమిక పాఠశాలలు అనేకం ఏర్పాటు చేశారు.</li>
+          <li><span class="kw">1897 నుండి 1902 మధ్యకాలంలో</span> వచ్చిన భయంకరమైన కరువు, ప్లేగు వ్యాధితో పాఠశాలలో పిల్లలు తగ్గిపోయారు; దీనితో పాఠశాలలు మూసివేశారు.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9. భారతీయ విశ్వవిద్యాలయ కమిషన్ (1902) & చట్టం (1904) -->
+    <section class="card sec-9">
+      <div class="card-header">
+        <div class="icon-box">🎓</div>
+        <h2>9. భారతీయ విశ్వవిద్యాలయ కమిషన్ (1902) & చట్టం (1904)</h2>
+      </div>
+      <ul class="styled-list">
+        <li>దేశంలో ఉన్న విశ్వవిద్యాలయాలను సంస్కరించి తగిన సూచనలు ఇచ్చేందుకు అప్పటి గవర్నర్ జనరల్ <span class="kw">లార్డ్ కర్జన్</span> <span class="kw">1902 లో భారతీయ విశ్వవిద్యాలయ కమిషన్</span> నియమించారు.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 భారతీయ విశ్వవిద్యాలయ కమిషన్ (1902) సూచించిన అంశాలు</h3>
+      <ul class="styled-list">
+        <li>కొత్త విశ్వవిద్యాలయాలు స్థాపించకూడదు, ఉన్నవాటిని సంస్కరించాలి.</li>
+        <li>విశ్వవిద్యాలయాలు సమర్థవంతంగా పనిచేసేందుకు <span class="kw">సెనేట్, సిండికేట్ వ్యవస్థలను</span> పునర్వ్యవస్థీకరించాలి. కళాశాల అధ్యాపకులకు తగిన ప్రాధాన్యం కల్పించాలి.</li>
+        <li>పరీక్ష విధానాన్ని సంస్కరించాలి.</li>
+        <li>కళాశాలలకు అనుబంధ ప్రతిపత్తి ఇచ్చేటప్పుడు విశ్వవిద్యాలయాలు తగు ప్రమాణాలు, సూత్రాలు పాటించాలి.</li>
+        <li>విశ్వవిద్యాలయాల గ్రంథాలయాలను, ప్రయోగశాలలను మెరుగుపరచాలి.</li>
+        <li><span class="kw">మూడేళ్ల డిగ్రీ తరగతులను</span> ప్రవేశపెట్టి ఇంటర్మీడియట్ తరగతులను ఎత్తివేయాలి.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 భారతీయ విశ్వవిద్యాలయాల చట్టం (1904)</h3>
+      <ul class="styled-list">
+        <li>విశ్వవిద్యాలయ కమిషన్ సూచించిన అంశాలు చాలా వరకు <span class="kw">లండన్ యూనివర్సిటీ యాక్ట్</span> మీద ఆధారపడి భారతీయ పరిస్థితులకు అనుగుణంగా లేవు అని భారతీయులు వాదించినప్పటికీ <span class="kw">భారతీయ విశ్వవిద్యాలయాల చట్టం 1904</span> ను తీసుకురావడం జరిగింది.</li>
+        <li>1902వ సంవత్సరంలో విశ్వవిద్యాలయ కమిషన్ సూచనలు అమలు చేసేందుకు <span class="kw">ఇంపీరియల్ లెజిస్లేటివ్ కౌన్సిల్</span> చేత విశ్వవిద్యాలయ చట్టం ఆమోదించబడింది. దీనినే <span class="kw">భారతీయ విశ్వవిద్యాలయాల చట్టం 1904</span> అంటారు.</li>
+        <li>ఈ చట్టాన్ని భారతీయులు వ్యతిరేకించినా కర్జన్ తన భావాలకు అనుగుణంగా చట్టం చేశారు.</li>
+        <li><span class="kw">ఈ చట్టంలోని ముఖ్యమైన అంశాలు:</span>
+          <br>• విశ్వవిద్యాలయాల విధులు విస్తృతపరచబడ్డాయి.
+          <br>• విశ్వవిద్యాలయాలు తమంతట తామే ప్రొఫెసర్లను, లెక్చరర్లను నియమించుకోవచ్చు.
+          <br>• విశ్వవిద్యాలయాలకు పరిశోధనకు కావలసిన అవకాశాలు కల్పించారు.
+          <br>• సెనేట్ లో సభ్యుల సంఖ్య తగ్గించబడింది.
+          <br>• సిండికేట్లకు చట్టపరమైన గుర్తింపు ఇవ్వబడింది; సిండికేట్లలో విశ్వవిద్యాలయ ఉపాధ్యాయులకు తగిన ప్రాధాన్యత కల్పించారు.
+          <br>• కళాశాలలకు విశ్వవిద్యాలయ అనుబంధ ప్రతిపత్తి కల్పించేటప్పుడు కఠిన నియమాలు విధించబడ్డాయి.
+          <br>• కళాశాలలో విద్యా ప్రమాణాలను కాపాడేందుకు వాటిని అప్పుడప్పుడు తనిఖీ చేసేందుకు సిండికేట్లకు అధికారం ఇచ్చారు.
+        </li>
+        <li>విశ్వవిద్యాలయాల చట్టం 1904 వలన విశ్వవిద్యాలయాల మీద ప్రభుత్వం యొక్క పట్టు మరింత పెరిగింది.</li>
+        <li>విశ్వవిద్యాలయాల చట్టం 1904 ను తీవ్రంగా వ్యతిరేకించిన వ్యక్తి: <span class="kw">గోపాలకృష్ణ గోఖలే</span>.</li>
+        <li><span class="kw">1905 నుండి 1920 మధ్య</span> మనదేశంలో స్వదేశీ ఉద్యమం ప్రారంభమైంది; దీనివలన దేశంలో జపనీస్ నమూనా విద్యా విధానం అమలు చేయాలని అభిప్రాయాలు వచ్చాయి. ఈ ఉద్యమ ఫలితంగా కలకత్తాలో ఒక జాతీయ కళాశాల, ఒక సాంకేతిక కళాశాల ఏర్పాటు చేశారు. భారతీయ భాషలు బోధనా మాధ్యమాలుగా మళ్లీ గురుకులాలు ప్రారంభమయ్యాయి.</li>
+        <li><span class="kw">1909వ సంవత్సరంలో మింటో, మార్లే సంస్కరణల</span> ప్రభావంతో విద్యా రంగంలో మత భావనల వ్యాప్తికి అంకురార్పణ జరిగింది.</li>
+      </ul>
+    </section>
+
+    <!-- 10. గోఖలే తీర్మానాలు (1910-11) & 1913 నూతన విద్యా విధానం -->
+    <section class="card sec-10">
+      <div class="card-header">
+        <div class="icon-box">🌟</div>
+        <h2>10. గోఖలే తీర్మానాలు (1910–1911) & 1913 నూతన విద్యా విధానం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>మహాత్మా గాంధీ యొక్క రాజకీయ గురువు: <span class="kw">గోపాలకృష్ణ గోఖలే</span>.</li>
+        <li>గోపాలకృష్ణ గోఖలే <span class="kw">1910 వ సంవత్సరంలో ఇంపీరియల్ కౌన్సిల్</span> కు సభ్యుడుగా ఎన్నికై, కౌన్సిల్లో కొన్ని తీర్మానాలు ప్రతిపాదించారు.</li>
+        <li><span class="kw">"నిరక్షరాస్యులు, అమాయకులు ఉన్న జాతి సంపూర్ణమైన అభివృద్ధి సాధించలేదు, పోటీ పడలేదు"</span> అని వాదించినది: <span class="kw">గోపాలకృష్ణ గోఖలే</span>.</li>
+        <li><span class="kw">6 నుండి 10 సంవత్సరాల బాలబాలికలు అందరికీ ఉచిత నిర్బంధ ప్రాథమిక విద్య</span> ఇవ్వాలని ఇంపీరియల్ లెజిస్లేటివ్ కౌన్సిల్లో తీర్మానం ప్రవేశపెట్టారు: <span class="kw">గోపాలకృష్ణ గోఖలే</span>.</li>
+        <li>కేంద్ర ప్రభుత్వంలో ప్రాథమిక విద్యకు ఒక శాఖను ఏర్పాటు చేయాలని, ఒక ప్రత్యేక కార్యదర్శిని నియమించాలని తీర్మానం ప్రతిపాదించారు.</li>
+        <li>ప్రాథమిక విద్య నిర్వహణ కోసం చేసే ఖర్చును స్థానిక సంస్థలు, ప్రభుత్వము <span class="kw">1:2 నిష్పత్తిలో</span> భరించాలని సూచించారు.</li>
+        <li>గోపాలకృష్ణ గోఖలే సూచించిన తీర్మానాలలో బ్రిటిష్ ప్రభుత్వం ఉచిత నిర్బంధ ప్రాథమిక విద్య తప్ప మిగతా వాటిని అమలు చేయడానికి ప్రయత్నించింది కానీ దాని వలన అంత ప్రయోజనం జరగలేదు.</li>
+        <li>గోపాలకృష్ణ గోఖలే అంతటితో <span class="kw">1911 సంవత్సరంలో</span> తిరిగి ఒక బిల్లు ప్రవేశపెట్టారు:
+          <br>• ప్రాథమిక విద్యను కొన్ని ప్రాంతాలలోనైనా ప్రవేశపెట్టాలని, స్థానిక సంస్థలు ప్రాథమిక విద్యా వ్యాప్తికి కావలసిన ఆర్థిక వనరులను సమకూర్చుకునే విధంగా <span class="kw">సెస్సు (Cess)</span> ను విధించుకోవడానికి అవకాశం కల్పించాలని ప్రతిపాదించారు.
+          <br>• అలాగే <span class="kw">6 నుండి 10 సంవత్సరాల మధ్య బాలబాలికలను బడిలో చేర్చని వారి తల్లిదండ్రులను శిక్షించాలని</span> కూడా సూచించారు.
+          <br>• ప్రతి సంవత్సరం బడ్జెట్ ప్రతిపాదనలో ప్రాథమిక విద్యా ప్రగతికి సంబంధించిన ప్రస్తావన ఉండాలని సూచించారు.
+        </li>
+        <li>గోపాలకృష్ణ గోఖలే బిల్లు తిరస్కరించబడినప్పటికీ బ్రిటిష్ వారిపై చాలా ప్రభావం చూపించింది; దీనివలన బ్రిటిష్ ప్రభుత్వం <span class="kw">1913లో నూతన విద్యా విధానాన్ని</span> ప్రకటించింది.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 1913 నూతన విద్యా విధానం – ముఖ్య అంశాలు</h3>
+      <ul class="styled-list">
+        <li>పూర్వ ప్రాథమిక పాఠశాలలను విస్తరించి అందరికీ విద్యను అందుబాటులోకి తేవాలి.</li>
+        <li>ఉన్నత ప్రాథమిక పాఠశాలలు అవసరం ఉన్న ప్రదేశాల్లో స్థాపించాలి.</li>
+        <li>స్థానిక విద్యా బోర్డులు ఏర్పాటు చేసి పాఠశాలలను మరియు <span class="kw">మక్తబ్ (ముక్తబ్)</span> లను వాటి అధికార పరిధిలోనికి చేర్చాలి.</li>
+        <li>గ్రామీణ మరియు పట్టణ ప్రాంత పాఠశాలలకు వేరువేరు విద్యా ప్రణాళికలు ఏర్పాటు చేయాలి.</li>
+        <li>ఉపాధ్యాయులు స్థానిక భాషలో నిష్ణాతులై ఉండి శిక్షణ పొందాలి.</li>
+        <li><span class="kw">ఉపాధ్యాయ విద్యార్థి నిష్పత్తి 1:30 లేదా 1:40</span> ఉండాలి.</li>
+        <li>స్త్రీ విద్యను ప్రోత్సహించాలి.</li>
+        <li>ఈ నూతన విద్యావిధానంలో భాగంగా <span class="kw">1916 లో కాశీ హిందూ విశ్వవిద్యాలయం</span>, <span class="kw">1917/1918 లో ఉస్మానియా విశ్వవిద్యాలయం</span> స్థాపించబడ్డాయి.</li>
+      </ul>
+    </section>
+
+    <!-- 11. శాడ్లర్ కమిషన్ (1917) & CABE (1921) -->
+    <section class="card sec-1">
+      <div class="card-header">
+        <div class="icon-box">🏫</div>
+        <h2>11. శాడ్లర్ కమిషన్ (1917) & CABE (1921)</h2>
+      </div>
+      <ul class="styled-list">
+        <li>శాడ్లర్ కమిషన్ నియమించబడిన సంవత్సరం: <span class="kw">1917</span>.</li>
+        <li>శాడ్లర్ కమిషన్ ను <span class="kw">"కలకత్తా విశ్వవిద్యాలయ కమిషన్"</span> లేదా <span class="kw">"మైకేల్ శాడ్లర్ కమిషన్"</span> అంటారు.</li>
+        <li>శాడ్లర్ కమిషన్ <span class="kw">6 గురు సభ్యులతో</span> ఏర్పాటు చేయబడింది.</li>
+        <li>శాడ్లర్ కమిషన్ ఏర్పాటు చేయబడినప్పుడు గవర్నర్ జనరల్: <span class="kw">లార్డ్ ఛేమ్స్ ఫర్డ్</span>.</li>
+        <li>కలకత్తా విశ్వవిద్యాలయంలో విద్యా వ్యవహారాలు పరిశీలించి తగిన సూచనలతో ఒక నివేదిక సమర్పించమని బ్రిటిష్ ప్రభుత్వం 1917 వ సంవత్సరంలో ఈ కమిషన్ నియమించింది. <span class="kw">మైకేల్ శాడ్లర్</span> లీడ్స్ విశ్వవిద్యాలయానికి వైస్ ఛాన్సలర్ గా పనిచేశారు.</li>
+        <li>కలకత్తా విశ్వవిద్యాలయంలో విద్యార్థుల సంఖ్య, అనుబంధ కళాశాలలు ఎక్కువగా ఉండటం వలన పని భారం పెరిగింది అని ఆ పని భారం తగ్గించడానికి సిఫార్సులు చేసిన కమిషన్ ఇది.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 శాడ్లర్ కమిషన్ సూచనలు</h3>
+      <ul class="styled-list">
+        <li>కలకత్తా విశ్వవిద్యాలయంలో అనుబంధ కళాశాలలు పెరగడం వలన పర్యవేక్షణ కష్టమవుతుంది కావున <span class="kw">ఢాకాలో కొత్త విశ్వవిద్యాలయం</span> స్థాపించాలి.</li>
+        <li>ఇప్పటివరకు పాలనా విశ్వవిద్యాలయంగా, బోధనేతర విశ్వవిద్యాలయంగా ఉన్న కలకత్తా విశ్వవిద్యాలయం <span class="kw">బోధనా విశ్వవిద్యాలయంగా</span> రూపొందాలి.</li>
+        <li>కలకత్తా విశ్వవిద్యాలయం పరిధిలోని కళాశాలలను విశ్వవిద్యాలయ కేంద్రాలుగా అభివృద్ధి చేయాలి; అందుకు తగిన రీతిలో ఆయా కళాశాలలో బోధనా వనరులను పెంచాలి.</li>
+        <li>కలకత్తా విశ్వవిద్యాలయ పాలనా శాఖలో <span class="kw">మహిళా విద్యా బోర్డు</span> నెలకొల్పాలి; మహిళా కళాశాలలకు బోధన అవసరాలను తీర్చాలి.</li>
+        <li>కళాశాల స్థాయిలో సాంకేతిక విద్యా విభాగాలు ఏర్పాటు చేసి పరీక్షలు నిర్వహించే బాధ్యతను విశ్వవిద్యాలయాలు నిర్వర్తించాలి.</li>
+        <li>విశ్వవిద్యాలయాల అన్ని స్థాయిలలోనూ <span class="kw">మాతృభాషల అధ్యయనాన్ని</span> ప్రోత్సహించి కృషి చేయాలి.</li>
+        <li>ప్రభుత్వం <span class="kw">ఇంటర్మీడియట్ కళాశాలలను</span> ప్రత్యేకంగా స్థాపించాలి; మాధ్యమిక విద్యా పాలన బాధ్యతల నుండి యూనివర్సిటీలను తప్పించాలి.</li>
+        <li>ప్రతి విశ్వవిద్యాలయంలో <span class="kw">వ్యాయామ విద్య నిర్వాహకుని</span> నియమించాలి.</li>
+        <li>డిగ్రీ కోర్సు ఇంటర్మీడియట్ తర్వాత రెండు సంవత్సరాలుగా కాకుండా <span class="kw">మూడు సంవత్సరాలకు</span> పెంచాలి (<span class="kw">10+2+3 నమూనాను</span> శాడ్లర్ కమిషన్ సూచించింది).</li>
+        <li>ప్రతి విశ్వవిద్యాలయానికి పూర్తి కాలపు ఉపకులపతి అనగా <span class="kw">వైస్ ఛాన్సలర్</span> ను నియమించాలి.</li>
+        <li>యూనివర్సిటీలలో సాంకేతిక, వృత్తి విద్యాపరమైన కోర్సులు ప్రారంభించాలి.</li>
+        <li>మెట్రిక్యులేషన్ నుండి ఇంటర్మీడియట్ కు వెళ్లే మార్గం సూచించాలి; మెట్రిక్యులేషన్ తర్వాత కాకుండా <span class="kw">ఇంటర్మీడియట్ పరీక్ష తర్వాత విశ్వవిద్యాలయ విద్యలో</span> ప్రవేశం కల్పించాలి.</li>
+        <li>విశ్వవిద్యాలయాల మీద రాష్ట్ర ప్రభుత్వాల అనవసర జోక్యం ఉండకూడదు; విశ్వవిద్యాలయ ఉపాధ్యాయులను ప్రత్యేక ఎన్నిక కమిటీ ద్వారా నియమించాలి.</li>
+        <li>సెనేట్, సిండికేట్ స్థానంలో <span class="kw">ఎగ్జిక్యూటివ్ కౌన్సిల్</span> ఏర్పాటు చేయాలి.</li>
+        <li>ఏ మాత్రం జాప్యం చేయకుండా శిక్షణ పొందిన ఉపాధ్యాయులను నియమించాలి; <span class="kw">ఇంటర్మీడియట్, డిగ్రీలలో ఉపాధ్యాయ విద్య ఒక సబ్జెక్ట్ గా</span> ఉండాలి.</li>
+        <li>ప్రభుత్వం ముస్లిం బాలికల కొరకు <span class="kw">పరదా పాఠశాలలను</span> స్థాపించాలి.</li>
+        <li>ఇంటర్మీడియట్ తరగతులను యూనివర్సిటీ పరిధి నుంచి విడగొట్టాలి; ఇంటర్ పరీక్షలు నిర్వహించుటకు స్వయం ప్రతిపత్తి గల <span class="kw">సెకండరీ అండ్ ఇంటర్మీడియట్ ఎగ్జామినేషన్ బోర్డును</span> నియమించాలి.</li>
+        <li>దేశంలోని విశ్వవిద్యాలయాల మధ్య సమన్వయం పెంచేందుకు <span class="kw">ఇంటర్ యూనివర్సిటీ బోర్డును</span> స్థాపించాలి.</li>
+        <li>ఈ కమిషన్ ఫలితంగా బోర్డ్ ఆఫ్ సెకండరీ, బోర్డ్ ఆఫ్ ఇంటర్మీడియట్ ఎగ్జామినేషన్, UGC లు ఏర్పాటు చేయబడ్డాయి.</li>
+        <li>శాడ్లర్ కమిషన్ ఫలితంగా <span class="kw">మైసూర్, పాట్నా, బెనారస్, ఆలీఘర్, ఢాకా, లక్నో, హైదరాబాద్</span> పట్టణాలలో విశ్వవిద్యాలయాలు స్థాపించబడ్డాయి. (కాశీ హిందూ విశ్వవిద్యాలయం: 1916; ఉస్మానియా విశ్వవిద్యాలయం: 1918).</li>
+        <li>ప్రస్తుతం మన విశ్వవిద్యాలయం నిర్వహణ విధానానికి శాడ్లర్ కమిషన్ సిఫారసులే మార్గదర్శకం అని చెప్పవచ్చు.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 style="color: var(--accent-title); margin-bottom: 6px;">🏛️ CABE (కేంద్రీయ విద్యా సలహా బోర్డ్ - Central Advisory Board of Education):</h4>
+        <ul class="styled-list" style="margin-bottom: 0;">
+          <li><span class="kw">CABE స్థాపించబడిన సంవత్సరం:</span> <span class="kw">1921</span> (శాడ్లర్ కమిషన్ సిఫార్సుల ఆధారంగా సంభవించిన పరిణామాలలో ఇది ఒకటి).</li>
+          <li><span class="kw">1923/1929</span> ఆర్థిక మాంద్యం కారణంగా CABE మూతబడింది; తిరిగి పునరుద్ధరింపబడిన సంవత్సరం: <span class="kw">1929 / 1935</span>.</li>
+          <li><span class="kw">1921 వ సంవత్సరాన్ని</span> ఎలిమెంటరీ విద్యా చరిత్రలో ఒక <span class="kw">మైలురాయిగా</span> పేర్కొనవచ్చు; 1921 వ సంవత్సరంలో ఎలిమెంటరీ విద్యను భారతీయ మంత్రులకు అప్పగించడం జరిగింది.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12. హార్టాగ్ కమిటీ (1929) -->
+    <section class="card sec-2">
+      <div class="card-header">
+        <div class="icon-box">📊</div>
+        <h2>12. హార్టాగ్ కమిటీ (1929)</h2>
+      </div>
+      <ul class="styled-list">
+        <li>బ్రిటిష్ ప్రభుత్వం భారతదేశాన్ని భాగస్వామిగా చేస్తూ మొదటి ప్రపంచ యుద్ధ అనంతరం స్వతంత్రం ఇస్తానని వాగ్దానం చేసింది. యుద్ధం ముగిసిన తర్వాత భారతీయుల నుండి వ్యతిరేకత తట్టుకోవడం కోసం <span class="kw">1919లో బ్రిటిష్ ప్రభుత్వం రౌలత్ చట్టాన్ని</span> తయారు చేసింది.</li>
+        <li>భారతీయుల పనితీరు అసంతృప్తిగా ఉందని వారి పనితీరు మెరుగుపరచడానికి <span class="kw">1927లో సైమన్ కమిషన్</span> ఏర్పాటు చేశారు. ఈ సైమన్ కమిషన్ కు విద్యను కూడా ఒక అంశంగా బ్రిటిష్ ప్రభుత్వం చేర్చడం జరిగింది.</li>
+        <li>సైమన్ కమిషన్ సభ్యులలో ఒకడైన <span class="kw">సర్ ఫిలిప్ హార్టాగ్</span> నేతృత్వంలో విద్య గురించి అధ్యయనం చేయడం కోసం ఒక ఉప కమిటీ నియమించారు.</li>
+        <li><span class="kw">విద్యా రంగంలోని సమస్యలపై ఏర్పడిన తొలి కమిషన్: హార్టాగ్ కమిటీ (1929)</span>.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 హార్టాగ్ కమిటీ నివేదికలోని అంశాలు</h3>
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🚫 1. వృధా / అపవ్యయం (Wastage)</h4>
+          <p>ప్రాథమిక విద్యను పూర్తి చేయకుండానే <span class="kw">మధ్యలో బడి మానివేయడం</span>.</p>
+        </div>
+        <div class="mini-card">
+          <h4>⏸️ 2. స్తబ్దత / నిలుపుదల (Stagnation)</h4>
+          <p>ఉత్తీర్ణత కాకపోవడం వలన <span class="kw">ఒకే తరగతిలో ఎక్కువ సంవత్సరాలు చదవడం</span>.</p>
+        </div>
+      </div>
+
+      <ul class="styled-list">
+        <li><span class="kw">వృధా మరియు నిలుపుదల అధికంగా ఉండడానికి కారణాలు:</span> మారుమూల గ్రామీణ ప్రాంతాలు అధికంగా ఉండడం, సరైన రవాణా సౌకర్యాలు లేకపోవడం, ఎక్కువగా పేదరికం, నిరక్షరాస్యత, అనారోగ్య పరిస్థితులు ఉండడం, కులం, మతం అనేవి అత్యంత ప్రధాన అడ్డంకులుగా ఉన్నాయి.</li>
+        <li>వృధా మరియు స్తబ్దతను నివారించడానికి పాఠశాలల్లో ప్రమాణాలు పెంచాలని, అందుకు <span class="kw">గుణాత్మక ఉపాధ్యాయుల నియామకం</span> జరగాలని హార్టాగ్ కమిటీ సూచించింది.</li>
+        <li>శాడ్లర్ కమిషన్ సూచనల తర్వాత విశ్వవిద్యాలయాల సంఖ్య పెరిగింది అయితే వాటిలో విద్యా ప్రమాణాలు దిగజారాయి; విద్యా ప్రమాణాలు పెంచడానికి చర్యలు తీసుకోవాలి.</li>
+        <li>ఉన్నత పాఠశాల స్థాయిలో వాణిజ్య, పారిశ్రామిక కోర్సులను ప్రవేశపెట్టి వాటిలో విద్యార్థులు చేరేందుకు ప్రోత్సహించి తద్వారా చదువుకున్న నిరుద్యోగులను తగ్గించాలి.</li>
+        <li>ఉపాధ్యాయ శిక్షణ కేంద్రాల్లో ప్రమాణాలు చాలా తక్కువగా ఉన్నాయి; సమర్థవంతమైన ఉపాధ్యాయులను నియమించి ఆధునిక బోధనా పద్ధతులు ప్రవేశపెట్టి స్థాయిని పెంచాలి.</li>
+        <li>స్త్రీ విద్య వ్యాప్తికి చర్య తీసుకోవాలి.</li>
+        <li>1929 సంవత్సరంలో వచ్చిన ఆర్థిక మాంద్యం వలన నిధులు లేకపోవడంతో హార్టాగ్ కమిటీ సిఫారసులు చాలావరకు అమలు చేయలేదు.</li>
+        <li>ఈ కమిటీ గుణాత్మక విద్యను అందించాలనే ఉద్దేశంతో విద్యా విస్తరణను నిలుపు చేసి ఉన్న వాటిలో ప్రమాణాలు పెంచమని సూచించగా, దానివలన వనరులు లేని పాఠశాలలు మూసివేయడం ప్రారంభమైంది. ఈ కారణం వలన <span class="kw">1930 నుంచి 1937 మధ్యకాలంలో ఒక్క మద్రాస్ రాష్ట్రంలోనే 5000 వరకు పాఠశాలలు</span> మూసివేయడం జరిగింది.</li>
+        <li><span class="kw">CABE</span> అనే సంస్థను హార్టాగ్ కమిటీ సిఫార్సుల మేరకు తిరిగి పునరుద్ధరించారు.</li>
+      </ul>
+    </section>
+
+    <!-- 13. అబట్ - వుడ్ నివేదిక (1937) -->
+    <section class="card sec-3">
+      <div class="card-header">
+        <div class="icon-box">🛠️</div>
+        <h2>13. అబట్ – వుడ్ నివేదిక (1937)</h2>
+      </div>
+      <ul class="styled-list">
+        <li><span class="kw">1937 వ సంవత్సరంలో</span> అబట్, వుడ్ ఆధ్వర్యంలో విద్యా విధానంపై సమీక్ష జరిగింది.</li>
+        <li>ఈ కమిటీ తన నివేదికలో <span class="kw">బాల్య విద్య మరియు సాధారణ విద్యకు</span> సంబంధించి అనేక అంశాలను సిఫారసు చేయడం జరిగింది.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 అబట్ – వుడ్ కమిటీ సూచనలు</h3>
+      <ul class="styled-list">
+        <li>బాలికల విద్య నిర్లక్ష్యంగా ఉంది; దీనిపైన ప్రత్యేక శ్రద్ధ చూపించి <span class="kw">మహిళా ఉపాధ్యాయులను</span> నియమించాలి.</li>
+        <li>ఉపాధ్యాయులకు <span class="kw">రెండు సంవత్సరాల వృత్తి విద్యపై</span> శిక్షణ ఇవ్వాలి.</li>
+        <li>నిజ జీవితానికి పనికి వచ్చే విధంగా విద్యాసాంకేతిక శాస్త్రంలో శిక్షణ ఇవ్వాలి.</li>
+        <li>శిశువిద్యకు ప్రాధాన్యమిస్తూ <span class="kw">కృత్యాలు, ఆటలు, పాటల ద్వారా</span> బోధన చేయాలి.</li>
+        <li>కృత్యాలకు అధిక ప్రాధాన్యమిస్తూ పాఠ్యాంశ బోధనపై తక్కువ ఆధారపడాలి.</li>
+        <li>ప్రాథమిక, మాధ్యమిక విద్యా స్థాయిలో నుంచి వృత్తి విద్యా కోర్సులను ప్రోత్సహించి వృత్తి విద్య మండలాలను స్థాపించాలి.</li>
+        <li>ప్రాథమిక స్థాయిలో పాఠ్య ప్రణాళిక గ్రామ పరిసరాలకు అనుగుణంగా ఉండి, <span class="kw">బోధన భాష మాతృభాష</span> అయి ఉండాలి.</li>
+        <li>సెకండరీ స్థాయిలో విద్యను వృత్తిపరం చేయాలి; గృహ పరిశ్రమలు, వ్యవసాయ విద్యకు అవకాశాలు కల్పించాలి.</li>
+        <li>సెకండరీ స్థాయిలో విద్యార్థులకు <span class="kw">ఇంగ్లీషు ఒక తప్పనిసరి పాఠ్యాంశంగా</span> ఉండాలి.</li>
+        <li>స్థానిక పరిస్థితులకు అనుగుణంగా వృత్తుల ఎంపిక జరగాలి; సాంకేతిక విద్యను ఆర్థిక పరిశ్రమల అభివృద్ధికి అనుసంధానించాలి.</li>
+        <li>నైపుణ్యాల శిక్షణ కోసం విద్యారంగంలో శిక్షణ కేంద్రాలు స్థాపించాలి.</li>
+        <li>ప్రతి రాష్ట్రంలో <span class="kw">ఉపాధి కల్పనా సలహా కమిటీ</span> స్థాపించాలి.</li>
+        <li>ముఖ్యమైన కేంద్రాలలో <span class="kw">పాలిటెక్నిక్ సంస్థలు</span> స్థాపించాలి.</li>
+      </ul>
+    </section>
+
+    <!-- 14. స్వదేశీ ఉద్యమం (3 దశలు) & బేసిక్ విద్యా విధానం (1937) -->
+    <section class="card sec-4">
+      <div class="card-header">
+        <div class="icon-box">🇮🇳</div>
+        <h2>14. స్వదేశీ ఉద్యమం (3 దశలు) & బేసిక్ విద్యా విధానం (1937)</h2>
+      </div>
+      <ul class="styled-list">
+        <li>భారతీయ విద్యా చరిత్రలో <span class="kw">1937 నుండి 1947 మధ్య కాలాన్ని "A Decade of Provincial Autonomy" (ప్రాంతీయ స్వయం ప్రతిపత్తి దశాబ్దం)</span> అంటారు.</li>
+        <li>ఈ కాలంలో చెప్పుకోదగ్గ ముఖ్యమైన పద్ధతి: <span class="kw">వార్ధా పద్ధతి</span> (తర్వాత <span class="kw">బేసిక్ ఎడ్యుకేషన్</span> గా మారింది).</li>
+        <li><span class="kw">1905 లో</span> భారతీయ స్వదేశీ ఉద్యమం ప్రారంభమైన తర్వాత జాతీయ విద్యా ఉద్యమాన్ని <span class="kw">మూడు దశలుగా</span> పేర్కొనవచ్చు.</li>
+        <li>లార్డ్ మెకాలే ప్రతిపాదించిన అధోముఖ వడపోత సిద్ధాంతం, లార్డ్ కర్జన్ తీసుకొచ్చిన విద్యా మార్పుల వలన ఉద్యోగ అవకాశాలు కొంతమందికే కల్పించి సామాన్య ప్రజలకు అవకాశం లేకపోవడం వలన ఈ స్వదేశీ ఉద్యమం ప్రారంభమైంది.</li>
+      </ul>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>🚩 మొదటి దశ (1905 – 1910)</h4>
+          <ul class="styled-list">
+            <li>"ఈ విద్య మాకొద్దు" అని ఆవేశంతో స్వదేశీ ఉద్యమంగా బెంగాల్ లో మొదలై, భారతీయులు తమ విద్యాసంస్థలను ఆరంభించారు.</li>
+            <li>నాయకత్వం వహించిన ప్రముఖులు: <span class="kw">రవీంద్రనాథ్ ఠాగూర్, అరవింద్ ఘోష్</span> మొదలైన వారు.</li>
+            <li>కలకత్తాలో <span class="kw">అరవింద్ ఘోష్</span> ప్రిన్సిపాల్ గా నేషనల్ కౌన్సిల్ ఆఫ్ ఎడ్యుకేషన్ ఆధ్వర్యంలో నేషనల్ కాలేజీ స్థాపించారు.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>🕊️ రెండవ దశ (1911 – 1922)</h4>
+          <ul class="styled-list">
+            <li>గాంధీజీ నాయకత్వంలో అహింస సిద్ధాంతం, సహాయ నిరాకరణ ఉద్యమం వలన ప్రజలు బ్రిటిష్ విద్యాలయాల నుండి చదువు మాన్పించారు.</li>
+            <li>1920లో భారత జాతీయ కాంగ్రెస్ నిర్ణయం ప్రకారం పిల్లలను భారతీయ విద్యాసంస్థలలో చేర్పించారు. హిందువులు, ముస్లింలు కలిసి పనిచేశారు.</li>
+            <li><span class="kw">1919 భారత ప్రభుత్వ చట్టం</span> అమలైన రెండు సంవత్సరాల తర్వాత <span class="kw">1921 లో</span> భారతీయ మంత్రులకు ప్రాథమిక విద్య నియంత్రణ అప్పగించడం జరిగింది.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>📜 మూడవ దశ (1930 – 1938)</h4>
+          <ul class="styled-list">
+            <li><span class="kw">1923 నుండి 1929 వరకు</span> మధ్య కాలాన్ని <span class="kw">"నిశ్శబ్ద కాలం"</span> అంటారు.</li>
+            <li>గాంధీజీ గారి శాసనోల్లంఘన ఉద్యమంతో భారతీయులకు కావలసిన విద్యా ప్రణాళికను రూపొందించారు.</li>
+            <li><span class="kw">1937 లో గాంధీజీ వార్ధాలో జాకీర్ హుస్సేన్</span> తో కలిసి ప్రాతిపదిక విద్యను ప్రవేశపెట్టారు (1945 లో <span class="kw">నయీ తాలీమ్</span> పేరుతో అమలు చేశారు).</li>
+            <li><span class="kw">1939 నుండి 1944 మధ్య కాలాన్ని "చీకటి కాలం"</span> అంటారు.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub-title">🔹 బేసిక్ విద్యా విధానం (1937)</h3>
+      <ul class="styled-list">
+        <li>ఈ విద్యా విధానాన్ని <span class="kw">నయీ తాలీమ్, వార్ధా స్కీమ్, బేసిక్ శిక్షణ, ప్రాతిపదిక విద్య</span> అంటారు.</li>
+        <li>బేసిక్ విద్యా విధానం <span class="kw">గాంధీజీ</span> ఆలోచనల ఫలితం; ఇది ఒక జీవన విధానం.</li>
+        <li>బ్రిటిష్ వారి కాలంలో రూపొందించిన <span class="kw">మొదటి స్వదేశీ విద్యగా</span> బేసిక్ విద్యా విధానాన్ని పిలుస్తారు.</li>
+        <li>గాంధీజీ జాతీయ నిర్మాణం కోసం విద్యను ఒక ప్రభావవంతమైన సాధనంగా భావించి, విద్య వ్యక్తి మూర్తిమత్వాన్ని అన్ని కోణాల నుండి అభివృద్ధి చేయగలగాలని తెలియజేశారు.</li>
+      </ul>
+
+      <div class="quote-box">
+        💬 1931 వ సంవత్సరంలో రెండవ రౌండ్ టేబుల్ సమావేశంలో గాంధీజీ మాట్లాడుతూ: "భారతదేశంలో అత్యల్ప అక్షరాస్యత ఉందని, సామూహిక విద్యలో ఈ బాధాకరమైన పరిస్థితికి బ్రిటిష్ ప్రభుత్వ విధానాలే కారణమని, ప్రస్తుత విద్యా వ్యవస్థ వ్యర్థమైనది కానీ నిస్సందేహంగా హానికరం మాత్రం కాదు" అని మహాత్మా గాంధీ వ్యాఖ్యానించారు.
+      </div>
+
+      <ul class="styled-list">
+        <li>బేసిక్ విద్యా విధానం ప్రకారం విద్య అనేది ప్రతి విద్యార్థికి <span class="kw">"సంపాదిస్తూ అభ్యసించు, అభ్యసిస్తూ సంపాదించు" (Learn while Earn / Earn while Learn)</span> అనే సూత్రం ఆధారంగా రూపొందించబడింది.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      ✨ విద్యా దృక్పథాలు (Perspectives in Education) – చార్లెస్ గ్రాంట్ నుండి బేసిక్ విద్యా విధానం (1937) వరకు పూర్తి డిజిటల్ నోట్స్ ✨
+    </footer>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const modeText = document.getElementById('modeText');
+    const body = document.body;
+
+    if (localStorage.getItem('pieTheme3') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.checked = true;
+      modeText.textContent = '🌙 Dark';
+    }
+
+    themeToggle.addEventListener('change', () => {
+      if (themeToggle.checked) {
+        body.classList.add('dark-mode');
+        modeText.textContent = '🌙 Dark';
+        localStorage.setItem('pieTheme3', 'dark');
+      } else {
+        body.classList.remove('dark-mode');
+        modeText.textContent = '☀️ Day';
+        localStorage.setItem('pieTheme3', 'light');
+      }
+    });
+  </script>
+</body>
+</html>

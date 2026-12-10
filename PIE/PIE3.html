@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారతదేశ విద్యా చరిత్ర - భాగము 3 (బ్రిటిష్ విద్యా విధానాలు)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --header-grad: linear-gradient(135deg, #1e3a8a, #6d28d9);
+      --badge-bg: rgba(255, 255, 255, 0.18);
+
+      /* Section Accent Colors (Day) */
+      --c1-bg: #eff6ff; --c1-border: #2563eb; --c1-title: #1e40af;
+      --c2-bg: #fffbeb; --c2-border: #d97706; --c2-title: #92400e;
+      --c3-bg: #f5f3ff; --c3-border: #7c3aed; --c3-title: #5b21b6;
+      --c4-bg: #ecfdf5; --c4-border: #059669; --c4-title: #065f46;
+      --c5-bg: #fff1f2; --c5-border: #e11d48; --c5-title: #9f1239;
+      --c6-bg: #ecfeff; --c6-border: #0891b2; --c6-title: #155e75;
+      --c7-bg: #fefce8; --c7-border: #ca8a04; --c7-title: #854d0e;
+    }
+
+    body.dark-mode {
+      --bg-color: #0b1120;
+      --surface-color: #131c31;
+      --text-color: #f1f5f9;
+      --muted-text: #cbd5e1;
+      --border-color: #26334d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --header-grad: linear-gradient(135deg, #172554, #4c1d95);
+
+      /* Section Accent Colors (Dark) */
+      --c1-bg: #172554; --c1-border: #60a5fa; --c1-title: #93c5fd;
+      --c2-bg: #451a03; --c2-border: #fbbf24; --c2-title: #fde68a;
+      --c3-bg: #2e1065; --c3-border: #a78bfa; --c3-title: #c4b5fd;
+      --c4-bg: #064e3b; --c4-border: #34d399; --c4-title: #6ee7b7;
+      --c5-bg: #4c0519; --c5-border: #fb7185; --c5-title: #fda4af;
+      --c6-bg: #083344; --c6-border: #22d3ee; --c6-title: #67e8f9;
+      --c7-bg: #422006; --c7-border: #facc15; --c7-title: #fef08a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mandali', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 50px;
+    }
+
+    /* Top Sticky Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.35s ease;
+    }
+
+    .brand-tag {
+      font-weight: bold;
+      font-size: 19px;
+      color: var(--c1-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Animated Day/Dark Toggle Switch */
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--muted-text);
+    }
+
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 64px;
+      height: 32px;
+    }
+
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      transition: 0.4s;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-size: 14px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #ffffff;
+      transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #312e81, #0f172a);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(32px);
+      background-color: #fde047;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--header-grad);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      border-top: 6px solid var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      color: var(--accent-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .card-header h2 {
+      font-size: 25px;
+      color: var(--accent-title);
+      line-height: 1.3;
+    }
+
+    /* Section Colors */
+    .sec-1 { --accent-bg: var(--c1-bg); --accent-border: var(--c1-border); --accent-title: var(--c1-title); }
+    .sec-2 { --accent-bg: var(--c2-bg); --accent-border: var(--c2-border); --accent-title: var(--c2-title); }
+    .sec-3 { --accent-bg: var(--c3-bg); --accent-border: var(--c3-border); --accent-title: var(--c3-title); }
+    .sec-4 { --accent-bg: var(--c4-bg); --accent-border: var(--c4-border); --accent-title: var(--c4-title); }
+    .sec-5 { --accent-bg: var(--c5-bg); --accent-border: var(--c5-border); --accent-title: var(--c5-title); }
+    .sec-6 { --accent-bg: var(--c6-bg); --accent-border: var(--c6-border); --accent-title: var(--c6-title); }
+    .sec-7 { --accent-bg: var(--c7-bg); --accent-border: var(--c7-border); --accent-title: var(--c7-title); }
+
+    /* Sub-headings */
+    h3.sub-title {
+      font-size: 21px;
+      color: var(--accent-title);
+      margin: 20px 0 10px;
+      padding: 6px 14px;
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      border-radius: 8px;
+    }
+
+    /* Lists */
+    ul.styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    ul.styled-list li {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    ul.styled-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-border);
+      font-weight: bold;
+    }
+
+    ol.num-list {
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    ol.sub-num-list {
+      padding-left: 24px;
+      margin: 8px 0 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--accent-bg);
+      padding-top: 10px;
+      padding-bottom: 10px;
+      padding-right: 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent-border);
+    }
+
+    .kw {
+      font-weight: bold;
+      color: var(--accent-title);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .mini-card h4 {
+      color: var(--accent-title);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: var(--accent-bg);
+      border: 1px dashed var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .results-box {
+      background: var(--c4-bg);
+      border: 1px solid var(--c4-border);
+      border-left: 6px solid var(--c4-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-top: 18px;
+    }
+
+    .results-box h3 {
+      color: var(--c4-title);
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .results-box ul.styled-list li::before {
+      color: var(--c4-border);
+    }
+
+    .results-box .kw {
+      color: var(--c4-title);
+    }
+
+    .quote-box {
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .card { padding: 18px 16px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar with Day/Dark Toggle -->
+  <div class="top-bar">
+    <div class="brand-tag">📘 విద్యా దృక్పథాలు (PIE) - చార్టర్ చట్టాలు & నివేదికలు</div>
+    <div class="theme-switch-wrapper">
+      <span class="theme-label" id="modeText">☀️ Day</span>
+      <label class="theme-switch" aria-label="Toggle Day and Dark Mode">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider">
+          <span>☀️</span>
+          <span>🌙</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <h1>📜 భారతదేశ విద్యా చరిత్ర – బ్రిటిష్ చట్టాలు & నివేదికలు</h1>
+      <p>చార్లెస్ గ్రాంట్ • 1813 ఛార్టర్ చట్టం • ప్రాక్-పాశ్చాత్య వాదం • 1833 ఛార్టర్ చట్టం • లార్డ్ మెకాలే ప్రతిపాదనలు • చార్లెస్ వుడ్స్ డిస్పాచ్ (1854)</p>
+      <div class="hero-badges">
+        <span class="badge">AP DSC / TRT పూర్తి నోట్స్</span>
+        <span class="badge">100% సమాచారం</span>
+      </div>
+    </header>
+
+    <!-- 1. చార్లెస్ గ్రాంట్ -->
+    <section class="card sec-1">
+      <div class="card-header">
+        <div class="icon-box">👤</div>
+        <h2>1. చార్లెస్ గ్రాంట్ (ఆధునిక భారతీయ విద్యకు పితామహుడు)</h2>
+      </div>
+      <ul class="styled-list">
+        <li><span class="kw">చార్లెస్ గ్రాంట్</span> ను <span class="kw">"ఆధునిక భారతీయ విద్యకు పితామహుడు"</span> లాంటి వారు అని పిలుస్తారు.</li>
+        <li>భారతీయులకు <span class="kw">ఇంగ్లీష్ విద్య ప్రాధాన్యత గురించి మొట్టమొదటగా నొక్కి చెప్పింది</span> చార్లెస్ గ్రాంట్.</li>
+        <li><span class="kw">1773 వ సంవత్సరంలో</span> సామాన్య కంపెనీ అధికారిగా భారతదేశం వచ్చి ఇక్కడ సంస్కృతి, విధానాన్ని ఆకళింపు చేసుకుని భారతీయులు అత్యంత వెనుకబడిన పరిస్థితుల్లో నీచమైన జీవితాన్ని గడుపుతున్నారని చార్లెస్ గ్రాంట్ పేర్కొన్నారు.</li>
+        <li>భారతీయుల యొక్క ఈ స్థితిని బాగు చేయడానికి <span class="kw">ఆంగ్ల భాష, క్రైస్తవ మత వ్యాప్తి</span> ఈ రెండు మార్గాలే వారిని నాగరికులను చేయుటకు ప్రధాన సాధనాలు అని చార్లెస్ గ్రాంట్ పేర్కొన్నారు.</li>
+        <li><span class="kw">1792 సంవత్సరంలో</span> కంపెనీ ప్రతినిధిగా బ్రిటిష్ పార్లమెంటులో <span class="kw">"అబ్జర్వేషన్స్" (Observations)</span> అనే ఒక పుస్తకాన్ని సమర్పించాడు.</li>
+        <li>ఈ గ్రంథంలో ఇంగ్లీష్ భాష, క్రైస్తవ మత వ్యాప్తి భారతీయుల నీచమైన దౌర్భాగ్య పరిస్థితుల నుంచి మేలుకొలుపుతుందని పేర్కొన్నారు.</li>
+      </ul>
+
+      <div class="quote-box">💬 "ఇంగ్లీష్ భాష నూతన భావాలు నేర్చుకోవడానికి తాళం చెవి లాంటిది." — చార్లెస్ గ్రాంట్</div>
+
+      <ul class="styled-list">
+        <li>భారతదేశంలో ఇంగ్లీష్ బోధనా భాషగా ఉండాలని తన వాదనను బలపరిచి బ్రిటిష్ పార్లమెంట్లో తీర్మానం ప్రవేశపెట్టడానికి చార్లెస్ గ్రాంట్ <span class="kw">విల్ బర్ ఫోర్స్ (Wilberforce)</span> అనే సభ్యుని సహాయం తీసుకున్నాడు.</li>
+        <li>బ్రిటిష్ పార్లమెంట్ ఈ తీర్మానాన్ని ఆమోదించకపోయినా, ఆచరణలో ఈస్ట్ ఇండియా కంపెనీ చార్లెస్ గ్రాంట్ సూచనలను అమలుపరిచింది.</li>
+        <li>చార్లెస్ గ్రాంట్ యొక్క సూచనల ఫలితంగా <span class="kw">1813 వ సంవత్సరంలో ఛార్టర్ చట్టం</span> రూపొందించబడింది.</li>
+      </ul>
+    </section>
+
+    <!-- 2. 1813 ఛార్టర్ చట్టం -->
+    <section class="card sec-2">
+      <div class="card-header">
+        <div class="icon-box">⚖️</div>
+        <h2>2. 1813 ఛార్టర్ చట్టం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>భారతీయ విద్యా చరిత్రలో <span class="kw">కీలక మలుపుగా</span> దీనిని పేర్కొనవచ్చు. భారతదేశంలో విద్యకు ఒక నూతన మార్గాన్ని ఇచ్చింది.</li>
+        <li>ఈ చట్టం <span class="kw">స్టేట్ ఎడ్యుకేషన్ సిస్టం (State Education System)</span> ఆవిర్భావానికి నాంది పలికింది.</li>
+        <li>చార్లెస్ గ్రాంట్ సూచనల ఆధారంగా 1813 ఛార్టర్ చట్టాన్ని బ్రిటిష్ పార్లమెంట్ ఆమోదించింది.</li>
+        <li><span class="kw">ఛార్టర్</span> అనగా <span class="kw">ఒప్పందం</span> అని అర్థం.</li>
+        <li>ఈ చట్టాన్ని <span class="kw">ఈస్ట్ ఇండియా కంపెనీ నిబంధనల చట్టం</span> అని పిలుస్తారు.</li>
+        <li><span class="kw">"భారత ప్రజల విద్యాభివృద్ధి బాధ్యతను పెంచిన చట్టం"</span> అని కూడా 1813 ఛార్టర్ చట్టాన్ని పిలుస్తారు.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 1813 ఛార్టర్ చట్టంలోని ముఖ్యమైన అంశాలు</h3>
+      <ul class="styled-list">
+        <li>క్రైస్తవ మిషనరీలకు తమ మతాన్ని ప్రచారం చేసుకోవడానికి స్వేచ్ఛ ఇవ్వాలి, చక్కటి వసతులు కల్పించాలి.</li>
+        <li>భారతీయులకు విద్యను, శాస్త్ర సాహిత్య విజ్ఞాన పరిజ్ఞానాన్ని అందించి విద్యావంతులను చేసే బాధ్యత పూర్తిగా ఈస్టిండియా కంపెనీ తీసుకోవాలి.</li>
+        <li>భారతీయ విద్య కోసం <span class="kw">సంవత్సరానికి లక్ష రూపాయలు (₹1,00,000)</span> కేటాయించి భారతదేశ సంస్కృతి, సాహిత్యాలు, కవులు, పండితులను కూడా ప్రోత్సహించాలి.</li>
+        <li>భారతీయ పౌరులను ప్రభుత్వ ఉద్యోగాలలో జాతి, కులం ఆధారంగా వివక్ష చూపకూడదు (తీసుకోకూడదు).</li>
+        <li>బెంగాల్ గవర్నర్ ను ఉన్నతాధికారిగా గుర్తిస్తూ ఇతర గవర్నర్లు కూడా అతను అనుసరించిన విధానాలే పాటించాలి.</li>
+        <li>భారతదేశంలో ఆంగ్ల భాష మాత్రమే భారతీయులలో విప్లవాత్మకమైన మార్పు తీసుకువచ్చి నాగరికులను చేస్తుందని నమ్మి, మొదట పాఠశాలల్లో ఆంగ్లేయ ఉపాధ్యాయులను నియమించి, భారతీయులు అందుబాటులోకి వచ్చిన తర్వాత వారిని నియమించాలి.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 style="color: var(--accent-title); margin-bottom: 6px;">⚠️ 1813 ఛార్టర్ చట్టం అమలులో వివాదాలు - 3 ప్రధాన కారణాలు:</h4>
+        <p style="margin-bottom: 8px;">ఈ చట్టం ఫలితంగా అనేక ప్రభుత్వ, ప్రైవేటు పాఠశాలలు స్థాపించబడినా, వాటిని అమలు చేయడంలో అనేక వివాదాలు వచ్చాయి:</p>
+        <ol class="num-list">
+          <li>1813 ఛార్టర్ చట్టంలో <span class="kw">బోధనా భాషగా ఏ భాష ఉండాలి</span> అనే అంశం పైన స్పష్టత లేదు. అందువలన కొందరు స్వదేశీ భాషలే బోధనా భాషగా ఉండాలి అన్నారు.</li>
+          <li>చట్టంలో <span class="kw">విద్యా లక్ష్యం స్పష్టంగా లేదు</span>. ఏ విద్యార్థికి ఎంత ఖర్చు చేయాలి, స్వదేశీ విద్యా లేదా పాశ్చాత్య విద్య దేనిని ప్రోత్సహించాలనే విషయం తెలియజేయలేదు.</li>
+          <li>కంపెనీనే పూర్తిగా విద్యా బాధ్యత చేపట్టాలా లేక ప్రైవేట్ వ్యక్తులకే ఈ బాధ్యతను వదిలివేయాలా, మిషనరీలు స్వేచ్ఛగా విద్యాసంస్థలు ఏర్పాటు చేసుకుని తమ మతాన్ని వ్యాప్తి చేసుకోవచ్చా వంటి అంశాలు తలెత్తాయి.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. ప్రాక్ - పాశ్చాత్య వాదం -->
+    <section class="card sec-3">
+      <div class="card-header">
+        <div class="icon-box">⚔️</div>
+        <h2>3. ప్రాక్ – పాశ్చాత్య వాదం (Orientalist vs Anglicist Controversy)</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h4>🪔 ప్రాచ్య వాదం (Orientalists)</h4>
+          <ul class="styled-list">
+            <li><span class="kw">ప్రాచ్య విద్య అనగా భారతీయ విద్య.</span> ఈస్ట్ ఇండియా కంపెనీలో కొందరు ప్రాచ్య విద్యకు ప్రాధాన్యత ఇవ్వాలని పేర్కొన్నారు.</li>
+            <li>వీరు భారతీయ భాష, సంస్కృతి, పాశ్చాత్య సంస్కృతి కంటే ఉన్నతమైనదని, భారతీయులు ఆంగ్లభాషను అర్థం చేసుకోలేరని, కాబట్టి భారతీయ భాషల్లోనే సంప్రదాయ భారతీయ విద్యను కొనసాగించాలని పేర్కొన్నారు.</li>
+            <li>విద్య కోసం కేటాయించిన <span class="kw">లక్ష రూపాయల నిధిని</span> ప్రాచ్య భాషలైన <span class="kw">సంస్కృతం, అరబిక్, పర్షియన్</span> బోధనా భాషల మాధ్యమంగా భారతీయ విద్యను పెంపొందించాలని వీరి వాదన.</li>
+            <li><span class="kw">ప్రాచ్య విద్యకు ప్రాధాన్యత ఇచ్చిన వారు:</span> వారన్ హేస్టింగ్స్, లార్డ్ మింటో, H. విల్సన్, ప్రిన్సెప్ (ప్రిన్ సన్).</li>
+            <li>వీరి వాదన ఫలితంగా వారణాసిలో సంస్కృత పాఠశాల, కలకత్తాలో మదరసాలు స్థాపించబడ్డాయి. ఆంగ్ల సాహిత్యాలు కూడా భారతీయ భాషలలోనికి అనువాదం చేశారు. భారతీయ విద్యార్థులకు ఉపకార వేతనం ఇస్తూ ఆసక్తి గల వారికి మాత్రమే బోధించాలని సూచించారు.</li>
+          </ul>
+        </div>
+
+        <div class="mini-card">
+          <h4>🌐 పాశ్చాత్య వాదులు (Anglicists)</h4>
+          <ul class="styled-list">
+            <li>దీనినే <span class="kw">ఆంగ్లిస్ట్ వాదం</span> అంటారు.</li>
+            <li>భారతీయులలో నాగరికత పెంపొందించడానికి <span class="kw">ఇంగ్లీష్ భాష తప్పనిసరి</span> అని వీరు భావించారు.</li>
+            <li><span class="kw">పాశ్చాత్య వాదాన్ని బలపరిచిన ప్రముఖులు:</span> చార్లెస్ గ్రాంట్, లార్డ్ మెకాలే, ఫెర్రీ, ఎర్స్కిన్ (ఎర్క్విన్).</li>
+            <li>పాశ్చాత్య వాదుల ప్రకారం భారతీయులు అనాగరికులు కాబట్టి విద్యానిధి లక్ష రూపాయలను ఆంగ్లభాష, పాశ్చాత్య సంస్కృతిని పెంపొందించడానికి మాత్రమే ఖర్చు చేయాలి.</li>
+            <li>భారతీయ భాషల కంటే ఆంగ్లభాష గొప్పది, ఆంగ్ల భాషలో బోధిస్తే ప్రభుత్వ విధానానికి తోడ్పాటుగా ఉంటుంది అని పేర్కొన్నారు.</li>
+            <li>భారతీయులలో అజ్ఞానం అనే అంధకారాన్ని తొలగించడానికి, దురాచారాలను దూరం చేయడానికి ఆంగ్ల వాదం తప్పనిసరి అని <span class="kw">ఆంగ్ల వాదాన్ని బలపరిచిన భారతీయుడు: రాజా రామ్మోహన్ రాయ్</span>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <ul class="styled-list">
+          <li>ఈ ప్రాచ్య, పాశ్చాత్య సమస్యకు <span class="kw">1839 వ సంవత్సరంలో లార్డ్ ఆక్లాండ్ ప్రకటనలతో</span> ముగింపు వచ్చింది.</li>
+          <li><span class="kw">రెండు పక్షాలు ఏకీభవించిన రెండు అంశాలు:</span>
+            <br>1. <span class="kw">మొదటిది:</span> కంపెనీకి ఉన్న పరిమిత వనరుల దృష్ట్యా అందరికీ విద్యను అందించడం సాధ్యం కాదు. దీనివలన <span class="kw">అధోముఖ వడపోత సిద్ధాంతాన్ని (Downward Filtration Theory)</span> ప్రవేశపెట్టారు. దీని ప్రకారం కొంతమంది ఉన్నత వర్గాల వారికి మొదట విద్యా అవకాశాలు కల్పించాలని, వారి ద్వారా దిగువ తరగతి ప్రజలకు దానంతట అదే ప్రచారం అవుతుందని పేర్కొన్నారు. అధోముఖ వడపోత సిద్ధాంతం గురించి చెప్పినది <span class="kw">లార్డ్ మెకాలే</span>.
+            <br>2. <span class="kw">రెండవది:</span> ఈ రెండు పక్షాల వారు జ్ఞాన శాస్త్రాలలో విద్య <span class="kw">ఇంగ్లీష్ భాష ద్వారానే</span> సాధ్యమవుతుందని అంగీకరించారు.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 1813 ఛార్టర్ చట్టం అనంతర పరిణామాలు -->
+    <section class="card sec-4">
+      <div class="card-header">
+        <div class="icon-box">🏛️</div>
+        <h2>4. 1813 ఛార్టర్ చట్టం అనంతర పరిణామాలు</h2>
+      </div>
+      <ul class="styled-list">
+        <li>ఈ చట్టం అధికారులలో విద్యాసేవ అనధికారికంగా చేయాలనే ఆలోచన కల్పించింది. ముంబై గవర్నర్ <span class="kw">ఎల్ఫిన్ స్టన్</span>, మద్రాస్ గవర్నర్ <span class="kw">మన్రో</span>, కలకత్తా గవర్నర్ జనరల్ <span class="kw">మింటో</span> మొదలైన వారు ఈ విధంగా సేవ చేశారు.</li>
+        <li>బెంగాల్ గవర్నర్ <span class="kw">మింటో</span> మాతృభాషలో బోధన చేస్తూనే పర్షియన్, సంస్కృతం, ఇంగ్లీషులో కూడా బోధన చేయాలని సూచించాడు. అలాగే హిందూ బాలికల కోసం ప్రత్యేకంగా పాఠశాలలను ఏర్పాటు చేసి కుట్లు, అల్లికలు వంటివి నేర్పించాడు.</li>
+        <li>బొంబాయి రాష్ట్ర గవర్నర్ <span class="kw">ఎల్ఫిన్ స్టన్</span> అనేక విద్యా కార్యక్రమాలు అభివృద్ధి చేశాడు. <span class="kw">"ఎల్ఫిన్ స్టన్ స్కూల్ అండ్ స్కూల్ బుక్స్ సొసైటీ"</span> అనే సంస్థను స్థాపించి విద్యకు సేవ చేస్తూనే విద్య గురించి ఒక నివేదికను ఇచ్చారు.</li>
+        <li>భారతీయుడైన <span class="kw">ఈశ్వరచంద్ర విద్యాసాగర్</span> పర్యవేక్షణలో కలకత్తా పరిసర ప్రాంతాలలో అనేక బాలికల పాఠశాలలు ఏర్పాటు చేయబడ్డాయి.</li>
+        <li><span class="kw">రాజా రామ్మోహన్ రాయ్</span> <span class="kw">1817 లో హిందూ కళాశాల</span> స్థాపించుటకు కృషిచేసి ఉన్నత విద్యను అందించుటకు పాటుపడ్డారు.</li>
+        <li>బాలికల విద్యను ప్రోత్సహించడంలో కృషిచేసిన పాశ్చాత్య విద్యావేత్త: <span class="kw">J.E.D. బెథ్యూన్ (బెథ్యూస్)</span>.</li>
+        <li><span class="kw">పూనా సంస్కృత కళాశాల</span> ఎవరి ఆధ్వర్యంలో ఏర్పాటు చేయబడింది: <span class="kw">కెప్టెన్ జార్విస్ కాండీ</span>. ఇక్కడ భారతీయ శాస్త్రాలైన వేదాలు, వ్యాకరణం, తర్కం, ఆయుర్వేదం నేర్పించేవారు.</li>
+        <li><span class="kw">కాండీ</span> ఇంజనీరింగ్ తరగతులను భారతీయులకు అర్థమయ్యేలా ప్రాంతీయ భాష అయిన <span class="kw">కొంకణి, మరాఠీలలో</span> తర్జుమా చేసి బోధించే ప్రయత్నం చేశాడు.</li>
+        <li><span class="kw">మైసూర్ రాజు</span> మద్రాసులో విద్యాసంస్థలు ప్రారంభించారు. <span class="kw">ఫ్రేజర్</span> అనే వ్యక్తి ఢిల్లీలో విద్యాసంస్థలు ప్రారంభించారు.</li>
+        <li>కాశీలో <span class="kw">మదన మోహన మాలవ్య</span> హిందూ పాఠశాలను ప్రారంభించారు; అదే తర్వాత <span class="kw">బెనారస్ హిందూ విశ్వవిద్యాలయంగా (BHU)</span> మారింది. మదన మోహన మాలవ్య గారు ఆసియాలోనే అతిపెద్దదైన హిందూ రెసిడెన్షియల్ విశ్వవిద్యాలయాన్ని <span class="kw">అనిబిసెంట్</span> గారితో కలిసి ప్రారంభించారు.</li>
+      </ul>
+    </section>
+
+    <!-- 5. 1833 ఛార్టర్ చట్టం -->
+    <section class="card sec-5">
+      <div class="card-header">
+        <div class="icon-box">📑</div>
+        <h2>5. 1833 ఛార్టర్ చట్టం</h2>
+      </div>
+      <ul class="styled-list">
+        <li>బ్రిటిష్ కాలం నాటి పరిస్థితుల దృష్ట్యా ప్రజలు ఎక్కువగా ఆంగ్ల విద్య వైపుకు మొగ్గు చూపడం ప్రారంభించారు. ఎందుకంటే రాజకీయ ప్రాముఖ్యతతో పాటు, మత ప్రాముఖ్యం పొంది ప్రజల జీవన విధానంపై ఎంతో ప్రభావం చూపించింది.</li>
+        <li>భారతీయ చరిత్రలో <span class="kw">1813 నుండి 1834 మధ్య కాలాన్ని "ప్రజ్ఞావంతుల కాలంగా"</span> గుర్తించారు.</li>
+        <li><span class="kw">1835 సంవత్సరం ఫిబ్రవరి 2వ తారీఖున</span> అప్పటి గవర్నర్ జనరల్/వైస్రాయ్ <span class="kw">విలియం బెంటింగ్</span> సలహా సంఘంలోని న్యాయ సభ్యుడైన <span class="kw">లార్డ్ మెకాలే</span> తన ప్రతిపాదనలను విలియం బెంటింగ్ కి సమర్పించాడు.</li>
+        <li>1833 ఛార్టర్ చట్టానికి మరొక పేరు: <span class="kw">గవర్నమెంట్ ఆఫ్ ఇండియా చట్టం (Government of India Act)</span>.</li>
+        <li>ఈ చట్టం యొక్క ముఖ్యమైన ఉద్దేశం: <span class="kw">1813 ఛార్టర్ చట్టం</span> లేదా ఈస్ట్ ఇండియా కంపెనీ నిబంధనలను <span class="kw">మరొక 20 సంవత్సరాల పాటు పొడిగించడం</span>.</li>
+        <li>ఈ చట్టం ద్వారా విద్యకు <span class="kw">సంవత్సరానికి 10 లక్షల గ్రాంట్ (₹10,00,000)</span> విడుదల చేయాలని నిర్ణయించారు.</li>
+      </ul>
+    </section>
+
+    <!-- 6. లార్డ్ మెకాలే ప్రతిపాదనలు (1835) -->
+    <section class="card sec-6">
+      <div class="card-header">
+        <div class="icon-box">✒️</div>
+        <h2>6. లార్డ్ మెకాలే ప్రతిపాదనలు (1835)</h2>
+      </div>
+      <ul class="styled-list">
+        <li><span class="kw">లార్డ్ మెకాలే</span> అప్పటి గవర్నర్ జనరల్ అయిన <span class="kw">విలియం బెంటింగ్</span> యొక్క న్యాయ సలహాదారుడు.</li>
+        <li>భారతదేశంలోకి <span class="kw">ఆంగ్ల విద్యను ప్రవేశపెట్టిన వ్యక్తి: లార్డ్ మెకాలే</span>.</li>
+      </ul>
+
+      <div class="quote-box">
+        💬 "A single shelf of a good European literature was worth the whole native literature of India and Arabia." — లార్డ్ మెకాలే<br><br>
+        💬 "నేను భారతదేశంలో గ్రామ గ్రామాన తిరిగాను. ఎక్కడా కూడా ఒక బిక్షగాడిని చూడలేదు; దానికి కారణం వారి పాఠశాలలలో నేర్పించే నైతిక, మానవీయ విలువలే." — బ్రిటిష్ పార్లమెంటులో లార్డ్ మెకాలే
+      </div>
+
+      <ul class="styled-list">
+        <li>లార్డ్ మెకాలే విలియం బెంటింగ్ తో మాట్లాడుతూ మనం ప్రవేశపెట్టబోయే విద్య ఆంగ్లేయులకు, సామాన్య భారతీయులకు మధ్యవర్తిత్వం చేయగల ఒక వర్గాన్ని తయారు చేసే విధంగా ఉండాలని చెప్పారు.</li>
+        <li><span class="kw">"భారతీయులు రంగులో, రక్తంలో భారతీయులై ఉన్నప్పటికీ వారి ఆలోచనలు, జ్ఞానము, జీవన విధానాలు మాత్రం ఇంగ్లీషువారిగా ఉండాలి"</span> అని చెప్పారు లార్డ్ మెకాలే.</li>
+        <li>లార్డ్ మెకాలే ప్రకారం 1813 ఛార్టర్ చట్టంలోని <span class="kw">43వ నిబంధనలో</span> పేర్కొన్న <span class="kw">'సాహిత్యం'</span> అనే పదానికి అర్థం <span class="kw">ఇంగ్లీష్ సాహిత్యం</span> అని అంతేగానీ సంస్కృతం, అరబిక్, పర్షియన్ సాహిత్యం కాదు.</li>
+        <li>"భారతీయ పండితుడు అనే పదానికి అర్థం జాన్ లాక్ తత్వశాస్త్రం, మిల్టన్ కవిత్వం తెలిసినవాడే భారతీయ పండితుడు" అన్నది: <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>ఈస్టిండియా కంపెనీ అనేది అది పరిపాలించే కోట్లాది భారతీయులకు మధ్య <span class="kw">దుబాసీలుగా</span> వ్యవహరించడానికి అల్పసంఖ్యాక భారతీయ వర్గాన్ని తయారు చేసే విధంగా ఉండాలి.</li>
+        <li><span class="kw">అధోముఖ వడపోత సిద్ధాంతం:</span> మొత్తం భారతీయులను విద్యావంతులను చేయనవసరం లేదు; కేవలం వారిలో ఉన్నత వర్గాల వారిని విద్యావంతులను చేయాలి. తద్వారా వారి నుండి క్రమంగా మధ్య వర్గాల వారికి, తర్వాత సామాన్యులకు చేరుతుంది అని తెలిపింది <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>"ఇంగ్లాండ్ పునరుద్ధరణకు గ్రీకు, లాటిన్ భాషలు ఏ విధంగా తోడ్పడ్డాయో, భారత దేశ పునరుద్ధరణకు ఆంగ్లభాష ఆ విధంగా తోడ్పడుతుంది" అన్నది: <span class="kw">లార్డ్ మెకాలే</span>.</li>
+        <li>మెకాలే ప్రతిపాదనల ఫలితంగా బ్రిటిష్ ప్రభుత్వం విద్యపై పెట్టే ఖర్చు అంతా ఇంగ్లీష్ విద్యకి పెట్టడం ప్రారంభించింది. భారతీయ భాషలలో పుస్తకాల ప్రచురణ ఆగిపోయింది.</li>
+        <li><span class="kw">1844 లార్డ్ హార్డింజ్ ప్రకటన:</span> 1844 వ సంవత్సరంలో <span class="kw">లార్డ్ హార్డింజ్</span> <span class="kw">"ఆంగ్ల భాష అభ్యసించిన భారతీయులకు మాత్రమే ఉద్యోగాలు ఇవ్వడం జరుగుతుంది"</span> అని ప్రకటించాడు.</li>
+        <li>ఈ ప్రతిపాదనల ఫలితంగా ఆంగ్ల మాధ్యమ పాఠశాలలు ప్రారంభమయ్యాయి; అంతేగాక తనిఖీ కోసం ప్రభుత్వ వ్యవస్థ ఏర్పడింది. మద్రాస్, బెంగాల్, ముంబైలలో ప్రాంతీయ ప్రభుత్వాలు ప్రాథమిక పాఠశాలలు ప్రారంభించాయి. ఆగ్రా ప్రాంతంలో <span class="kw">హల్కా బందీ (హలక్ బంధి) పాఠశాలలు</span> ప్రారంభమయ్యాయి.</li>
+        <li>లార్డ్ మెకాలే గారి ప్రతిపాదనలను గురించి వ్యాఖ్యానిస్తూ <span class="kw">"నవభారతం అనునది 1835వ సంవత్సరంలోనే జన్మించింది"</span> అన్నది: <span class="kw">W.E.S. హాలండ్</span>.</li>
+        <li>లార్డ్ మెకాలే ప్రతిపాదనలు మరియు లార్డ్ హార్డింజ్ ప్రకటన వలన భారతదేశ విద్యా వ్యవస్థలో ఆంగ్ల మాధ్యమ పాఠశాలల సంఖ్య, కళాశాలల సంఖ్య గణనీయంగా పెరిగింది.</li>
+      </ul>
+    </section>
+
+    <!-- 7. చార్లెస్ వుడ్స్ డిస్పాచ్ (1854) -->
+    <section class="card sec-7">
+      <div class="card-header">
+        <div class="icon-box">📜</div>
+        <h2>7. చార్లెస్ వుడ్స్ డిస్పాచ్ (1854) – ఆధునిక విద్యకు మాగ్నా కార్టా</h2>
+      </div>
+      <ul class="styled-list">
+        <li>1854 నాటికి భారతీయ విద్యా వ్యవస్థలో అనేక మార్పులు చేర్పులు వచ్చి విద్యా విధానాన్ని పునఃపరిశీలన చేయవలసి వచ్చింది. బ్రిటిష్ పార్లమెంట్ మొట్టమొదటిసారిగా భారతదేశంలో ఒక విద్యా విధానం రూపొందించడమే కాకుండా దానికి చట్టబద్ధత కూడా కల్పించింది.</li>
+        <li>ఈస్ట్ ఇండియా కంపెనీ డైరెక్టర్ల బోర్డు అధ్యక్షుడు అయిన <span class="kw">చార్లెస్ వుడ్</span> నేతృత్వంలో భారతీయ విద్యా విధానం గురించి మార్గదర్శక సూత్రాలు సూచించడం కోసం <span class="kw">1854 లో</span> ఒక కమిటీని నియమించారు.</li>
+        <li>చార్లెస్ వుడ్స్ కమిటీ నియమించబడినప్పుడు అప్పటి గవర్నర్ జనరల్: <span class="kw">లార్డ్ డల్హౌసీ</span>.</li>
+        <li>వుడ్స్ కమిటీ నివేదికను <span class="kw">"భారతదేశంలో ఆధునిక విద్యకు మాగ్నా కార్టా"</span> అంటారు. (<span class="kw">మాగ్నా కార్టా</span> అనగా <span class="kw">హక్కుల పత్రం</span>).</li>
+        <li>"వుడ్స్ కమిటీ నివేదిక భారతదేశ విద్యా విధానానికి ప్రాతిపదిక" అన్నది: <span class="kw">H.R. జేమ్స్</span>.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 వుడ్స్ నివేదికలోని ముఖ్య అంశాలు (10 ప్రధాన సూచనలు)</h3>
+      <ol class="num-list">
+        <li>భారతీయులను దుబాసీలుగా, సేవకులుగానే పరిగణించకుండా భారతీయ ప్రజల యొక్క ప్రజ్ఞను, నైతిక లక్షణాలను అభివృద్ధి చేసే విధంగా విద్య ఉండాలి.</li>
+        <li>భారతీయ విద్యకు బ్రిటిష్ ప్రభుత్వం బాధ్యత వహించాలి.</li>
+        <li>స్వదేశీ భాషలలో పుస్తకాల కొరత వలన బోధనా భాషగా ఆంగ్ల భాష ఉండాలి. ఆంగ్ల భాష పైన అభిరుచి, జిజ్ఞాస, భాషా జ్ఞానం ఉన్నవారికి మాత్రమే ఆంగ్లం బోధించాలి; లేనివారికి <span class="kw">మాతృభాషలోనే</span> బోధించాలి.</li>
+        <li>ప్రత్యేక <span class="kw">విద్యా శాఖను</span> ఏర్పాటు చేసి విద్యా నిర్దేశక అధికారిని నియమించాలి. విద్యాశాఖ నిర్వహణ బాధ్యతను పూర్తిగా <span class="kw">రాష్ట్ర ప్రభుత్వాలకు</span> అప్పగించాలి.</li>
+        <li>రాష్ట్ర కేంద్రాలైన <span class="kw">ముంబై, మద్రాస్, కలకత్తా</span> నగరాలలో విశ్వవిద్యాలయాలు స్థాపించాలి. ఈ విశ్వవిద్యాలయాల విధులు క్రింది విధంగా ఉండాలి:
+          <ol class="sub-num-list">
+            <li>అనుబంధ కళాశాలలను పర్యవేక్షించి వాటి అభివృద్ధికి సలహాలు ఇవ్వాలి.</li>
+            <li>విద్యా ప్రమాణాలు పాటించాలి.</li>
+            <li>పరీక్షల నిర్వహణ చేసి పట్టాలు ఇవ్వాలి.</li>
+          </ol>
+        </li>
+        <li>విద్యా సంస్థలను దశలవారీగా విభజించాలి: <span class="kw">ప్రాథమిక పాఠశాలలు, మాధ్యమిక పాఠశాలలు, ఉన్నత పాఠశాలలు, కళాశాలలు, విశ్వవిద్యాలయాలు</span> అని విభజించాలి.</li>
+        <li>వుడ్స్ కమిటీ సిఫారసుల ప్రకారం ప్రైవేట్ యాజమాన్యం ఆధ్వర్యంలో నడిచే విద్యాసంస్థలను ప్రోత్సహించడానికి <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్ (Grant-in-Aid)</span> వ్యవస్థను ప్రవేశపెట్టాలి.</li>
+        <li>సుశిక్షితులైన ఉపాధ్యాయులను తయారు చేయుటకు వివిధ రకాల <span class="kw">ఉపాధ్యాయ శిక్షణా సంస్థలు</span> స్థాపించాలి.</li>
+        <li>స్త్రీ విద్యారంగంలో ప్రభుత్వం ప్రత్యక్షంగా పాల్గొనకపోయినా, ఈ రంగంలో కృషి చేసే ప్రైవేట్ విద్యాసంస్థలకు ఆర్థిక సహాయాన్ని అందించి ప్రోత్సహించాలి.</li>
+        <li>విద్యాసంస్థలలో <span class="kw">తటస్థ మత విధానాన్ని</span> అనుసరించాలి.</li>
+        <li>లార్డ్ మెకాలే ప్రతిపాదించిన <span class="kw">అధోముఖ వడపోత సిద్ధాంతం విఫలమైంది</span> కాబట్టి ప్రాథమిక, మాధ్యమిక, ఉన్నత పాఠశాలలు పెంచాలని వుడ్స్ కమిటీ సిఫారసు చేసింది.</li>
+        <li>విద్యార్థులకు <span class="kw">ఉపకార వేతనాలు (Scholarships)</span> మరియు ఇతర పథకాలను అమలు చేయాలని, <span class="kw">వృత్తి విద్యను</span> అందించే పాఠశాలలను, కళాశాలలను అవసరమైన ప్రాంతాలలో ఏర్పాటు చేయాలని వుడ్స్ కమిటీ సిఫారసు చేసింది.</li>
+      </ol>
+
+      <!-- వుడ్స్ కమిటీ సిఫార్సుల ఫలితాలు -->
+      <div class="results-box">
+        <h3>🏆 వుడ్స్ కమిటీ సిఫార్సుల ఫలితాలు</h3>
+        <ul class="styled-list">
+          <li>వుడ్స్ కమిటీ సిఫారసుల వల్ల అనేక రాష్ట్రాలలో <span class="kw">విద్యాశాఖలు (1855)</span> ఏర్పడ్డాయి. వీటికి తనిఖీ, సూచన విభాగాలు ప్రారంభమయ్యాయి. ఈ విద్యా శాఖను <span class="kw">డిపార్ట్‌మెంట్ ఆఫ్ పబ్లిక్ ఇన్‌స్ట్రక్షన్ (Department of Public Instruction - DPI)</span> అని పిలిచారు.</li>
+          <li>అనేక ప్రైవేట్ విద్యాసంస్థలకు <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్</span> అందించారు.</li>
+          <li>చార్లెస్ వుడ్ సిఫారసుల ఫలితంగా భారతదేశంలో <span class="kw">1857వ సంవత్సరంలో మద్రాస్, కలకత్తా, ముంబై</span>లలో విశ్వవిద్యాలయాలు ఏర్పాటు చేయబడ్డాయి.</li>
+          <li>ఈ విశ్వవిద్యాలయాలు ఆనాటి <span class="kw">లండన్ విశ్వవిద్యాలయాల తరహాలో</span> బోధన జరుపుతూ పరీక్షలు నిర్వహించి పట్టాలు ఇచ్చేవి.</li>
+          <li>ఉన్నత విద్య పూర్తయిన తర్వాత విద్యార్థులకు విశ్వవిద్యాలయ ప్రవేశ అర్హత పరీక్ష అయిన <span class="kw">మెట్రిక్యులేషన్ (Matriculation)</span> ను ఈ విశ్వవిద్యాలయాలు చేపట్టాయి.</li>
+          <li><span class="kw">1877 సంవత్సరంలో కలకత్తా విశ్వవిద్యాలయం</span> స్త్రీలకు ప్రవేశం కల్పించింది.</li>
+          <li>కలకత్తా విశ్వవిద్యాలయంలో స్త్రీలకు ప్రవేశ అర్హత కల్పించే కన్నా ముందు ఇంగ్లాండ్ లో కూడా ఈ అవకాశం లేదు.</li>
+          <li>స్త్రీలకు ప్రవేశ పరీక్ష నిర్వహించిన మొదటి విశ్వవిద్యాలయం: <span class="kw">కలకత్తా విశ్వవిద్యాలయం</span>.</li>
+          <li>భారతదేశంలో విశ్వవిద్యాలయాల్లో పట్టభద్రురాలైన తొలి మహిళ: <span class="kw">చంద్రముఖి బసు</span>.</li>
+          <li>ఈ కమిటీ సిఫారసుల వలన భారతదేశంలో మొదటిసారిగా ప్రైవేట్ వ్యక్తులకు విద్యాసంస్థలను స్థాపించుటకు ఇంగ్లాండు మాదిరిగా <span class="kw">గ్రాంట్ ఇన్ ఎయిడ్ వ్యవస్థ</span> ప్రారంభమైంది. వీటిని <span class="kw">ఎయిడెడ్ స్కూల్స్ (Aided Schools)</span> అంటారు.</li>
+          <li>చార్లెస్ వుడ్స్ కమిటీ సిఫారసుల ఫలితంగా <span class="kw">1871 వ సంవత్సరంలో</span> విద్యాశాఖ నిర్వహణ బాధ్యతను పూర్తిగా <span class="kw">రాష్ట్ర ప్రభుత్వాలకు</span> అప్పచెప్పారు.</li>
+          <li>విద్యా సంస్థలకు ప్రజల నుండి <span class="kw">విద్యా పన్ను (Education Cess)</span> వసూలు చేసుకునే అవకాశం కల్పించారు.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      ✨ విద్యా దృక్పథాలు (Perspectives in Education) – చార్లెస్ గ్రాంట్ నుండి వుడ్స్ డిస్పాచ్ ఫలితాల వరకు పూర్తి డిజిటల్ నోట్స్ ✨
+    </footer>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const modeText = document.getElementById('modeText');
+    const body = document.body;
+
+    if (localStorage.getItem('pieTheme3') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.checked = true;
+      modeText.textContent = '🌙 Dark';
+    }
+
+    themeToggle.addEventListener('change', () => {
+      if (themeToggle.checked) {
+        body.classList.add('dark-mode');
+        modeText.textContent = '🌙 Dark';
+        localStorage.setItem('pieTheme3', 'dark');
+      } else {
+        body.classList.remove('dark-mode');
+        modeText.textContent = '☀️ Day';
+        localStorage.setItem('pieTheme3', 'light');
+      }
+    });
+  </script>
+</body>
+</html>

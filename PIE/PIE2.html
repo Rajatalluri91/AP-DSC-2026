@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>భారతదేశ విద్యా చరిత్ర - భాగము 2 (సమగ్ర నోట్స్)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4f7fb;
+      --surface-color: #ffffff;
+      --text-color: #1e293b;
+      --muted-text: #475569;
+      --border-color: #e2e8f0;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --header-grad: linear-gradient(135deg, #0f766e, #1d4ed8);
+      --badge-bg: rgba(255, 255, 255, 0.18);
+
+      /* Section Accent Colors (Day) */
+      --c1-bg: #eff6ff; --c1-border: #2563eb; --c1-title: #1e40af;
+      --c2-bg: #fffbeb; --c2-border: #d97706; --c2-title: #92400e;
+      --c3-bg: #f5f3ff; --c3-border: #7c3aed; --c3-title: #5b21b6;
+      --c4-bg: #ecfdf5; --c4-border: #059669; --c4-title: #065f46;
+      --c5-bg: #fff1f2; --c5-border: #e11d48; --c5-title: #9f1239;
+      --c6-bg: #ecfeff; --c6-border: #0891b2; --c6-title: #155e75;
+    }
+
+    body.dark-mode {
+      --bg-color: #0b1120;
+      --surface-color: #131c31;
+      --text-color: #f1f5f9;
+      --muted-text: #cbd5e1;
+      --border-color: #26334d;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --header-grad: linear-gradient(135deg, #115e59, #1e3a8a);
+
+      /* Section Accent Colors (Dark) */
+      --c1-bg: #172554; --c1-border: #60a5fa; --c1-title: #93c5fd;
+      --c2-bg: #451a03; --c2-border: #fbbf24; --c2-title: #fde68a;
+      --c3-bg: #2e1065; --c3-border: #a78bfa; --c3-title: #c4b5fd;
+      --c4-bg: #064e3b; --c4-border: #34d399; --c4-title: #6ee7b7;
+      --c5-bg: #4c0519; --c5-border: #fb7185; --c5-title: #fda4af;
+      --c6-bg: #083344; --c6-border: #22d3ee; --c6-title: #67e8f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mandali', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      padding-bottom: 50px;
+    }
+
+    /* Top Sticky Control Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.35s ease;
+    }
+
+    .brand-tag {
+      font-weight: bold;
+      font-size: 19px;
+      color: var(--c1-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Animated Day/Dark Toggle Switch */
+    .theme-switch-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-label {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--muted-text);
+    }
+
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 64px;
+      height: 32px;
+    }
+
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      transition: 0.4s;
+      border-radius: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7px;
+      font-size: 14px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: #ffffff;
+      transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+      z-index: 2;
+    }
+
+    input:checked + .slider {
+      background: linear-gradient(135deg, #312e81, #0f172a);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(32px);
+      background-color: #fde047;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--header-grad);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 14px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--surface-color);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      border-top: 6px solid var(--accent-border);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border-color);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      color: var(--accent-title);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .card-header h2 {
+      font-size: 25px;
+      color: var(--accent-title);
+      line-height: 1.3;
+    }
+
+    /* Section Colors */
+    .sec-1 { --accent-bg: var(--c1-bg); --accent-border: var(--c1-border); --accent-title: var(--c1-title); }
+    .sec-2 { --accent-bg: var(--c2-bg); --accent-border: var(--c2-border); --accent-title: var(--c2-title); }
+    .sec-3 { --accent-bg: var(--c3-bg); --accent-border: var(--c3-border); --accent-title: var(--c3-title); }
+    .sec-4 { --accent-bg: var(--c4-bg); --accent-border: var(--c4-border); --accent-title: var(--c4-title); }
+    .sec-5 { --accent-bg: var(--c5-bg); --accent-border: var(--c5-border); --accent-title: var(--c5-title); }
+    .sec-6 { --accent-bg: var(--c6-bg); --accent-border: var(--c6-border); --accent-title: var(--c6-title); }
+
+    /* Sub-headings */
+    h3.sub-title {
+      font-size: 21px;
+      color: var(--accent-title);
+      margin: 20px 0 10px;
+      padding: 6px 14px;
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      border-radius: 8px;
+    }
+
+    /* Lists */
+    ul.styled-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    ul.styled-list li {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    ul.styled-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent-border);
+      font-weight: bold;
+    }
+
+    .kw {
+      font-weight: bold;
+      color: var(--accent-title);
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .mini-card h4 {
+      color: var(--accent-title);
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .highlight-box {
+      background: var(--accent-bg);
+      border: 1px dashed var(--accent-border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+
+    .quote-box {
+      background: var(--accent-bg);
+      border-left: 5px solid var(--accent-border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    .pros-card {
+      background: var(--c4-bg);
+      border: 1px solid var(--c4-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .pros-card h4 {
+      color: var(--c4-title);
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .cons-card {
+      background: var(--c5-bg);
+      border: 1px solid var(--c5-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .cons-card h4 {
+      color: var(--c5-title);
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted-text);
+      font-size: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 26px; }
+      .card { padding: 18px 16px; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Bar with Day/Dark Toggle -->
+  <div class="top-bar">
+    <div class="brand-tag">📘 విద్యా దృక్పథాలు (PIE) - చారిత్రక దశలు</div>
+    <div class="theme-switch-wrapper">
+      <span class="theme-label" id="modeText">☀️ Day</span>
+      <label class="theme-switch" aria-label="Toggle Day and Dark Mode">
+        <input type="checkbox" id="themeToggle" />
+        <span class="slider">
+          <span>☀️</span>
+          <span>🌙</span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <h1>🇮🇳 భారతదేశ విద్యా చరిత్ర – చారిత్రక విభాగాలు</h1>
+      <p>వేద కాలం • బౌద్ధ మత కాలం • ఇస్లాం విద్యా విధానం • క్రైస్తవ మిషనరీలు • వలసవాద & ఈస్ట్ ఇండియా కంపెనీ విద్యా విధానం</p>
+      <div class="hero-badges">
+        <span class="badge">AP DSC / TRT పూర్తి నోట్స్</span>
+        <span class="badge">ప్రతి పాయింట్ కవర్ చేయబడింది</span>
+      </div>
+    </header>
+
+    <!-- 1. భారతదేశ విద్యా చరిత్ర విభజన -->
+    <section class="card sec-1">
+      <div class="card-header">
+        <div class="icon-box">⏳</div>
+        <h2>1. భారతదేశ విద్యా చరిత్ర – మూడు ప్రధాన భాగాలు</h2>
+      </div>
+      <p>భారతదేశ విద్యా చరిత్రను చరిత్రకారులు <span class="kw">మూడు భాగాలుగా</span> విభజించారు:</p>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. ప్రాచీన కాలంనాటి విద్యా చరిత్ర</h4>
+          <p>వేద కాలంనాటి విద్య మరియు బౌద్ధ మత కాలంనాటి విద్య.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. మధ్యయుగ కాలంనాటి విద్యా చరిత్ర</h4>
+          <p>ఇస్లాం / ముస్లిం విద్యా విధానం.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. ఆధునిక కాలంనాటి విద్యా చరిత్ర</h4>
+          <p>క్రైస్తవ మిషనరీలు, వలసవాద & ఈస్ట్ ఇండియా కంపెనీ విద్యా విధానం.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ప్రాచీన యుగ విద్యా చరిత్ర - వేద కాలం -->
+    <section class="card sec-2">
+      <div class="card-header">
+        <div class="icon-box">🕉️</div>
+        <h2>2. ప్రాచీన యుగ విద్యా చరిత్ర: వేద కాలం నాటి విద్య</h2>
+      </div>
+
+      <ul class="styled-list">
+        <li>ప్రాచీన కాలంనాటి విద్యా చరిత్రను రెండు రకాలుగా విభజించవచ్చు: <span class="kw">1. వేద కాలంనాటి విద్య, 2. బౌద్ధ విద్య</span>.</li>
+        <li><span class="kw">వేద కాలం నాటి విద్యను రెండు భాగాలుగా ఊహించవచ్చు:</span>
+          <br>1. <span class="kw">తొలి వేద కాలం:</span> క్రీస్తు పూర్వం 1500 నుంచి 1000 సంవత్సరాల వరకు ఉంటుంది.
+          <br>2. <span class="kw">మలి వేద కాలం:</span> క్రీస్తు పూర్వం 1000 నుండి 600 సంవత్సరాల వరకు ఉంటుంది.
+        </li>
+        <li><span class="kw">ప్రాచీన భారతీయ వ్యవస్థీకృత విద్యా విధానంలో విద్యా లక్ష్యాలు:</span> ఈ విద్యా లక్ష్యాలనేవి వేదవిద్య, వృత్తి విద్యా రూపంలో ఉండేవి. <span class="kw">ధర్మ, అర్థ, కామ, మోక్షములను</span> జయించడం (సాధించడం).</li>
+        <li>వీటి గురించి తెలుసుకోవడానికి <span class="kw">వేదాలు, ఉపనిషత్తులు, ఇతిహాసాలు</span> ఆధారాలు.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 ఆర్యుల రాక – చాతుర్వర్ణ వ్యవస్థ & మనుస్మృతి</h3>
+      <ul class="styled-list">
+        <li>క్రీస్తు పూర్వం 1500 సంవత్సరాల ప్రాంతంలో <span class="kw">ఇండో-ఆర్యన్ జాతుల వారు</span> భారతదేశానికి వలస రావడం ప్రారంభించారు. వీరు <span class="kw">పశుపోషకులు</span>.</li>
+        <li>అప్పటికే మన దేశంలో ఉన్న పశుపోషకులైన <span class="kw">ద్రావిడులతో</span> వలస వచ్చిన ఆర్యులకు యుద్ధాలు జరిగాయి. ఆర్యులు విజేతలుగా, ద్రావిడులు దాసులుగా మిగిలారు.</li>
+        <li>ఈ విధంగా మొదటిసారిగా మన సమాజంలో <span class="kw">ఉన్నతులు - నీచులు</span> అనే విభజన జరిగింది. ఈ విభజన క్రమక్రమంగా <span class="kw">వర్ణ వ్యవస్థకు</span> దారితీసింది.</li>
+        <li>భారతదేశంలో వర్ణ వ్యవస్థ ఏర్పడడానికి కారణంగా <span class="kw">ఆర్యులను</span> పేర్కొనవచ్చు. ఆర్యులు <span class="kw">చాతుర్వర్ణ వ్యవస్థను</span> ఏర్పరిచారు.</li>
+        <li>ఆర్యుల కాలంలో వర్ణ విభజన <span class="kw">వారు చేసే పనుల ఆధారంగా</span> జరిగింది:</li>
+      </ul>
+
+      <div class="grid-4">
+        <div class="mini-card">
+          <h4>1. బ్రాహ్మణులు</h4>
+          <p>ఆరాధన, కర్మకాండలు చేసేవారు.<br><em>(మనుస్మృతి: తల నుండి పుట్టిన వారు)</em></p>
+        </div>
+        <div class="mini-card">
+          <h4>2. క్షత్రియులు</h4>
+          <p>యుద్ధాలు చేసేవారు.<br><em>(మనుస్మృతి: భుజాలు, గుండె నుండి పుట్టిన వారు)</em></p>
+        </div>
+        <div class="mini-card">
+          <h4>3. వైశ్యులు</h4>
+          <p>వ్యవసాయం, వ్యాపారం చేసేవారు.<br><em>(మనుస్మృతి: తొడల నుండి పుట్టిన వారు)</em></p>
+        </div>
+        <div class="mini-card">
+          <h4>4. శూద్రులు</h4>
+          <p>అన్ని రకాల సేవలు చేసేవారు.<br><em>(మనుస్మృతి: పాదాల నుండి పుట్టిన వారు)</em></p>
+        </div>
+      </div>
+
+      <ul class="styled-list">
+        <li>ఆర్యుల కాలంలో వేదాలు రచించబడ్డాయి. భారతీయ విద్యా వ్యవస్థ <span class="kw">ఆర్య నాగరికతతో</span> ప్రారంభమైందని చెప్పవచ్చు.</li>
+        <li><span class="kw">మనుస్మృతి</span> గ్రంథంలో సమాజంలో వ్యక్తులను <span class="kw">పుట్టుక ఆధారంగా</span> నాలుగు వర్ణాలుగా పేర్కొన్నాడు. మనుస్మృతి గ్రంథ రచయిత: <span class="kw">మనువు</span>.</li>
+        <li>వేదాలలో తొలి వేదం: <span class="kw">ఋగ్వేదం</span>.</li>
+        <li><span class="kw">తొలివేద కాలంలో</span> అందరికీ విద్యా సౌకర్యం ఉండేది. <span class="kw">మలివేద కాలం</span> వచ్చేసరికి సమాజంలో వర్ణ వ్యవస్థ బయలుదేరి, <span class="kw">శూద్రులకు, స్త్రీలకు విద్యార్హత నిషేధించబడింది</span>.</li>
+        <li><span class="kw">వేదం</span> అనగా అర్థం: <span class="kw">జ్ఞానము</span>. వేదాలు మొత్తం నాలుగు: <span class="kw">1. ఋగ్వేదం, 2. యజుర్వేదం, 3. సామవేదం, 4. అధర్వణ వేదం</span>.</li>
+        <li>వేదాల కాలంలో ఏర్పడిన వర్ణ ధర్మాన్ని అతిక్రమించిన వారిని శిక్షించడానికి <span class="kw">స్మృతులు</span> రచించబడ్డాయి.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 వేద కాలపు విద్యా లక్ష్యాలు, గురుకులాలు & నాలుగు ఆశ్రమ ధర్మాలు</h3>
+      <ul class="styled-list">
+        <li><span class="kw">వేద కాలంలో విద్యా విధానం యొక్క ప్రధానమైన లక్ష్యాలు:</span> మోక్షమునకు దారి చూపడం, ఆత్మసాక్షాత్కారం, వేదాలు తెలుసుకోవడం, నైతిక అభివృద్ధి, శీల నిర్మాణం.</li>
+        <li>వేద కాలంలో విద్య <span class="kw">గురుకులాలలో</span> నిర్వహించబడేది. గురుకులాలు పట్టణాలకు దూరంగా <span class="kw">అడవులలో</span> ఏర్పరచబడేవి. గురుకులాలకు ఆర్థిక సహాయం <span class="kw">రాజులు</span> అందించేవారు.</li>
+        <li>ఆర్యులు సమాజాన్ని నాలుగు వర్ణాలుగా, వ్యక్తి జీవితాన్ని <span class="kw">నాలుగు ఆశ్రమ ధర్మాలుగా</span> విభజించారు:</li>
+      </ul>
+
+      <div class="grid-4">
+        <div class="mini-card">
+          <h4>1. బ్రహ్మచర్యము</h4>
+          <p>వ్యక్తి జీవితంలో విద్యార్థి దశ.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. గృహస్థాశ్రమము</h4>
+          <p>వ్యక్తి జీవితంలో సంసార జీవితం.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. వానప్రస్థం</h4>
+          <p>సంసార బంధనాల నుండి విముక్తుడై అచరత్వాన్ని (అరణ్యవాసం) గడిపేది.</p>
+        </div>
+        <div class="mini-card">
+          <h4>4. సన్యాసము</h4>
+          <p>సమస్త జీవన బంధనాల నుండి విడివడి దైవానుగ్రహం కోసం వెతికేది.</p>
+        </div>
+      </div>
+
+      <ul class="styled-list">
+        <li>వేద కాలంనాటి విద్య: <span class="kw">ఉచిత విద్య</span>.</li>
+        <li>ప్రపంచ విద్యా చరిత్రలోనే విద్యను <span class="kw">విద్యాదానం</span> చేసిన మొట్టమొదటి దేశం: <span class="kw">భారతదేశం</span>.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 ఉపనయన కార్యక్రమం & సమవర్తనోత్సవం</h3>
+      <ul class="styled-list">
+        <li>వేద కాలంలో విద్యార్థులను గురుకులాలలో చేర్చుకునేటప్పుడు <span class="kw">ఉపనయన కార్యక్రమం</span> నిర్వహించేవారు.</li>
+        <li><span class="kw">ఉపనయనం</span> అనగా అర్థం: <span class="kw">దగ్గరకు చేర్చుకోవడం</span> లేదా <span class="kw">శిశువు మరో జన్మ ఎత్తినట్లుగా భావించడం</span>.</li>
+        <li>ఉపనయన కార్యక్రమంలో గురువుగారు శిశువు చెవిలో చెప్పే మంత్రం: <span class="kw">గాయత్రి మంత్రం</span>. చెవిలో గాయత్రి మంత్రం జపించిన తర్వాత <span class="kw">'ఓం నమశ్శివాయ'</span> అనే వాక్యం రాయించేవారు.</li>
+        <li><span class="kw">ఉపనయన వయస్సు:</span> బ్రాహ్మణులకు <span class="kw">8 సంవత్సరాలు</span>, క్షత్రియులకు <span class="kw">11 సంవత్సరాలు</span>, వైశ్యులకు <span class="kw">12 సంవత్సరాలు</span>. శూద్రులకు ఉపనయన కార్యక్రమం నిర్వహించేవారు కాదు.</li>
+        <li>ఉపనయన కార్యక్రమం ద్వారా గురుకులాలలో ప్రవేశం పొందిన వారిని <span class="kw">ద్విజులు</span> అంటారు. ద్విజులు అనగా <span class="kw">రెండవసారి జన్మించడం (ద్విజన్మ)</span>.</li>
+        <li>గురుకులాలలో ఉన్న శిశువులను <span class="kw">అంతేవాసి</span> లేదా <span class="kw">గురుకుల వాసి</span> అంటారు.</li>
+        <li>వేద కాలంలో గురుకులాలలో విద్య పూర్తయిన తర్వాత నిర్వహించే కార్యక్రమం పేరు: <span class="kw">సమవర్తనోత్సవం</span>.</li>
+        <li>విద్యార్థికి <span class="kw">18 సంవత్సరాల</span> వయసు వచ్చిన తర్వాత సమవర్తనోత్సవం నిర్వహించి బయటకు పంపించేవారు. అప్పుడు గురువుగారు రెండు మాటలు ఉపదేశించేవారు: <span class="kw">1. ఎల్లప్పుడూ సత్యాన్ని పలుకుము, 2. నీ కర్తవ్యాన్ని నీవు నిర్వర్తించుము</span>.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 బోధనా పద్ధతులు, మూడు అభ్యసన దశలు & పాఠశాల రకాలు</h3>
+      <ul class="styled-list">
+        <li>వేద కాలంలో బోధనా పద్ధతి: <span class="kw">వాచక పద్ధతి</span>. బోధన భాష: <span class="kw">సంస్కృత భాష</span>.</li>
+        <li>వేద కాలపు విద్యా ప్రణాళిక మోక్ష సాధనకు ఉద్దేశించి ఆధ్యాత్మిక పరంగా, మతపరంగా ఉండేది. వేదాలు, ఉపనిషత్తులు, పురాణాలు, ఇతిహాసాలు, రాజనీతి, యుద్ధ తంత్రము, జ్యోతిష్యము, వ్యవసాయం, వ్యాకరణము, గణితము, ఛందస్సు, భూగోళ శాస్త్రం మొదలైన శాస్త్రాలు బోధించేవారు.</li>
+        <li>వేద కాలంలో విద్యా విధానంలో <span class="kw">మూడు దశలు</span> ఉంటాయని ఉపనిషత్తులు పేర్కొన్నాయి. ఈ మూడు దశలు పూర్తయిన తర్వాతే సంపూర్ణ జ్ఞానం అందుతుంది:
+          <br>1. <span class="kw">శ్రవణము:</span> ఉపాధ్యాయులు పలికిన పదాలను, శ్లోకాలను విద్యార్థులు శ్రద్ధగా వినే దశ.
+          <br>2. <span class="kw">మననం:</span> విన్న విషయాలను మనసులో వల్లె వేసుకోవడం లేదా విన్న వాటిని గుర్తుకు తెచ్చుకోవడం.
+          <br>3. <span class="kw">నిధిధ్యాసనం:</span> విద్యార్థి నేర్చుకున్న విషయంపై ఏకాగ్రత నిలిపి ధ్యానంలోకి పోయి సత్యవంతమైన జ్ఞానాన్ని సాక్షాత్కరింపజేసుకోవడం. ఈ దశలోనే సంపూర్ణ జ్ఞానాన్ని పొందుతాడు.
+        </li>
+        <li>గురువును దైవ సమానంగా భావించి <span class="kw">'ఆచార్యదేవోభవ'</span> అని విష్ణువుగా పూజించేవారు. కేవలం బ్రాహ్మణులకు మాత్రమే గురువు అర్హత ఉండేది. గురువుకు, శిశువుకు మధ్య <span class="kw">తండ్రి కొడుకుల సంబంధం</span> ఉండేది.</li>
+      </ul>
+
+      <div class="quote-box">💬 "నాకు దేవుడు, గురువు ఇద్దరు ఎదురైతే నేను ముందుగా గురువుకు నమస్కరిస్తాను." — కబీర్</div>
+
+      <ul class="styled-list">
+        <li>తొలివేద కాలంలో స్త్రీలకు ఉపనయన అర్హత ఉండేది (మలివేద కాలంలో నిషేధించబడింది). ఉపనయనం పొంది విద్య నేర్చుకున్న స్త్రీలకు ఉదాహరణ: <span class="kw">గార్గి, మైత్రేయి</span>.</li>
+        <li>గుప్తుల కాలం వరకు ఈ విద్యా విధానం కొనసాగింది. గుప్తుల కాలంలో <span class="kw">వారణాసి, నలంద</span> వంటి గురుకులాలు తర్వాత విశ్వవిద్యాలయాలుగా మారాయి.</li>
+        <li><span class="kw">బెల్ సిస్టం (మానిటోరియల్ పద్ధతి):</span> గురువుగారు లేని సమయంలో తెలివిగల విద్యార్థి మిగిలిన విద్యార్థులకు విద్యను నేర్పించేవారు. దీనిని భారతదేశంలో చూసిన <span class="kw">బెల్</span> అనే ఆంగ్లేయుడు ఇంగ్లాండులో ప్రవేశపెట్టాడు. దీనిని <span class="kw">బెల్ సిస్టం</span>గా పిలిచేవారు.</li>
+        <li><span class="kw">వేద కాలంలో మొత్తం పాఠశాలలు మూడు రకాలు:</span>
+          <br>1. <span class="kw">గురుకులాలు:</span> గురువు యొక్క ఆశ్రమాలు.
+          <br>2. <span class="kw">పరిషత్తులు:</span> గురుకుల విద్య తర్వాత ఉన్నత విద్య అందించే కేంద్రాలు.
+          <br>3. <span class="kw">సమ్మేళన్:</span> రాజు ఆస్థానంలో చర్చా గోష్ఠులు జరిపే కేంద్రాలను సమ్మేళన కేంద్రాలు అంటారు.
+        </li>
+        <li><span class="kw">వేద విద్య క్షీణతకు కారణాలు:</span> లింగ వివక్షత ఉండటం, శూద్రులకు విద్య నేర్చుకునే సౌకర్యం లేకపోవడం, సంస్కృత భాష అందరికీ అర్థం కాకపోవడం, మత జ్ఞానానికి అధిక ప్రాధాన్యం ఇవ్వడం, ఒక వర్గానికి చెందిన వ్యక్తిని మాత్రమే గురువుగా నియమించడం. ఇటువంటి సమయంలోనే భారతదేశ విద్యా విధానంలోకి <span class="kw">బౌద్ధ విద్యా విధానం</span> ప్రవేశించింది.</li>
+      </ul>
+    </section>
+
+    <!-- 3. బౌద్ధ మత కాలంలో విద్యా విధానం -->
+    <section class="card sec-3">
+      <div class="card-header">
+        <div class="icon-box">☸️</div>
+        <h2>3. బౌద్ధ మత కాలంలో విద్యా విధానం</h2>
+      </div>
+
+      <ul class="styled-list">
+        <li><span class="kw">క్రీస్తుపూర్వం 6వ శతాబ్దంలో</span> భారతదేశంలో బౌద్ధమత కాల విద్య ప్రవేశించడం వలన విద్య అనేక మార్పులకు లోనైంది.</li>
+        <li>వేద కాలంలో చిన్న ఆశ్రమాలు, గురుకులాలుగా ఉన్న పాఠశాలలు బౌద్ధ కాలం నాటికి పెద్ద విద్యాసంస్థలుగా మారాయి.</li>
+        <li><span class="kw">బౌద్ధమత విద్యా విధానం ప్రజలను ఆకర్షించడానికి 3 ప్రధాన కారణాలు:</span>
+          <br>1. వర్ణ విభజన వ్యతిరేకించడం
+          <br>2. జంతు బలులను వ్యతిరేకించడం
+          <br>3. మగధ భాషలో ధర్మాన్ని బోధించడం
+        </li>
+        <li>బౌద్ధమత కాలం నాటికి విద్య అనేది <span class="kw">సార్వజనీన ప్రాథమిక విద్యగా</span> మారింది. అన్ని కులాల వారికి విద్య నేర్చుకునే అవకాశాన్ని కల్పించారు.</li>
+        <li>బౌద్ధమత కాలం నాటి విద్యా కేంద్రాలను <span class="kw">ఆరామాలు, విహారాలు, మఠాలు</span> అని పిలిచేవారు. ఇవి రాజులు, వ్యాపారస్తుల విరాళాలతో నిర్వహించబడేవి. గురు శిష్యుల మధ్య సంబంధం <span class="kw">తండ్రీ కొడుకుల సంబంధంగానే</span> ఉండేది.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 పబ్బజ్జ & ఉపసంపద కార్యక్రమాలు</h3>
+      <ul class="styled-list">
+        <li><span class="kw">పబ్బజ్జ:</span> ఆరామాలలో ప్రవేశించడానికి విద్యార్థికి నిర్వహించే ప్రారంభ కార్యక్రమం. పబ్బజ్జ అనగా అర్థం: <span class="kw">ముందుకు నడవడం లేదా ముందుకు పోవడం</span>.</li>
+        <li>పబ్బజ్జ కార్యక్రమాన్ని విద్యార్థికి <span class="kw">8 సంవత్సరాల వయసు</span> వచ్చినప్పుడు నిర్వహించేవారు.</li>
+        <li>పబ్బజ్జ కార్యక్రమంలో విద్యార్థి చేత ఈ శ్లోకాన్ని చెప్పించేవారు: <span class="kw">"బుద్ధం శరణం గచ్ఛామి, ధర్మం శరణం గచ్ఛామి, సంఘం శరణం గచ్ఛామి"</span>.</li>
+        <li>బౌద్ధమత కాలంలో విద్యాకాలం మొత్తం <span class="kw">12 సంవత్సరాలు</span> (8 సంవత్సరాల వయసులో ప్రారంభమై <span class="kw">20 సంవత్సరాల</span> వయసు వచ్చేవరకు కొనసాగుతుంది).</li>
+        <li><span class="kw">ఉపసంపద:</span> విద్యార్థికి 20 సంవత్సరాల వయసులో నిర్వహించే కార్యక్రమం. ఉపసంపద కార్యక్రమం తర్వాత విద్యార్థి <span class="kw">సన్యాసిగా</span> మారతాడు.</li>
+        <li>సన్యాసిగా మారిన తర్వాత ఉపాధ్యాయ వృత్తిలో చేరాలంటే <span class="kw">10 సంవత్సరాల పాటు సన్యాసిగా ఉండి</span> సకల శాస్త్రాలలో పండితులై, పూర్తి ఆరోగ్య విషయాలు తెలిసి ఉండాలి.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 బోధనా భాష, పాఠ్యాంశాలు, స్త్రీ విద్య & విశేషాలు</h3>
+      <ul class="styled-list">
+        <li><span class="kw">బోధన భాష:</span> పాళీ మరియు ప్రాకృత భాష. <span class="kw">బోధనా విధానం:</span> మౌఖిక మరియు చర్చా పద్ధతి.</li>
+        <li>ప్రముఖ విద్యా కేంద్రాలు: <span class="kw">నలంద, తక్షశిల, వల్లభి, విక్రమశిల</span>.</li>
+        <li>వ్రాత పద్ధతిలో <span class="kw">3R (చదవడం, రాయడం, లెక్కలు చేయడం)</span> నేర్పించేవారు.</li>
+        <li><span class="kw">వృత్తి విద్యా అంశాలు:</span> నూలు తీయడం, వడకడము, గణన, టైలరింగ్, చిత్రకళ, ఆయుర్వేదం, శిల్పకళ మొదలైనవి పాఠ్యాంశాలలో ఉండేవి.</li>
+        <li><span class="kw">స్త్రీ విద్య:</span> ప్రారంభంలో స్త్రీ విద్యకు అవకాశం ఉండేది. విద్యావంతురాలైన స్త్రీని <span class="kw">విదూషీ</span> అని పిలిచేవారు. సంఘ వ్యతిరేక కార్యకలాపాల వలన గౌతమ బుద్ధుడు స్త్రీ విద్యను నిషేధించారు. తర్వాత బుద్ధుని శిష్యుడు <span class="kw">ఆనందుడు</span> బుద్ధుని అనుమతితో <span class="kw">500 మంది స్త్రీలకు</span> కఠిన నిబంధనల మధ్య విద్య నేర్పించేవారు.</li>
+        <li>గురువును <span class="kw">ఆచార్యుడు</span> అని, శిష్యులను <span class="kw">సమనేరులు</span> అని పిలిచేవారు.</li>
+        <li>బౌద్ధమత విద్యా విధానం అందరికీ విద్యను కల్పించింది, వృత్తి విద్యకు మరియు నైతిక విద్యకు ప్రాధాన్యత ఇచ్చింది, బ్రాహ్మణుల ఆధిపత్యాన్ని ఛేదించింది.</li>
+      </ul>
+    </section>
+
+    <!-- 4. మధ్యయుగం: ఇస్లాం (ముస్లిం) మత విద్యా విధానం -->
+    <section class="card sec-4">
+      <div class="card-header">
+        <div class="icon-box">☪️</div>
+        <h2>4. మధ్యయుగం: ఇస్లాం (ముస్లిం) మత విద్యా విధానం</h2>
+      </div>
+
+      <div class="quote-box">
+        💬 "బంగారం దానం చేయడం కంటే బాలుడికి విద్య చెప్పించడం ఉత్తమమైన కార్యం." — మహమ్మద్ ప్రవక్త<br>
+        💬 "జ్ఞానాన్ని దైవ మార్గంలో సంపాదించిన వాడు పవిత్ర కార్యాలు చేస్తాడు." — మహమ్మద్ ప్రవక్త
+      </div>
+
+      <ul class="styled-list">
+        <li>ఖురాన్ లోని <span class="kw">సూర్ హి ఇక్రా</span> ప్రకారం విద్య అనేది అల్లా ప్రసాదించిన సప్త గుణాలలో ఒకటి. విద్యను పొందిన వ్యక్తి అల్లాకు ప్రీతి పాత్రులు.</li>
+        <li>"ఇస్లాం కాలంలో ఎన్నో విద్యా కేంద్రాలు ఉన్నప్పటికీ సార్వత్రిక విద్య అనేది సాధించలేదు" అన్నది: <span class="kw">P.I. రావత్</span>.</li>
+        <li>"ఇస్లాం కాలంలో విద్యా వ్యవస్థ పూర్తిగా మతపరమైన ఆదర్శాలతో నిండి ఉన్నది" అని వ్యాఖ్యానించింది: <span class="kw">S.N. ముఖర్జీ</span>.</li>
+        <li>భారతదేశంలో అరబ్బుల దాడి మొదటిసారిగా <span class="kw">క్రీస్తు శకం 712</span> లో జరిగింది.</li>
+        <li>భారతదేశ చరిత్రలో <span class="kw">క్రీస్తుశకం 12వ శతాబ్దం నుండి 16వ శతాబ్దం</span> మధ్య కాలాన్ని ముస్లిం విద్యా విధానం లేదా ఇస్లాం విద్యా విధానం అంటారు.</li>
+        <li>1192 సంవత్సరంలో భారతదేశంపై దాడి చేసిన <span class="kw">మహమ్మద్ ఘోరీ</span> 1192 లో <span class="kw">అజ్మీర్ లో 'ముక్తబ్'</span> అనే మొదటి ఎలిమెంటరీ పాఠశాలలను స్థాపించాడు.</li>
+        <li><span class="kw">ముస్లిం విద్యా లక్ష్యాలు:</span> విజ్ఞానాన్ని సంపాదించడం, ముస్లిం మతాన్ని వ్యాప్తి చెందించడం, ముస్లిం సంస్కృతిని వ్యాప్తి చెందించడం, పరలోక ప్రాప్తిని సిద్ధింపజేయడం, ముస్లిం న్యాయ సూత్రాలను తయారు చేయడం, వ్యక్తి శీలాన్ని పెంపొందించడం, నైతిక విలువల వ్యాప్తి.</li>
+        <li><span class="kw">బిస్మిల్లా కార్యక్రమం:</span> బాలురకు విద్య నేర్పించేటప్పుడు నిర్వహించే కార్యక్రమం. నిర్వహించే వయస్సు: <span class="kw">4 సంవత్సరాల 4 నెలల 4 రోజులు</span>. బిస్మిల్లా అనగా గురువు అయిన <span class="kw">మౌల్వి</span> దగ్గరకు చేర్చడం.</li>
+        <li><span class="kw">జార్ఫిఫాని:</span> ముస్లిం విద్యా విధానంలో బాలికలకు నిర్వహించే విద్యా కార్యక్రమం పేరు.</li>
+      </ul>
+
+      <h3 class="sub-title">🔹 ముస్లిం విద్యా విధానంలో మూడు రకాల పాఠశాలలు</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h4>1. ముక్తబ్ (ప్రాథమిక పాఠశాలలు)</h4>
+          <p>• మసీదులకు అనుబంధంగా ఉండేవి.<br>• బోధకుడు: <span class="kw">మౌల్వి</span> (జీతాలు ఉండవు, విద్యార్థులు ఇచ్చే కానుకలే ఆధారం).<br>• 'ముక్తబ్' అనే పదం <span class="kw">'కుతుబ్'</span> (వ్రాయడం నేర్పించే ప్రదేశం) అనే అరబిక్ పదం నుండి వచ్చింది.<br>• అరబిక్, పారశీక భాషలు, అంకగణితం, ఖురాన్ శ్లోకాలు <span class="kw">వాచక పద్ధతిలో</span> బోధించేవారు. ఆరంభంలో కట్టె పలకలు/పుస్తకాలు వాడేవారు.</p>
+        </div>
+
+        <div class="mini-card">
+          <h4>2. మదరసా (ఉన్నత పాఠశాలలు)</h4>
+          <p>• నిర్వహణకు రాజులు ధనం ఇచ్చేవారు.<br>• 'మదరసా' అనే పదం <span class="kw">'దర్స్' (ఉపన్యాసం ఇచ్చే ప్రదేశం)</span> అనే అరబిక్ పదం నుండి వచ్చింది.<br>• విద్యాభ్యాస కాలం: <span class="kw">12 సంవత్సరాలు</span>.<br>• ఢిల్లీలో అత్యధికంగా <span class="kw">1000 మదరసాలను</span> ఏర్పాటు చేసింది: <span class="kw">మహ్మద్ బీన్ తుగ్లక్</span>.<br>• చర్చ, ప్రశ్నోత్తర, ఉపన్యాస పద్ధతులలో బోధించేవారు.</p>
+        </div>
+
+        <div class="mini-card">
+          <h4>3. మదరసా-ఇ-ఆలా (కళాశాలలు)</h4>
+          <p>• ఇవి విశ్వవిద్యాలయాలు, కళాశాలలు.<br>• ఇవి నగరాలలో మాత్రమే ఉంటాయి.<br>• ప్రసిద్ధి చెందిన మదరసాలు <span class="kw">దియోబంద్ మరియు లక్నోలో</span> కలవు.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-title">🔹 బోధనా విషయాలు, పరీక్షలు, స్త్రీ విద్య & రాజుల కృషి</h3>
+      <ul class="styled-list">
+        <li><span class="kw">బోధన భాష:</span> పర్షియన్ భాష లేదా అరబిక్ భాష. విద్యావంతులకు <span class="kw">నజీర్, ఖాజీ</span> లాంటి ఉద్యోగాలు ఇచ్చేవారు.</li>
+        <li>ఉన్నత ఉద్యోగాల నియామకానికి అబుల్ ఫజిల్ ఆశించిన అంశాలు: నీతి శాస్త్రం, గణితం, వ్యవసాయం, ఖగోళం, తిబ్బూ రీతి ఇలాహీ, చరిత్ర.</li>
+        <li><span class="kw">ప్రత్యేక సబ్జెక్టులు:</span> <span class="kw">తబ్సీ</span> (వైద్యశాస్త్రం), <span class="kw">రియాజీ</span> (విజ్ఞాన శాస్త్రం), <span class="kw">ఇలాహి</span> (వేదాంతం), <span class="kw">యునాని</span> (వైద్యం).</li>
+        <li>ఇస్లాం విద్యా విధానంలో <span class="kw">మానిటోరియల్ విధానం</span> అమలులో ఉండేది.</li>
+        <li><span class="kw">స్త్రీ విద్య:</span> స్త్రీ విద్యకు అంత ప్రాచుర్యం రాకపోవడానికి ప్రధాన కారణం <span class="kw">పరదా పద్ధతి</span>. ఉన్నత వర్గాల స్త్రీలకు ఇళ్లలోనే ఖురాన్ పఠనం నేర్పించేవారు. ప్రముఖ విద్యావంతులైన స్త్రీలు: <span class="kw">రజియా సుల్తానా</span> (యుద్ధ విద్యలో ఆరితేరింది), షాజహాన్ కుమార్తె <span class="kw">జహనారా బేగం</span>, మరియు బాబర్ కుమార్తె <span class="kw">గుల్బదన్ బేగం</span> ('హుమాయూన్ నామా' గ్రంథ రచయిత్రి).</li>
+        <li><span class="kw">పరీక్షలు & ధ్రువపత్రాలు:</span> సంవత్సర పరీక్షలు ఉండేవి కాదు. ఉపాధ్యాయుడు ప్రతిభను పరిశీలించి ఉన్నత తరగతులకు పంపేవారు. వీరికి <span class="kw">'సనద్' (సనార్)</span> అనే ధ్రువపత్రం, <span class="kw">'తమ్ఘా' (టంషు)</span> అనే మెడల్స్ అందజేసేవారు.</li>
+        <li><span class="kw">రాజుల కృషి:</span> చరిత్ర రచన ప్రారంభమైంది. పాఠశాలలు, గ్రంథాలయాలు, మసీదులు ఏర్పాటు చేసిన రాజు: <span class="kw">మహమ్మద్ ఘోరీ</span>. పారసీక భాషలో చదివిన హిందువులకు కొలువులు ఇచ్చిన రాజు: <span class="kw">సికిందర్ లోడీ</span>. రామాయణము, మహాభారతము, లీలావతి గణితమును పారశీక భాషలో అనువాదం చేయించిన రాజు: <span class="kw">అక్బర్</span>.</li>
+        <li><span class="kw">ప్రశ్నోత్తర పద్ధతిని</span> భారతదేశానికి పరిచయం చేసింది ముస్లిం రాజులు. <span class="kw">ఉర్దూ భాష</span> అరబిక్ మరియు హిందీ భాషల కలయిక వలన ఏర్పడింది.</li>
+        <li>గురువుగా మత పెద్దలైన <span class="kw">మౌల్వీ మరియు ఇమామ్</span> వ్యవహరించేవారు. గురువుకి శిష్యుడిని దండించే అధికారం ఉండేది.</li>
+      </ul>
+
+      <div class="grid-2">
+        <div class="pros-card">
+          <h4>✅ ఇస్లాం విద్య వలన ప్రయోజనాలు</h4>
+          <ul class="styled-list">
+            <li>చరిత్ర రచన ఇస్లాం విద్యాకాలం నుండి ప్రారంభమైంది.</li>
+            <li>భారతీయ రచనలను తర్జుమా చేయడం జరిగింది.</li>
+            <li>విద్యలో వర్ణ వివక్షతను పాటించలేదు.</li>
+            <li>600 సంవత్సరాల ఇస్లాం విద్య వలన భారతదేశ జ్ఞానము, పాలన విధానము సుసంపన్నం అయ్యింది.</li>
+            <li>చరణాత్మక (ఆచరణాత్మక) జ్ఞానానికి ప్రాధాన్యత ఇచ్చారు.</li>
+          </ul>
+        </div>
+
+        <div class="cons-card">
+          <h4>❌ ఇస్లాం విద్యా విధానంలో దోషాలు</h4>
+          <ul class="styled-list">
+            <li>స్త్రీ విద్యను నిషేధించడం / పరిమితం చేయడం.</li>
+            <li>విద్య ఉన్నత వర్గాల వారికి పరిమితం కావడం.</li>
+            <li>పాఠశాలల్లో కఠిన దండనలను అమలు చేయడం.</li>
+            <li>పరాయి భాషలో బోధన జరగడం.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. క్రైస్తవ మిషనరీల ద్వారా విద్యా వ్యాప్తి -->
+    <section class="card sec-5">
+      <div class="card-header">
+        <div class="icon-box">✝️</div>
+        <h2>5. ఆధునిక యుగం: క్రైస్తవ మిషనరీల ద్వారా విద్యా వ్యాప్తి</h2>
+      </div>
+
+      <ul class="styled-list">
+        <li>భారతదేశానికి వచ్చిన మొదటి యూరోపియన్లు: <span class="kw">పోర్చుగీస్ వారు</span>.</li>
+        <li><span class="kw">క్రీస్తుశకం 1498</span> వ సంవత్సరంలో పోర్చుగీసు నావికుడైన <span class="kw">వాస్కోడిగామా</span> భారతదేశానికి సముద్ర మార్గాన్ని కనిపెట్టడంతో ఆధునిక విద్యా విధానం ప్రారంభమైంది.</li>
+        <li>భారతదేశంలో విదేశీ విద్య యూరోపియన్ క్రైస్తవ మిషనరీల కార్యకలాపాలతో ప్రారంభమైంది. మొట్టమొదటి క్రైస్తవ మిషనరీలు: <span class="kw">రోమన్ క్యాథలిక్ మిషనరీ</span>.</li>
+        <li>"భారతదేశంలో ఆధునిక విద్యా విధానానికి ఆద్యులు పోర్చుగీస్ వారు" అన్నది: <span class="kw">S.S. ముఖర్జీ</span>.</li>
+        <li><span class="kw">సెయింట్ ఫ్రాన్సిస్ జేవియర్:</span> భారతదేశంలో విద్యావ్యాప్తికి కృషిచేసిన మొట్టమొదటి పోర్చుగీసు క్రైస్తవ మత ప్రబోధకుడు. కాలినడకన గ్రామాలలో పర్యటించి క్రైస్తవ మత గ్రంథాలను పంచారు.</li>
+        <li><span class="kw">1575</span> వ సంవత్సరంలో సెయింట్ ఫ్రాన్సిస్ జేవియర్ ముంబై దగ్గర గల <span class="kw">బాంద్రా వద్ద సెయింట్ ఆన్స్ కళాశాలను</span> స్థాపించారు. అలాగే <span class="kw">కొచ్చిన్ వద్ద ముద్రణాలయాన్ని</span> స్థాపించారు.</li>
+        <li>క్రైస్తవ మిషనరీలు <span class="kw">ఆదివారం సెలవు దినంగా</span> ప్రకటించడం, ఉచిత పాఠ్య పుస్తకాలు, ఉచిత దుస్తులు అందించడం, సిలబస్ ను పుస్తక రూపంలో ముద్రించడం ప్రారంభించారు.</li>
+        <li>భారతదేశంలో మొట్టమొదటి ఉపాధ్యాయ శిక్షణా కళాశాలను <span class="kw">1716</span> వ సంవత్సరంలో <span class="kw">ట్రాంక్విబార్ వద్ద జిగెన్ బాల్గ్</span> ప్రారంభించాడు.</li>
+        <li>బైబిల్ ను <span class="kw">తమిళంలోకి అనువదించింది: జిగెన్ బాల్గ్</span>. బైబిల్ ను <span class="kw">తెలుగులోకి అనువదించింది: షుల్జ్</span>.</li>
+        <li>క్రైస్తవ మిషనరీలు మత ప్రచారంతో పాటు పోర్చుగీసు, లాటిన్ భాషలను, తర్కశాస్త్రం వంటి వాటిని కూడా బోధించేవారు.</li>
+      </ul>
+    </section>
+
+    <!-- 6. వలసవాద & ఈస్ట్ ఇండియా కంపెనీ విద్యా విధానం -->
+    <section class="card sec-6">
+      <div class="card-header">
+        <div class="icon-box">🏛️</div>
+        <h2>6. వలసవాద & ఈస్ట్ ఇండియా కంపెనీ పరిపాలనలో విద్యా విధానం</h2>
+      </div>
+
+      <ul class="styled-list">
+        <li>17 మరియు 18 వ శతాబ్దాల మధ్యకాలంలో హిందూ, మహమ్మదీయ విద్యాసంస్థలు పక్కపక్కనే వెలిశాయి.</li>
+        <li><span class="kw">1757 వ సంవత్సరం నుండి 1947 వ సంవత్సరం</span> వరకు భారతదేశంలో ఉన్న విద్యా విధానాన్ని <span class="kw">వలసవాద విద్యా విధానం</span> అంటారు. దీనిని రెండు రకాలుగా అధ్యయనం చేయవచ్చు:
+          <br>1. <span class="kw">1764 నుండి 1858 వరకు:</span> ఈస్ట్ ఇండియా కంపెనీ ఆధ్వర్యంలో ప్రవేశపెట్టబడిన విద్యా విధానం.
+          <br>2. <span class="kw">1858 నుండి 1947 వరకు:</span> కంపెనీని రద్దుచేసి భారత పరిపాలనను నేరుగా బ్రిటిష్ ప్రభుత్వ పరిపాలనలోనికి తెచ్చిన తర్వాత విద్యా విధానం.
+        </li>
+        <li>19వ శతాబ్దం ప్రారంభం నాటికి <span class="kw">ఆంగ్లభాష అధికార భాషగా</span> మారింది.</li>
+        <li>కంపెనీ పరిపాలన అంతమైన తర్వాత <span class="kw">బొంబాయి, కలకత్తా, మద్రాస్</span> పట్టణాలలో విశ్వవిద్యాలయాలు వెలసినవి. వీటికి అనుబంధంగా 13 ప్రభుత్వ కళాశాలలలో సుమారు 2000 మంది విద్యార్థులు ఉన్నత విద్యను, ప్రభుత్వ మాధ్యమిక పాఠశాలలలో సుమారు 30 వేల మంది విద్యార్థులు విద్యను అభ్యసించేవారు.</li>
+      </ul>
+
+      <div class="highlight-box">
+        <h4 style="color: var(--accent-title); margin-bottom: 6px;">🏫 వలస విద్యా విధానంలో విద్యా సంస్థలు & లక్షణాలు:</h4>
+        <ul class="styled-list">
+          <li><span class="kw">సంస్థలు:</span> విశ్వవిద్యాలయాలు, అనుబంధ కళాశాలలు, ప్రభుత్వాధీనంలోని మాధ్యమిక పాఠశాలలు, క్రైస్తవ మిషనరీలు స్థాపించిన ప్రభుత్వ పాఠశాలలు, పురుషుల కొరకు మిషనరీ కళాశాలలు, లక్నో, లాహోర్, మద్రాసులలో క్రైస్తవ మహిళా కళాశాలలు, మహమ్మదీయుల కొరకు <span class="kw">హిమాయత్-ఇ-ఇస్లాం</span> ప్రాథమిక పాఠశాలలు.</li>
+          <li><span class="kw">లక్షణాలు:</span> బ్రిటిష్ దేశపు నమూనాలో పాఠ్య ప్రణాళిక, ఆంగ్ల భాష మాధ్యమం, ఉపాధ్యాయులుగా విదేశీయుల నియామకం, పశ్చిమ పాఠ్య ప్రణాళిక బోధన, వ్రాయడం, గణితము, సూది పని బోధన. క్రైస్తవ మతంలోకి మారిన భారతీయులు ఆర్థిక సహాయం అందించేవారు.</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-title">🔹 ఈస్ట్ ఇండియా కంపెనీ విద్యా విధానం – ముఖ్య సంఘటనలు & సర్వేలు</h3>
+      <ul class="styled-list">
+        <li>భారతదేశంలో ఈస్ట్ ఇండియా కంపెనీ <span class="kw">1600 డిసెంబర్ 31</span> న వచ్చింది. వ్యాపార సంస్థ అయినప్పటికీ కంపెనీ వద్ద పనిచేసే హిందువులను మతమార్పిడి చేసి విద్య నేర్పించడం ద్వారా విద్యాభివృద్ధిలో మొదటి అడుగు వేసింది.</li>
+        <li><span class="kw">1698 ఛార్టర్ చట్టం:</span> ప్రతి ఐదు టన్నుల సరుకులకు ఒక మిషనరీని ఓడలో భారతదేశానికి తీసుకురావాలని నిర్ణయించింది.</li>
+        <li>స్వదేశీ పాఠశాలల కరికులం <span class="kw">3Rs</span> కు పరిమితమయ్యేది. ముద్రించిన పుస్తకాలు, కాగితాలు లేవు. <span class="kw">బెల్ (పర్యవేక్షక మానిటోరియల్ పద్ధతి)</span> అమలులో ఉండేది.</li>
+        <li><span class="kw">థామస్ మన్రో సర్వే (మద్రాస్ గవర్నర్):</span> బాలురు, బాలికలు పలువురు విద్యకు దూరంగా ఉన్నట్లు గుర్తించి బాలికల విద్యాభివృద్ధికి ఉత్తర్వులు ఇచ్చారు. స్వదేశీ పాఠశాలల్లో ఉదయం 6 గంటలకు వెళ్లి మొదట 'సరస్వతి' అని రాసి శ్లోకాలు వల్లెవేసేవారని, ఆలస్యంగా వచ్చేవారికి వ్యాయామ శిక్ష వేసేవారని, మానిటరింగ్ పద్ధతి మరియు <span class="kw">'తఖ్తి' (తఖా)</span> అనే కట్టె పలకలు వాడుతున్నట్లు మన్రో వివరించాడు.</li>
+        <li><span class="kw">ఎల్ఫిన్ స్టన్ సర్వే (ముంబై గవర్నర్):</span> ముంబైలో స్వదేశీ పాఠశాలలపై సర్వే చేయించి, అక్కడ మానిటరింగ్ పద్ధతితో పాటు ఉన్నత స్థాయి విద్య అందుతున్నట్లు గుర్తించాడు.</li>
+        <li><span class="kw">ఆడమ్స్ నివేదిక (బెంగాల్):</span> బెంగాల్ లో స్వదేశీ విద్యాసంస్థలతో పాటు ఇస్లామిక్ విద్యను అందించే <span class="kw">ముక్తబ్ లు</span> సమాంతరంగా పనిచేసినట్లు, ఉపాధ్యాయులకు ఇచ్చే గౌరవ భృతి అతి తక్కువగా ఉండేదని నివేదిక తెలిపింది.</li>
+        <li><span class="kw">ఆగ్రాలో పర్షియన్ పాఠశాలలు:</span> ఉర్దూ, హిందీ, గణితం, చదవడం రాయడం నేర్పారని ప్రభుత్వ సమాచారం తెలుపుతుంది.</li>
+        <li><span class="kw">కంపెనీ & మిషనరీల పాఠశాలల స్థాపన:</span>
+          <br>• <span class="kw">1715</span> లో మద్రాస్, <span class="kw">1718</span> లో బొంబాయి, <span class="kw">1731</span> లో కలకత్తా, ఆ తర్వాత తంజావూరు, కాన్పూర్ లలో సైనికుల మరియు ఆంగ్లో-ఇండియన్ పిల్లల కోసం పాఠశాలలు స్థాపించబడ్డాయి.
+          <br>• <span class="kw">1719:</span> బీద యూరోపియన్ ప్రొటెస్టెంట్ల పిల్లల కోసం బొంబాయిలో పాఠశాల ప్రారంభించారు.
+          <br>• జర్మన్ మిషనరీ <span class="kw">ష్వార్ట్జ్ (స్కావర్జ్)</span> మద్రాస్ ప్రావిన్స్ లో స్వదేశీ విద్య కోసం రెండు పాఠశాలలను ప్రారంభించగా, తర్వాత వచ్చిన <span class="kw">జాన్ సుల్లివన్ (సులేమాన్)</span> ఆంగ్ల మాధ్యమాన్ని ప్రవేశపెట్టాడు.
+          <br>• <span class="kw">1786:</span> <span class="kw">MRS క్యాంప్ బెల్</span> అనాథలైన స్త్రీల కోసం మద్రాస్ లో ఒక <span class="kw">Asylum</span> స్థాపించి మానిటోరియల్ పద్ధతిలో విద్యాబోధన జరిపించారు.
+          <br>• <span class="kw">1781:</span> కలకత్తాలో మదరసా, <span class="kw">1791:</span> కాశీలో సంస్కృత కళాశాల, మరియు కలకత్తాలోని <span class="kw">ఫోర్ట్ విలియం కాలేజీలు</span> ఈస్ట్ ఇండియా కంపెనీ పక్షాన స్థాపించబడ్డాయి.
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      ✨ విద్యా దృక్పథాలు (Perspectives in Education) – చారిత్రక విభాగాల పూర్తి డిజిటల్ నోట్స్ ✨
+    </footer>
+
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const modeText = document.getElementById('modeText');
+    const body = document.body;
+
+    if (localStorage.getItem('pieTheme2') === 'dark') {
+      body.classList.add('dark-mode');
+      themeToggle.checked = true;
+      modeText.textContent = '🌙 Dark';
+    }
+
+    themeToggle.addEventListener('change', () => {
+      if (themeToggle.checked) {
+        body.classList.add('dark-mode');
+        modeText.textContent = '🌙 Dark';
+        localStorage.setItem('pieTheme2', 'dark');
+      } else {
+        body.classList.remove('dark-mode');
+        modeText.textContent = '☀️ Day';
+        localStorage.setItem('pieTheme2', 'light');
+      }
+    });
+  </script>
+</body>
+</html>
