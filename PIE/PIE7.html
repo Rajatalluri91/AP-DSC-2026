@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>పాఠశాలలో నిర్వహించే రికార్డులు మరియు రిజిస్టర్లు - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #4338ca, #0284c7);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #312e81);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #4f46e5;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-blue);
+        }
+
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-purple);
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .highlight-tag {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>పాఠశాలలో నిర్వహించే రికార్డులు మరియు రిజిస్టర్లు</h1>
+    <p>విద్యా దృక్పథాలు (Perspectives in Education) - పాఠశాల నిర్వహణ & రికార్డుల సమగ్ర నోట్స్</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#intro">1. పరిచయం & 6 రకాల వర్గీకరణ</a>
+            <a href="#qualities">2. రికార్డుల లక్షణాలు</a>
+            <a href="#admission">3. అడ్మిషన్ రిజిస్టర్</a>
+            <a href="#logbook">4. లాగ్ బుక్</a>
+            <a href="#attendance">5. విద్యార్థుల & ఉపాధ్యాయుల హాజరు రిజిస్టర్</a>
+            <a href="#servicebook">6. సర్వీస్ బుక్</a>
+            <a href="#financial">7. నగదు పుస్తకం, లెడ్జర్ & కంటిజెన్సీ</a>
+            <a href="#stock-visitor">8. స్టాక్, విజిటర్స్ & ఉత్తర ప్రత్యుత్తరాలు</a>
+            <a href="#student-progress">9. సంచిత పత్రావళి, ప్రగతి పత్రాలు & డైరీ</a>
+            <a href="#admin-books">10. తీర్మానాలు, పే బిల్, లైబ్రరీ & CL రిజిస్టర్</a>
+            <a href="#meetings-orders">11. మూమెంట్, రివ్యూ మీటింగ్, స్టాఫ్ ఆర్డర్ & సర్కులర్</a>
+            <a href="#plan-mdm">12. సంస్థాగత ప్రణాళిక, అక్విటెన్స్ & MDM రిజిస్టర్</a>
+        </div>
+    </div>
+
+    <!-- 1. పరిచయం & వర్గీకరణ -->
+    <div class="card" id="intro">
+        <h2>1. పాఠశాలలో నిర్వహించే రికార్డులు మరియు రిజిస్టర్లు — పరిచయం</h2>
+        <ul>
+            <li>ప్రతి పాఠశాల తన చరిత్రను, లక్ష్యాలను, అభివృద్ధిని, సామర్థ్యాలను తెలపడం కోసం అవసరమైన రికార్డులను, రిజిస్టర్లను సిద్ధం చేసి నిర్వహించవలసి ఉంటుంది.</li>
+            <li>పాఠశాల ఒక సామాజిక సంస్థ. పాఠశాల వ్యవస్థాపన, నిర్వహణలో ఈ సంస్థకు అనేకమంది వ్యక్తులతో, సంస్థలతో సంబంధం కలిగి ఉంటుంది.</li>
+            <li>పాఠశాలలో జరిగే రోజువారీ కార్యకలాపాల నిర్వహణ గురించి తెలియజేయడంతో పాటు పాఠశాల యొక్క చరిత్ర సంబంధమైన అంశాలు తెలుసుకోవడానికి రికార్డులు తప్పనిసరిగా అవసరం అవుతాయి.</li>
+            <li>ఈ సమాచారాన్ని నమోదు చేయడానికి అవసరమయ్యే విధానాన్ని <strong>SIMS</strong> అని పిలుస్తారు. <strong>SIMS అనగా: School Information and Monitoring System (స్కూల్ ఇన్ఫర్మేషన్ అండ్ మానిటరింగ్ సిస్టమ్)</strong>.</li>
+            <li>పాఠశాలలో నిర్వహిస్తున్న రికార్డులు అన్నిటికీ కూడా <strong>ప్రధానోపాధ్యాయుడు</strong> బాధ్యత వహిస్తూ తప్పనిసరిగా నిర్వహించవలసి ఉంటుంది.</li>
+            <li>పాఠశాలకు సంబంధించిన ప్రతి ఒక్క సమాచారాన్ని ప్రతి సంవత్సరం <strong>DISE</strong> రూపంలో పాఠశాల ప్రధానోపాధ్యాయులు నమోదు చేయడం జరుగుతుంది. <strong>DISE అనగా: District Information System for Education (డిస్ట్రిక్ట్ ఇన్ఫర్మేషన్ సిస్టం ఫర్ ఎడ్యుకేషన్)</strong>.</li>
+            <li>పాఠశాలలో మనం నిర్వహిస్తున్న రికార్డులు అనేవి భవిష్యత్తులో పనిచేయబోతున్న ఉపాధ్యాయులకి అలాగే పూర్వ విద్యార్థులకు నిర్మాణాత్మకంగా భవిష్యత్తు సమీక్ష చేసుకునేలా సహకారం అందిస్తాయి.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>పాఠశాలలో ఉపయోగిస్తున్న రికార్డుల 6 రకాల వర్గీకరణ:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>1. సాధారణ రికార్డులు</strong>
+                    • పాఠశాల క్యాలెండర్<br>
+                    • విజిటర్స్ బుక్<br>
+                    • లాగ్ బుక్<br>
+                    • సర్వీస్ బుక్<br>
+                    • స్టాఫ్ డ్యూటీ రిజిస్టర్<br>
+                    • CL రిజిస్టర్<br>
+                    • స్టాఫ్ మీటింగ్ రిజిస్టర్ / ఉపాధ్యాయుల సమావేశ రిజిస్టర్<br>
+                    • PMC (పేరెంట్ మేనేజ్‌మెంట్ కమిటీ)<br>
+                    • MDM (మధ్యాహ్న భోజన పథకం)<br>
+                    • స్టాక్ బుక్<br>
+                    • స్కూల్ సెన్సస్ రిజిస్టర్<br>
+                    • మూమెంట్ రిజిస్టర్
+                </div>
+                <div class="mini-box">
+                    <strong>2. ఆర్థిక సంబంధమైనవి</strong>
+                    • లెడ్జర్<br>
+                    • క్యాష్ బుక్<br>
+                    • కంటిజెన్సీ రిజిస్టర్<br>
+                    • ఫీజు కలెక్షన్ రిజిస్టర్<br>
+                    • విరాళాల రిజిస్టర్<br>
+                    • స్కాలర్ షిప్ రిజిస్టర్<br>
+                    • స్కూల్ గ్రాంట్స్ రిజిస్టర్
+                </div>
+                <div class="mini-box">
+                    <strong>3. విద్యా సంబంధమైనవి</strong>
+                    • ఉపాధ్యాయుల హాజరు పట్టి<br>
+                    • విద్యార్థుల హాజరు పట్టి<br>
+                    • టీచర్ టైం టేబుల్ రిజిస్టర్<br>
+                    • టీచర్స్ డైరీ<br>
+                    • ప్రవేశ, నిర్గమన రిజిస్టర్<br>
+                    • స్కూల్ డైరీ<br>
+                    • CCE రిజిస్టర్<br>
+                    • పరీక్ష ఫలితాలు నమోదు రిజిస్టర్<br>
+                    • స్టాఫ్ డ్యూటీ రిజిస్టర్<br>
+                    • స్టాఫ్ మీటింగ్ రిజిస్టర్
+                </div>
+                <div class="mini-box">
+                    <strong>4. సామాగ్రికి సంబంధించినవి</strong>
+                    • స్టేషనరీ బుక్స్<br>
+                    • ఇష్యూ రిజిస్టర్<br>
+                    • స్పోర్ట్స్ రిజిస్టర్<br>
+                    • గ్రంథాలయ పుస్తకాలకు సంబంధించిన రిజిస్టర్<br>
+                    • మ్యాగజైన్ రిజిస్టర్<br>
+                    • ప్రయోగశాల ఉపకరణాల రిజిస్టర్<br>
+                    • ఫర్నిచర్ రిజిస్టర్
+                </div>
+                <div class="mini-box">
+                    <strong>5. ఉత్తర, ప్రత్యుత్తరాల నిర్వహణకు సంబంధించినవి</strong>
+                    • Inward (వచ్చే ఉత్తరాలు)<br>
+                    • Outward (వెళ్లే ఉత్తరాలు)<br>
+                    • సర్కులర్ రిజిస్టర్<br>
+                    • మెమో పుస్తకం
+                </div>
+                <div class="mini-box">
+                    <strong>6. పర్యవేక్షణ మరియు తనిఖీలకు సంబంధించినవి</strong>
+                    • ప్రధానోపాధ్యాయుని పర్యవేక్షణ రిజిస్టర్<br>
+                    • పనిష్మెంట్ రిజిస్టర్<br>
+                    • రివార్డ్స్ రిజిస్టర్<br>
+                    • ప్రధానోపాధ్యాయుని సూచనల పుస్తకం<br>
+                    • విద్యాశాఖ అధికారి తనిఖీ రికార్డు<br>
+                    • ఆడిట్ అధికారుల తనిఖీ రికార్డు
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. రికార్డుల లక్షణాలు -->
+    <div class="card green" id="qualities">
+        <h2>2. రికార్డుల యొక్క 6 ముఖ్యమైన లక్షణాలు</h2>
+        <p>పాఠశాలలో నిర్వహించే రికార్డులు కచ్చితంగా ఈ క్రింది ఆరు ముఖ్యమైన లక్షణాలను కలిగి ఉండాలి:</p>
+        <ul>
+            <li><strong>1. ఖచ్చితత్వం</strong></li>
+            <li><strong>2. పరిపూర్ణత</strong></li>
+            <li><strong>3. ఉపయోగం</strong></li>
+            <li><strong>4. సులభ నిర్వహణ</strong></li>
+            <li><strong>5. శాస్త్రీయ నిర్వహణ</strong></li>
+            <li><strong>6. అందరికీ అందుబాటు</strong></li>
+        </ul>
+    </div>
+
+    <!-- 3. అడ్మిషన్ రిజిస్టర్ -->
+    <div class="card purple" id="admission">
+        <h2>3. అడ్మిషన్ రిజిస్టర్ (ప్రవేశ నిర్గమనాల రిజిస్టర్)</h2>
+        <ul>
+            <li>పాఠశాలలో చేర్చుకున్న విద్యార్థులు అందరి వివరాలు ఇందులో నమోదు చేస్తారు.</li>
+            <li>ఇది ఒక <strong>శాశ్వత రికార్డు</strong>. దీనిని <strong>ప్రవేశ నిర్గమనాల రిజిస్టర్</strong> అంటారు.</li>
+            <li>విద్యార్థి పాఠశాలలో చేరగానే విద్యార్థి యొక్క వ్యక్తిగత సమాచారం అనగా పుట్టిన తేదీ, తల్లి పేరు, తండ్రి పేరు, ఏ తరగతిలో చేరారు మొదలైన వ్యక్తిగత సమాచారం అంతా నమోదు చేయడంతో పాటు ఒక <strong>అడ్మిషన్ నెంబర్</strong> ను కేటాయిస్తారు.</li>
+            <li>విద్యార్థి పాఠశాల వదిలి వెళ్ళే సమయంలో ఈ అడ్మిషన్ రిజిస్టర్ లో పాఠశాల మారిన తేదీ వంటి విషయాలను కూడా నమోదు చేస్తారు.</li>
+            <li>అడ్మిషన్ రిజిస్టర్ లో <strong>కొట్టివేతలు, దిద్దివేతలు</strong> లేకుండా జాగ్రత్త పడాలి.</li>
+            <li>అడ్మిషన్ రిజిస్టర్ శాశ్వతంగా సంరక్షించుకోవాలి. కాబట్టి బాగా బైండింగ్ చేసి భద్రపరుచుకోవాలి.</li>
+            <li>ఒక విద్యార్థి అర్ధాంతరంగా చదువు మానివేసి తిరిగి కొంతకాలానికి పాఠశాలలో చేరినట్లయితే అతనికి కొత్త ప్రవేశ సంఖ్య ఇవ్వాలి.
+                <br><em>ఉదాహరణకు:</em> ఆ విద్యార్థి పాత ప్రవేశ సంఖ్య <strong>232</strong>, కొత్తగా చేరినప్పుడు అతని ప్రవేశ సంఖ్య <strong>464</strong> అయితే, ఇప్పుడు అతని పేరు దగ్గర ప్రవేశ సంఖ్య రాసే ముందు <span class="highlight-tag">464/232</span> అని నమోదు చేయాలి.
+            </li>
+            <li>అడ్మిషన్ రిజిస్టర్ పూర్తి బాధ్యత: <strong>ప్రధానోపాధ్యాయుడిదే</strong>.</li>
+        </ul>
+    </div>
+
+    <!-- 4. లాగ్ బుక్ -->
+    <div class="card orange" id="logbook">
+        <h2>4. లాగ్ బుక్ (Log Book)</h2>
+        <ul>
+            <li>ఒక సంవత్సరంలో ఒక పాఠశాలలో జరిగిన ముఖ్య సంఘటనలను రికార్డు చేసి, తనిఖీ అధికారులు పాఠశాలను సందర్శించినప్పుడు చూపించడం కోసం మరియు వారి సూచనలు, వ్యాఖ్యానాలు నమోదు చేయడం కోసం లాగ్ బుక్ ఉద్దేశించినది.</li>
+            <li>ప్రతి సంవత్సరం పాఠశాల సాధించిన విజయాలు, ముఖ్య సంఘటనలు వంటివి ఈ లాగ్ బుక్ లో వర్ణిస్తారు.</li>
+            <li>పాఠశాలకు సంబంధించిన అతి ముఖ్యమైన అంశాలను, పాఠశాల వైఫల్యాలను వివరంగా <strong>ఫోటోలతో సహా</strong> నమోదు చేస్తారు.</li>
+            <li>ఈ లాగ్ బుక్ ను <strong>"పాఠశాల యొక్క చారిత్రక పత్రం"</strong> గా పిలవచ్చు.</li>
+        </ul>
+    </div>
+
+    <!-- 5. విద్యార్థుల & ఉపాధ్యాయుల హాజరు రిజిస్టర్ -->
+    <div class="card teal" id="attendance">
+        <h2>5. విద్యార్థుల & ఉపాధ్యాయుల హాజరు రిజిస్టర్లు</h2>
+        <div class="sub-section">
+            <h3>విద్యార్థుల హాజరు రిజిస్టర్:</h3>
+            <ul>
+                <li>పాఠశాలల్లో ప్రతి తరగతికి సెక్షన్ ప్రకారం ఒక అటెండెన్స్ రిజిస్టర్ ఉంటుంది. ఇందులో ఒక తరగతి విద్యార్థుల పేర్లు నెలవారీ రాయబడి ఉంటాయి.</li>
+                <li>పాఠశాల పని దినాలలో సమయానికి ఉదయం, సాయంత్రం విద్యార్థి బడికి రాగానే మాస్టారు ముందు చేయవలసిన పని హాజరు వేయడమే.</li>
+                <li>విద్యార్థి పాఠశాలకు రాని సమయంలో సెలవు చీటీని హెడ్మాస్టర్ ఆమోదిస్తే సెలవు అని రాయాలి, లేకపోతే <strong>A</strong> అని రాయాలి. సెలవులను <strong>ఎర్రసిరాతో</strong> నమోదు చేయాలి.</li>
+                <li>ప్రతి నెల చివరి పని దినాలలో సంబంధిత క్లాస్ టీచర్ ప్రతి విద్యార్థి సగటు హాజరు ఆ నెల సరిపడా ఉన్నది లేనిది లెక్క కట్టి ఆ సమాచారాన్ని విద్యార్థి యొక్క ప్రగతి పత్రాలలో నమోదు చేయాలి.</li>
+                <li><strong>హాజరు గుర్తులు:</strong>
+                    <br>• విద్యార్థి జబ్బుపడి పాఠశాలకు రాకపోతే: <span class="highlight-tag">S</span>
+                    <br>• సెలవు చీటీ ఇచ్చి రాకపోతే: <span class="highlight-tag">L</span>
+                    <br>• సెలవు చీటీ ఇవ్వకుండా రాకపోతే: <span class="highlight-tag">A</span>
+                    <br>• ఉదయం పూట హాజరు: <span class="highlight-tag">/</span>
+                    <br>• మధ్యాహ్నం పూట హాజరు: <span class="highlight-tag">\</span>
+                    <br>• పూర్తి హాజరును సూచించడానికి: <span class="highlight-tag">X</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ఉపాధ్యాయుల హాజరు రిజిస్టర్:</h3>
+            <ul>
+                <li>దీనిని ప్రధానోపాధ్యాయుని గది వెలుపల ఉంచుతారు.</li>
+                <li>ప్రతి ఉపాధ్యాయుడు ప్రతి రోజు ఈ హాజరు రిజిస్టర్ లో తన పేరు ఎదురుగా సంతకం చేసి సమయాన్ని కూడా నమోదు చేయాలి.</li>
+                <li><strong>మూడో బెల్లు</strong> కొట్టగానే దీన్ని తీసి ప్రధాన ఉపాధ్యాయుని టేబుల్ ముందు ఉంచుతారు. ప్రధానోపాధ్యాయుడు ఆలస్యంగా వచ్చే టీచర్లు ఉంటే <strong>లేట్ మార్కు</strong> నమోదు చేస్తారు.</li>
+                <li>ఈ రిజిస్టర్ లో ఉపాధ్యాయుడు సెలవు పెడితే సెలవు వివరాలు, ఆన్ డ్యూటీ (OD) మీద వెళితే దాని వివరాలు నమోదు చేయాలి.</li>
+                <li>ప్రతినెల ఎన్ని సెలవులు పెట్టింది, ఇప్పటివరకు మొత్తం ఎన్ని సెలవులు వాడుకుంది తెలిపే విధంగా ఈ రిజిస్టర్ నమోదు చేయాలి.</li>
+                <li>ఇందులో ఉపాధ్యాయుని పేరు దగ్గర వ్యక్తిగత సమాచారంతో పాటుగా హోదా, ప్రవేశ తేదీ, ఇంక్రిమెంట్ తేదీ, జీతం లాంటి విషయాలు కచ్చితంగా నమోదు చేయాలి.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6. సర్వీస్ బుక్ -->
+    <div class="card rose" id="servicebook">
+        <h2>6. సర్వీస్ బుక్ (Service Book)</h2>
+        <ul>
+            <li>ఉపాధ్యాయుడు ఉద్యోగంలో చేరిన తేదీ, బదిలీలు, పుట్టిన తేదీ, విద్యార్హతలు, జీతం, ఇంక్రిమెంట్లు, ప్రమోషన్ పొందితే దాని వివరాలు, సస్పెండ్ అయితే దాని వివరాలు, ఇతర శిక్షణ వివరాలు ఇందులో నమోదు చేస్తారు.</li>
+            <li>ఉపాధ్యాయుడు మొదట ఉద్యోగంలో చేరిన సందర్భంలో ఈ రిజిస్టర్ ను సంబంధిత విద్యాశాఖ అధికారి చేత ఓపెన్ చేస్తారు.</li>
+            <li>ఉపాధ్యాయుడు ఏ ఏ పాఠశాలలో పనిచేసి ఉంటే ఆ పాఠశాల సంబంధిత అధికారి చేత నిర్ధారించి సర్వీస్ బుక్ లో ఎంటర్ చేయాలి.</li>
+            <li>సర్వీస్ బుక్ లో ఒకసారి చేర్చిన అంశాలను <strong>పై అధికారులు మాత్రమే</strong> మార్చాలి.</li>
+            <li>ఈ సర్వీస్ బుక్ లో చేర్చిన అంశాలను బట్టి సెలవులు, బదిలీలు, ప్రమోషన్ వంటి వాటిపై నిర్ణయం తీసుకుంటారు.</li>
+        </ul>
+    </div>
+
+    <!-- 7. నగదు పుస్తకం, లెడ్జర్ & కంటిజెన్సీ -->
+    <div class="card" id="financial">
+        <h2>7. నగదు పుస్తకం, లెడ్జర్ & కంటిజెన్సీ రిజిస్టర్</h2>
+        <div class="sub-section">
+            <h3>పాఠశాల నగదు పుస్తకం (Cash Book):</h3>
+            <ul>
+                <li>ఇది పాఠశాల ఆర్థిక లావాదేవీల రిజిస్టర్. పాఠశాలలో ప్రతిరోజు జరిగే డబ్బు సంబంధమైన లావాదేవీలను ఈ క్యాష్ బుక్ లో నమోదు చేస్తారు.</li>
+                <li>స్కూల్ వసూలు చేసే ఫీజులు, విధించే ఫైన్స్, వచ్చే విరాళాలు, స్కాలర్ షిప్ లు, ప్రభుత్వం నుంచి వచ్చే గ్రాంట్ లు మొదలైన వాటి వివరాలను ఇందులో <strong>క్రెడిట్ (Credit) వైపున</strong> నమోదు చేస్తారు.</li>
+                <li>సిబ్బందికి చెల్లించే జీతాలు, విద్యార్థులకు అందించే స్కాలర్ షిప్ లు, కంటిజెన్సీలు మొదలైనవి <strong>డెబిట్ (Debit) వైపు</strong> నమోదు చేస్తారు.</li>
+                <li>ఏరోజు కారోజు <strong>ఎర్రసిరాతో</strong> క్యాష్ బ్యాలెన్స్ చూపాలి. దీని చివరన ప్రధానోపాధ్యాయుడు సంతకం చేయాలి.</li>
+                <li>ప్రతి సంవత్సరం ఆర్థిక వనరులు ఎలా ఉన్నాయో తెలుసుకోవడానికి ఈ క్యాష్ బుక్ సమాచారం అందిస్తుంది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>లెడ్జర్ (Ledger / ఆవర్జా పుస్తకం):</h3>
+            <ul>
+                <li>దీనిని <strong>ఆవర్జా పుస్తకం</strong> అంటారు. ఇది క్యాష్ బుక్ కు పూరకము లాంటిది.</li>
+                <li>పాఠశాల నగదు పుస్తకంలో రాసిన ప్రతి అంశము లెడ్జర్ లో ఆయా అంశాల కింద నమోదు చేయాలి.</li>
+                <li>లెడ్జర్ చూడగానే ఏ పద్దు కింద ఎంత డబ్బు ఖర్చు అయింది, ఏ అంశానికి ఎంత ఆదాయం వచ్చింది తేలికగా అర్థం చేసుకోవచ్చు.</li>
+                <li>లెడ్జర్ ఆధారంగా స్కూల్ బడ్జెట్ సంవత్సరాంతం కల్లా తయారు చేయడానికి వీలవుతుంది.</li>
+                <li><strong>"తల్లికి పిల్లలాగే నగదు పుస్తకానికి ఆవర్జా పుస్తకం అలాంటిది."</strong></li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>కంటిజెన్సీ రిజిస్టర్ (Contingency Register / చిన్నపద్దుల రిజిస్టర్):</h3>
+            <ul>
+                <li>దీనిని <strong>చిన్నపద్దుల రిజిస్టర్</strong> అంటారు.</li>
+                <li>పాఠశాలలో రోజువారీ చిల్లర వస్తువుల కొనుగోలుకు, చిల్లర ఖర్చులకు సంబంధించిన విషయాలను ఈ పుస్తకంలో నమోదు చేస్తారు (ఉదాహరణకు: తపాలా బిళ్ళలు, సుద్ద ముక్కలు, చీపుర్లు, తెల్ల కాగితాలు లాంటివి).</li>
+                <li>ఈ ఖర్చులు చేయడానికి ప్రధానోపాధ్యాయుని వద్ద కొంత సొమ్ము ఉంటుంది. ఇలా ఖర్చు చేసిన చిల్లర ఖర్చులను కంటిజెన్సీ రిజిస్టర్ లో నమోదు చేయాలి.</li>
+                <li>ఈ రిజిస్టర్ లో ప్రతి వస్తువుకు ఒక్కొక్క పేజీ కేటాయించి వస్తువుల కొనుగోలు రసీదుల ఆధారంగా కేటాయించిన పేజీలలో నమోదు చేస్తారు.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. స్టాక్, విజిటర్స్ & ఉత్తర ప్రత్యుత్తరాలు -->
+    <div class="card green" id="stock-visitor">
+        <h2>8. స్టాక్ రిజిస్టర్, విజిటర్స్ బుక్ & ఉత్తర ప్రత్యుత్తరాల రిజిస్టర్</h2>
+        <div class="sub-section">
+            <h3>స్టాక్ రిజిస్టర్ (Stock Register):</h3>
+            <ul>
+                <li>పాఠశాలకు సంబంధించి అన్ని రకాల <strong>చరాస్తులను</strong> చూపే రికార్డు: <strong>స్టాక్ రిజిస్టర్</strong>.</li>
+                <li>పాఠశాల కోసం ఏదైనా వస్తువును కొన్నప్పుడు దాని వివరాలన్నీ (కొన్న వస్తువు పేరు, ధర, కొన్న తేదీ, ఏ సంస్థ నుంచి కొన్నాము, కొన్న అధికారి పేరు) స్టాక్ రిజిస్టర్ లో నమోదు చేయాలి.</li>
+                <li>సంవత్సరం చివరలో ఒక సీనియర్ టీచర్ చేత పాఠశాల వస్తువులన్నీ ఉన్నది లేనిది, ఏదైనా బాగు చేయించాలా అనే విషయాన్ని తెలుసుకోవడానికి హెడ్ మాస్టర్ <strong>స్టాక్ వెరిఫికేషన్</strong> చేయించాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>సందర్శకుల పుస్తకం (Visitors Book):</h3>
+            <ul>
+                <li>ఈ పుస్తకంలో పాఠశాలను సందర్శించిన వారి పేర్లు, చిరునామాలు, అభిప్రాయాలు ఉంటాయి.</li>
+                <li>పాఠశాల కార్యక్రమాల పట్ల బయట వ్యక్తులు చూపిన ఆసక్తిని తెలుసుకోవడానికి, తర్వాత సంప్రదించడానికి ఇది దోహదపడుతుంది.</li>
+                <li>ప్రధానోపాధ్యాయుడు ఈ పుస్తకాన్ని తన ఆఫీసులో భద్రంగా ఉంచుకోవాలి మరియు సందర్శించే ముఖ్యులందరినీ సంతకం చేయమని ఆహ్వానించాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ఉత్తర ప్రత్యుత్తరాల రిజిస్టర్ (Inward & Outward Register):</h3>
+            <ul>
+                <li>మన పాఠశాల నుండి బయటకు పంపే ఉత్తరాలు (Outward), పాఠశాలకు ఇతర ప్రదేశాల నుండి వచ్చే సమాచారాన్ని (Inward) నిర్వహించే రిజిస్టర్.</li>
+                <li>ప్రత్యుత్తరాలు ఎవరితో జరిగింది, రిఫరెన్స్ నెంబరు, తేదీ, రిజిస్టర్ లెటర్ అయితే నంబరు, రసీదు వంటి సమాచారం అంతా రాసి ఉంచుకోవాలి.</li>
+                <li>పోస్టల్ ఆలస్యం వల్ల గాని లేదా అధికారుల పొరపాట్ల వల్ల గాని పాఠశాల పంపిన సమాచారం అందనప్పుడు పాఠశాల తప్పులేదని చూపించడానికి ఈ రిజిస్టర్ ఉపయోగపడుతుంది.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 9. సంచిత పత్రావళి, ప్రగతి పత్రాలు & స్కూల్ డైరీ -->
+    <div class="card purple" id="student-progress">
+        <h2>9. సంచిత పత్రావళి, ప్రగతి పత్రాలు & స్కూల్ డైరీ</h2>
+        <div class="sub-section">
+            <h3>సంచిత పత్రావళి (Cumulative Record / క్రమాభివృద్ధి పత్రం):</h3>
+            <ul>
+                <li>దీనినే <strong>క్రమ అభివృద్ధి పత్రం</strong> లేదా <strong>క్యుమ్యులేటివ్ రికార్డు</strong> అంటారు.</li>
+                <li>విద్యార్థి పాఠశాలలో ప్రవేశించింది మొదలు పాఠశాల విడిచి వెళ్లే వరకు అతని సమగ్ర సమాచారాన్ని తెలియజేస్తుంది.</li>
+                <li>విద్యార్థుల వ్యక్తిగత విషయాలతో పాటు విద్యా ప్రమాణాలు, సహ పాఠ్య కార్యక్రమాలలో ప్రతిభ, అలవాట్లు, అభిరుచులు, వైఖరులు, సహజ సామర్థ్యాల గురించి తెలియజేస్తుంది.</li>
+                <li>దీనిని <strong>"విద్యార్థి యొక్క సమగ్ర మూర్తిమత్వానికి అద్దం"</strong> లాంటిదిగా చెప్పవచ్చు. దీని ద్వారా విద్యార్థి శారీరక, మానసిక, సామాజిక, నైతిక అంశాలు తెలుసుకోవడానికి సహాయపడుతుంది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ప్రగతి పత్రాలు లేదా ప్రోగ్రెస్ కార్డ్స్ (Progress Cards):</h3>
+            <ul>
+                <li>ప్రగతి పత్రం అంటే విద్యార్థి అభివృద్ధిని తెలియజేసేది.</li>
+                <li>విద్యార్థులు తెచ్చుకున్న మార్కులు, అభివృద్ధికి సంబంధించిన అంశాలను ప్రధానోపాధ్యాయుడు ఆమోదించిన తర్వాత తల్లిదండ్రులకు పంపిస్తారు.</li>
+                <li>ఇవి పాఠశాల మరియు తల్లిదండ్రుల మధ్య సత్సంబంధాన్ని ఏర్పరచడానికి ఉపయోగపడతాయి.</li>
+                <li>మార్కుల రిజిస్టర్ లో నమోదు చేసిన అంశాలు మరియు ప్రగతి పత్రంలో నమోదు చేసిన అంశాలు ఒకటే ఉంటాయి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>స్కూల్ డైరీ (School Diary):</h3>
+            <ul>
+                <li>పాఠశాల డైరీ అనునది <strong>"పాఠశాలకు అద్దం లాంటిది"</strong>.</li>
+                <li>ఇందులో పాఠశాల లోగో, పాఠశాల మోటో (ధ్యేయం), మొత్తం సంవత్సరంలో నిర్వహించే కార్యకలాపాలు ఉంటాయి.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 10. తీర్మానాలు, పే బిల్, లైబ్రరీ & CL రిజిస్టర్ -->
+    <div class="card orange" id="admin-books">
+        <h2>10. తీర్మానాల పుస్తకం, పే బిల్, గ్రంథాలయ & CL రిజిస్టర్లు</h2>
+        <div class="sub-section">
+            <h3>తీర్మానాల పుస్తకం (Minutes Book / Resolutions Book):</h3>
+            <ul>
+                <li>పాఠశాల అభివృద్ధికి స్టాఫ్ మీటింగ్ లో తీసుకున్న నిర్ణయాలు, అనుసరించవలసిన విధుల సమాచారాన్ని ఈ బుక్ లో నమోదు చేస్తారు.</li>
+                <li>ఈ నమోదు చేసిన తీర్మానాల ద్వారానే పాఠశాల నిర్వహణ కార్యక్రమాలు అమలు చేస్తారు.</li>
+                <li>తీర్మానాలతో పాటు తేదీ, సమయం నమోదు చేసి హాజరైన వారందరి సంతకాలు తీసుకోవాలి. చివరగా ప్రధానోపాధ్యాయుడు సంతకం చేయాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>పే బిల్ రిజిస్టర్ (Pay Bill Register):</h3>
+            <ul>
+                <li>దీన్నే <strong>జీతాలు బట్వాడా చేసే రిజిస్టర్</strong> అంటారు. పాఠశాల మొత్తం సిబ్బందికి ప్రతినెలా చెల్లించే జీతభత్యాల సమాచారాన్ని ఇందులో నమోదు చేయాలి.</li>
+                <li>ప్రభుత్వ నియమాల ప్రకారం ఒకప్పుడు ఉద్యోగి <strong>రూ. 5000 అంతకుమించి</strong> జీతం పొందితే ఒక రూపాయి విలువ గల రెవెన్యూ స్టాంప్ అంటించి దానిపైన సంతకం చేయాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>గ్రంథాలయ పుస్తకాల రిజిస్టర్:</h3>
+            <ul>
+                <li>గ్రంథాలయంలో ఏ ఏ పుస్తకాలు ఉన్నది తెలియజేసేది: <strong>లైబ్రరీ క్యాటలాగ్ (Library Catalogue)</strong>.</li>
+                <li>ఏ పుస్తకాలు ఎన్ని ఉన్నాయి సవివరంగా తెలియజేసేది: <strong>లైబ్రరీ రిజిస్టర్ (Library Register)</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>క్యాజువల్ లీవ్ రిజిస్టర్ (Casual Leave Register - CL):</h3>
+            <ul>
+                <li>జనవరి నెల నుండి డిసెంబర్ నెల వరకు ఉపాధ్యాయులు తీసుకున్న సెలవుల వివరాలు (పేరు, దరఖాస్తు తేదీ, సెలవు దినాలు, జారీ చేసిన అధికారి సంతకం, మిగిలి ఉన్న సెలవులు) ఇందులో నమోదు చేస్తారు.</li>
+                <li>ఇది ప్రధానోపాధ్యాయుని సమక్షంలో ఉంటుంది.</li>
+                <li>ప్రభుత్వ నియమాల ప్రకారం ప్రతి సంవత్సరం వచ్చే సెలవులు:
+                    <br>• <strong>పురుష ఉపాధ్యాయులకు:</strong> <span class="highlight-tag">15 + 7</span>
+                    <br>• <strong>మహిళా ఉపాధ్యాయులకు:</strong> <span class="highlight-tag">15 + 7 + 5</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. మూమెంట్, రివ్యూ మీటింగ్, స్టాఫ్ ఆర్డర్ & సర్కులర్ -->
+    <div class="card teal" id="meetings-orders">
+        <h2>11. మూమెంట్, రివ్యూ మీటింగ్, స్టాఫ్ ఆర్డర్ & సర్కులర్ బుక్స్</h2>
+        <div class="sub-section">
+            <h3>మూమెంట్ రిజిస్టర్ (Movement Register):</h3>
+            <ul>
+                <li>పాఠశాల పనివేళల్లో ఉపాధ్యాయులు, ప్రధానోపాధ్యాయులు ఎవరైనా పాఠశాల బయటకు వెళ్ళవలసి వచ్చినట్లయితే సమయం, కారణం వంటి వివరాలు నమోదు చేయాలి.</li>
+                <li>ప్రధానోపాధ్యాయుడు ఒకవేళ పాఠశాల బయటకు వెళ్ళినట్లయితే పాఠశాలలో <strong>సీనియర్ ఉపాధ్యాయునికి ఇన్ ఛార్జ్ బాధ్యతలు</strong> అప్పగించి ఆ వివరాలను మూమెంట్ రిజిస్టర్ లో నమోదు చేయాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ఉపాధ్యాయుల రివ్యూ మీటింగ్ రిజిస్టర్:</h3>
+            <ul>
+                <li>ఇది కూడా మినిట్స్ బుక్ లాంటిదే. ప్రధానోపాధ్యాయుని ఆధ్వర్యంలో నిర్వహించే ఉపాధ్యాయ సమావేశాలన్నీ ఇందులో నమోదు అవుతాయి (సమావేశం తేదీ, సమయం, గత వారంలో నిర్వహించిన పనుల సమీక్ష, భవిష్యత్తు ప్రణాళిక, HM సూచనలు, ఉపాధ్యాయుల సలహాలు).</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>స్టాఫ్ ఆర్డర్ బుక్ (Staff Order Book):</h3>
+            <ul>
+                <li>పాఠశాలలో నిర్వహించే వివిధ రకాల పాఠ్యేతర కార్యక్రమాల సమాచారం తెలియజేస్తూ ఆ కార్యక్రమానికి ఏ ఉపాధ్యాయులు లేదా ఏ విద్యార్థులు బాధ్యత వహించాలో సవివరంగా తెలియజేసే పుస్తకం.</li>
+                <li>ప్రధానోపాధ్యాయుడు అధికార, అనధికార నిమిత్తం వెళ్లిన సందర్భంలో తన బాధ్యతల బదిలీని నిర్వర్తించే ఉపాధ్యాయుడి సమాచారం కూడా ఈ పుస్తకం ద్వారా తెలియజేయవచ్చు.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>సర్కులర్ బుక్ (Circular Book):</h3>
+            <ul>
+                <li>పాఠశాలలో నిర్వహిస్తున్న పరీక్షల వివరాలు, సెలవులు, పాఠ్యేతర కార్యక్రమాలు తదితర అంశాలను ఉపాధ్యాయులకు, విద్యార్థులకు తెలియజేయడానికి ఉపయోగపడేది <strong>సర్కులర్ బుక్</strong>.</li>
+                <li>తరగతి గదికి సర్కులర్ బుక్ ద్వారా వచ్చిన నోటీసును ఉపాధ్యాయుడు విద్యార్థులకు చదివి వినిపించి కచ్చితంగా సంతకం చేయవలసి ఉంటుంది.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 12. సంస్థాగత ప్రణాళిక, అక్విటెన్స్ & MDM రిజిస్టర్ -->
+    <div class="card rose" id="plan-mdm">
+        <h2>12. సంస్థాగత ప్రణాళిక, అక్విటెన్స్, MDM & ఇతర రిజిస్టర్లు</h2>
+        <div class="sub-section">
+            <h3>సంస్థాగత ప్రణాళిక (Institutional Plan):</h3>
+            <ul>
+                <li>ఒక విద్యా సంవత్సరంలో పాఠశాలకు కావలసిన అవసరాలను దృష్టిలో పెట్టుకుని, పాఠశాలను అభివృద్ధి చేసే దిశగా అందుబాటులో ఉన్న అన్ని వనరులను, అవకాశాలను దృష్టిలో పెట్టుకుని విద్యాసంవత్సరం ప్రారంభంలో దీనిని నమోదు చేస్తారు.</li>
+                <li>దీనిని <strong>ప్రతి సంవత్సరం</strong> తయారు చేయవలసి ఉంటుంది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>అక్విటెన్స్ రిజిస్టర్ (Acquittance Register):</h3>
+            <ul>
+                <li>ప్రతి ఉపాధ్యాయుడు విడివిడిగా తను పొందిన జీతం అనగా సెలవులు మినహా, ట్యాక్స్, పని దినాలకు తగ్గట్లుగా పొందిన నికర వేతన సమాచార నమోదును ఇది సూచిస్తుంది.</li>
+                <li>ఇలా అందరి సమాచారాన్ని విడివిడిగా ఒకే పుస్తకంలో నమోదు చేసి సంతకాలు తీసుకునే రిజిస్టర్: <strong>అక్విటెన్స్ రిజిస్టర్</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>మధ్యాహ్న భోజన రిజిస్టర్ (Mid-Day Meal - MDM Register):</h3>
+            <ul>
+                <li>ఇందులో భాగంగా <strong>రైస్ స్టాక్ రిజిస్టర్, చిక్కీ స్టాక్ రిజిస్టర్, ఎగ్స్ స్టాక్ రిజిస్టర్, రాగిపిండి స్టాక్ రిజిస్టర్, బెల్లం స్టాక్ రిజిస్టర్</strong> వంటివి నమోదు చేయాలి.</li>
+                <li>ప్రతి రిజిస్టర్ లో <strong>ప్రారంభ బ్యాలెన్స్, ఉపయోగించిన వివరాలు, అలాగే ముగింపు బ్యాలెన్స్</strong> నమోదు చేయాలి.</li>
+                <li>ప్రతిరోజు <strong>టేస్ట్ రిజిస్టర్, మెనూ రిజిస్టర్</strong> నమోదు చేయాలి. ఉపాధ్యాయుడు సంతకం చేయడంతో పాటు ఆరోజు టేస్ట్ చేసిన <strong>తల్లిదండ్రులు లేదా విద్యార్థుల చేత</strong> సంతకం చేయించాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ఇతర ముఖ్యమైన రిజిస్టర్లు & ఆయా హాజరు రిజిస్టర్:</h3>
+            <ul>
+                <li>వీటితో పాటు ప్రధానంగా పాఠశాలలో <strong>జనాభా రిజిస్టర్, రేడియో రిజిస్టర్, రికార్డ్ షీట్ ఇష్యూ రిజిస్టర్, ప్రత్యేక అవసరాలు గల పిల్లల రిజిస్టర్, ఇన్స్పెక్షన్ రిజిస్టర్</strong> మొదలైనవి కూడా నమోదు చేస్తూ ఉండాలి.</li>
+                <li>ఇటీవల పాఠశాలల్లో <strong>ఆయాలను</strong> నియమించారు. ఆయా సంబంధిత హాజరు నమోదు చేయడానికి ఒక రిజిస్టర్ ను ప్రత్యేకంగా ఉపయోగించాలి. ఆయా చేత <strong>ఉదయం హాజరు అలాగే మధ్యాహ్నం హాజరు</strong> నమోదు చేయించాలి.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
