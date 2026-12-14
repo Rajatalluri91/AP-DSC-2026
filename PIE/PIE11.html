@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కౌమార విద్య & లైంగిక విద్య (Adolescent Education) - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #be123c, #9f1239);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #881337);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #e11d48;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-rose);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-rose);
+            color: #fff;
+            border-color: var(--accent-rose);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-rose);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-rose);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-rose);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(225, 29, 72, 0.12);
+            color: var(--accent-rose);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-rose);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-rose);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>కౌమార విద్య & లైంగిక విద్య (Adolescent Education)</h1>
+    <p>సాక్షర భారత్ కార్యక్రమాలు, కౌమారదశ వికాసాలు, లైంగిక విద్య, AEP, మాదకద్రవ్యాల నిరోధం & SUCCESS స్కూల్స్</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#sakshar-cont">1. సాక్షర భారత్ మిషన్ 4 కార్యక్రమాలు</a>
+            <a href="#adolescence-intro">2. కౌమార విద్య - నిర్వచనాలు & లక్షణాలు</a>
+            <a href="#dev-aspects">3. కౌమారదశ వికాసాలు (శారీరక, మానసిక, ఉద్వేగ, సాంఘిక, నైతిక, భాషా)</a>
+            <a href="#sex-edu">4. లైంగిక విద్య - లక్ష్యాలు & పాఠశాల స్థాయి బోధన</a>
+            <a href="#aep">5. కౌమార విద్యా కార్యక్రమం (AEP - 2005)</a>
+            <a href="#drug-abuse">6. మాదకద్రవ్యాల దుర్వినియోగం - పర్యవసానాలు & నిరోధం</a>
+            <a href="#schemes-success">7. కిశోర శక్తి యోజన & SUCCESS స్కూల్స్</a>
+        </div>
+    </div>
+
+    <!-- 1. సాక్షర భారత్ మిషన్ 4 కార్యక్రమాలు -->
+    <div class="card blue" id="sakshar-cont">
+        <h2>1. సాక్షర భారత్ మిషన్ – 4 ప్రధాన కార్యక్రమాలు (ముగింపు భాగం)</h2>
+        <ul>
+            <li>15 సంవత్సరాలు నిండిన వారికి విద్యా కార్యక్రమాలు విస్తరింపజేయడం, 15 సంవత్సరాల పైబడిన వారికి కార్యాత్మక అక్షరాస్యతకు అవకాశం కల్పించడం, కనీస అక్షరాస్యత ద్వారా నైపుణ్యాలను పెంచి జీవన ఆర్థిక పరిస్థితులను పెంచడం, జీవితాంతం అభ్యసనానికి అవకాశాలు కల్పించడం దీని ముఖ్య ఉద్దేశాలు.</li>
+            <li>గ్రామాలలో సాక్షర భారత్ మిషన్ పాఠశాలలను (లోక్ శిక్షా కేంద్రాలు) ఏర్పాటు చేయాలంటే ఆ గ్రామ జనాభా <strong>5 వేలకు పైన</strong> ఉండాలి.</li>
+            <li>ఉమ్మడి ఆంధ్రప్రదేశ్ లో భాగంగా సంపూర్ణ అక్షరాస్యత సాధించిన ప్రాంతం: <strong>పశ్చిమగోదావరి జిల్లా తణుకు (2001 లో)</strong>.</li>
+            <li><strong>నేషనల్ లిటరసీ మిషన్ (NLM):</strong> 1988 సంవత్సరంలో అప్పటి ప్రధానమంత్రి <strong>రాజీవ్ గాంధీ</strong> 15 నుండి 35 సంవత్సరాల వయసు వారికోసం ప్రారంభించారు. కేంద్ర ప్రభుత్వం ప్రవేశపెట్టే ఏ వయోజన అక్షరాస్యతా పథకమైనా ఇందులో భాగంగా ఉంటుంది.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>సాక్షర భారత్ మిషన్ ద్వారా అందించే 4 కార్యక్రమాలు:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>1. ప్రయోజన ఆధారిత విద్యా కార్యక్రమం</strong>
+                    గ్రామంలో ఏర్పాటు చేసిన అక్షరాస్యత కేంద్రం ద్వారా <strong>8 నుండి 10 మంది</strong> నిరక్షరాస్యులకు స్వచ్ఛంద కార్యకర్త అయిన <strong>ప్రేరక్ (Prerak)</strong> ద్వారా <strong>3 నుండి 6 నెలల</strong> కాల వ్యవధిలో <strong>300 గంటలలో</strong> 4 అంశాలలో శిక్షణ ఇస్తారు:<br>
+                    1. అక్షర జ్ఞానం, 2. సంఖ్యా జ్ఞానం, 3. పర్యావరణ పరిరక్షణ, 4. స్త్రీ సాధికారత.
+                </div>
+                <div class="mini-box">
+                    <strong>2. ప్రాథమిక విద్యా కార్యక్రమం</strong>
+                    పాఠశాల విద్యను మధ్యలో మానివేసిన వారికి ప్రాథమిక విద్యకు సరిసమానంగా అనేక పద్ధతులలో అందించే కార్యక్రమం. దీనిని ప్రస్తుతం <strong>ఓపెన్ స్కూల్స్ (Open Schools)</strong> ద్వారా అందిస్తున్నారు.
+                </div>
+                <div class="mini-box">
+                    <strong>3. ఉపాధి నైపుణ్యాల అభివృద్ధి కార్యక్రమం</strong>
+                    ఉపాధి చేస్తూ అక్షరాస్యత పొందుతున్న వారికి, వారి వృత్తులపై సామర్థ్యాలు పెంచే కార్యక్రమం.
+                </div>
+                <div class="mini-box">
+                    <strong>4. నిరంతర విద్య (Continuing Education)</strong>
+                    ఒక వ్యక్తి అక్షరాస్యత సాధించిన తర్వాత కూడా మళ్లీ మర్చిపోకుండా వారిని వయోజన కేంద్రాలకు రప్పించే కార్యక్రమం.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. కౌమార విద్య - నిర్వచనాలు & లక్షణాలు -->
+    <div class="card" id="adolescence-intro">
+        <h2>2. కౌమార విద్య (Adolescent Education) – నిర్వచనాలు & లక్షణాలు</h2>
+        <ul>
+            <li>ఇది వ్యక్తి వికాసంలో చాలా ముఖ్యమైన దశ. ఆ దశలో శారీరక, మానసిక, ఉద్వేగాత్మక అభివృద్ధి పతాకస్థాయిలో ఉంటుంది.</li>
+            <li><strong>Adolescence (అడోలెసెన్స్)</strong> అనే పదం <strong>Adolescere (అడోల్సియర్)</strong> అనే లాటిన్ పదం నుండి వచ్చింది. దీని అర్థం <strong>పరిపక్వత చెందడం (To grow into Maturity)</strong>.</li>
+            <li><strong>కొహెన్ (Cohen):</strong> "వ్యక్తిలో శారీరక, మానసిక, లైంగిక, సామాజిక, ఉద్వేగాత్మక సమస్యలను ఎదుర్కొంటూ, అధిగమిస్తూ సర్దుబాటు పొందే దశ కౌమారదశ."</li>
+            <li><strong>స్టాన్లీ హాల్ (Stanley Hall):</strong> "ఒత్తిడి, ప్రయాస, కలత, జగడాలతో కూడుకున్న దశ కౌమార దశ."</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>కౌమారదశ ముఖ్య లక్షణాలు:</h3>
+            <ul>
+                <li>1. ఇది చాలా ముఖ్యమైన దశ</li>
+                <li>2. సమస్యలతో కూడుకున్న దశ</li>
+                <li>3. మార్పు చెందే దశ</li>
+                <li>4. గుర్తింపు కోసం శోధించే దశ</li>
+                <li>5. వాస్తవాలకు భిన్నమైన ఆకాంక్షలు ఉండే దశ</li>
+                <li>6. వయోజన దశకు ప్రవేశమార్గం</li>
+                <li>7. ఇతరులకు కూడా భయాన్ని కలిగించే దశ</li>
+                <li>8. సంధి దశ (Transitional Period)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. కౌమారదశ వికాసాలు -->
+    <div class="card purple" id="dev-aspects">
+        <h2>3. కౌమారదశలో వివిధ రకాల వికాసాలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>1. శారీరక వికాసం</strong>
+                • సాధారణంగా బాలికలు <strong>11–12 సం॥ల</strong> మధ్య, బాలురు <strong>12–13 సం॥లలో</strong> ఈ దశలోకి ప్రవేశిస్తారు.<br>
+                • శారీరక మార్పులు తీవ్రంగా జరుగుతాయి (అంతర్గత మార్పులే ఎక్కువ).<br>
+                • కండరాలు, ఎముకలు పూర్తిస్థాయిలో అభివృద్ధి చెంది <strong>15 సం॥ల</strong> వయస్సులో వయోజన దశలోని ఎత్తులో <strong>90%</strong> కలిగి ఉంటారు.<br>
+                • ప్రాథమిక, గౌణ లైంగిక లక్షణాలు స్పష్టంగా కనిపిస్తాయి.<br>
+                • అందానికి అధిక ప్రాధాన్యతనిస్తారు. అమ్మాయిలు డిప్రెషన్ కు గురవుతారు.
+            </div>
+            <div class="mini-box">
+                <strong>2. మానసిక వికాసం</strong>
+                • మానసిక వికాసం పతాకస్థాయికి చేరుకుంటుంది.<br>
+                • తార్కిక ఆలోచన, అమూర్త వివేచన, ఏకాగ్రత, నిర్మాణాత్మక కార్యాచరణ చేసే నేర్పు, సృజనాత్మక శక్తి పెంపొందుతాయి.<br>
+                • సమస్యల పరిష్కారాన్ని ప్రయోగాత్మకంగా కనుగొనే ప్రయత్నం చేస్తారు. ఊహాశక్తి పెంపొందటం వల్ల కవులు, రచయితలు, తత్వవేత్తలు ఉద్భవిస్తారు.<br>
+                • ఖచ్చితమైన ఇష్టాయిష్టాలు, నియమాలు అలవర్చుకుంటారు. అసాంఘిక పనులకు, పగటి కలలతో కాలం వృథా చేసే అవకాశం ఎక్కువ.
+            </div>
+            <div class="mini-box">
+                <strong>3. ఉద్వేగ వికాసం</strong>
+                • ఉద్వేగాభివృద్ధి పరాకాష్టకు చేరుతుంది. తీవ్ర ఒత్తిడి మూలంగా ఉద్వేగాలు అదుపులో ఉండవు.<br>
+                • కౌమారదశలో అధికంగా వ్యక్తమయ్యే ఉద్వేగం <strong>ప్రేమ</strong> (వ్యక్తులను, వస్తువులను, శరీరాన్ని ప్రేమించడం).<br>
+                • భవిష్యత్ లో ఏ వృత్తి స్వీకరించాలి, భావి జీవనోపాధి మార్గాల కోసం నిర్ణయాలు తీసుకునే దశ.<br>
+                • <strong>2 ముఖ్య లక్షణాలు:</strong> 1. ఉద్వేగాలను రేకెత్తించే ఉద్వేగాలలో మార్పు, 2. ఉద్వేగాలను వ్యక్తపరచడంలో మార్పు.<br>
+                • గుర్తింపు కోసం ఘర్షణ వల్ల అలగడం, కుంచించుకుపోవడం, గట్టిగా విమర్శించడం ద్వారా ఉద్వేగాలు ప్రకటిస్తారు.
+            </div>
+            <div class="mini-box">
+                <strong>4. సాంఘిక వికాసం</strong>
+                • సమవయస్కులతో (Peers) ఎక్కువ కాలం గడుపుతారు; వైఖరులు, భాషణ, అభిరుచులపై వీరి ప్రభావం ఎక్కువ.<br>
+                • నూతన సమూహాలు ఏర్పరుచుకుంటారు (లింగపరమైన భేదాలుండవు).<br>
+                • <strong>మగపిల్లల సమూహాలు పెద్దవి కానీ బంధాలు బలంగా ఉండవు.</strong><br>
+                • <strong>ఆడపిల్లల సమూహాలు చిన్నవి కానీ దృఢమైన బంధాలుంటాయి.</strong><br>
+                • స్నేహితుల ఎంపిక, నాయకత్వ నిర్ణయం వంటి వాటిలో స్వతంత్ర గుర్తింపు కోసం ప్రయత్నిస్తారు.
+            </div>
+            <div class="mini-box">
+                <strong>5. నైతిక వికాసం</strong>
+                • కౌమార దశాంతానికి పొందవలసిన <strong>3 ముఖ్య విధులు</strong>:<br>
+                1. పరిస్థితులకు అనుసారంగా ఉండే విలువలకు బదులు సాధారణ నైతిక భావనలు ఏర్పరచుకోవడం.<br>
+                2. ఖచ్చితమైన నైతిక నియమావళి ఏర్పరచుకోవడం.<br>
+                3. ఎవరి ప్రవర్తనపై వారే నియంత్రణ తెచ్చుకోవడం.
+            </div>
+            <div class="mini-box">
+                <strong>6. భాషా వికాసం & విద్య ప్రాధాన్యత</strong>
+                • ఈ దశ నాటికి <strong>40,000 పైన పదాలను</strong> తెలుసుకుంటారు.<br>
+                • సరైన ఉచ్చారణ, అమూర్త పదాలు నేర్చుకొని క్లిష్టమైన వాక్యనిర్మాణం చేయగలరు.<br>
+                • ఎదుటివారి మాటల్లోని నిందాస్తుతిని, వ్యంగ్యాస్త్రాలను అర్థం చేసుకోగలరు. కవితలు, వ్యాసాలు, రచనల ద్వారా భావాలు వ్యక్తపరుస్తారు.<br>
+                • <strong>విద్య ప్రాధాన్యత:</strong> వీరి భాషా నైపుణ్యాలను ప్రోత్సహించుట ద్వారా కవులు, రచయితలు, తత్వవేత్తలు, ఉపన్యాసకులు ప్రపంచానికి లభిస్తారు.
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. లైంగిక విద్య -->
+    <div class="card teal" id="sex-edu">
+        <h2>4. లైంగిక విద్య (Sex Education) – లక్ష్యాలు & పాఠశాల స్థాయి బోధన</h2>
+        <ul>
+            <li><strong>లైంగిక విద్య:</strong> ప్రత్యుత్పత్తి, దాని ప్రక్రియలను తెలుసుకోవడానికి ఉద్దేశించిన విద్యావిషయక అంశం.</li>
+            <li><strong>ఫస్టర్ (Foster):</strong> "లైంగిక విద్య అనేది యువతలో సెక్స్ పట్ల ఆరోగ్యవంతమైన వైఖరులతో పాటు స్వయం నియంత్రణ, ఆత్మ సమర్పణ అలవాట్లను రూపొందించడం అని అర్థం."</li>
+            <li><strong>జాతీయ ఎయిడ్స్ నియంత్రణా మండలి (NACO)</strong> మాధ్యమిక పాఠశాలలో <strong>9 నుండి 12 తరగతుల (14–17 వయస్సు గల)</strong> పిల్లలకు లైంగిక విద్య మీద అవగాహన కల్పిస్తుంది.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>లైంగిక విద్యా లక్ష్యాలు:</h3>
+            <ul>
+                <li>విద్యార్థులకు లైంగిక సర్దుబాటును గురించి తెలియజేయటం & లైంగికపరమైన సమస్యలను వారంతటవారే పరిష్కరించుకునే విధంగా తయారుచేయడం.</li>
+                <li>లైంగిక విషయాలపట్ల ఉన్న భయాలను, అపోహలను తొలగించడం.</li>
+                <li>సుఖవ్యాధుల (STDs) గురించి వివరించి, వాటిని అరికట్టడానికి తీసుకునే చర్యలను వివరించడం.</li>
+                <li>స్వలింగ సంపర్కం, వ్యభిచారం వంటి లైంగిక దురలవాట్లను వివరించి, వాటిని నివారించడం.</li>
+                <li>లైంగికంగా స్త్రీ పురుషులు సమాన భాగస్వాములనే అవగాహనను పెంపొందించడం, HIV/AIDS గురించి మరియు ప్రేమ వివాహాలు, సంతానోత్పత్తి గురించి సదవగాహన కలిగించడం.</li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>ప్రాథమిక పాఠశాల స్థాయిలో బోధనాంశాలు</strong>
+                • బాలబాలికల మధ్య లైంగిక భేదాలు<br>
+                • జీవితంలో స్త్రీ పురుషుల పాత్ర<br>
+                • లైంగిక జీవితాన్ని గురించిన పరిజ్ఞానం<br>
+                • లైంగికావయవాల గురించిన సమాచారం<br>
+                • ఆరోగ్యం, శుభ్రత గురించి చెప్పడం
+            </div>
+            <div class="mini-box">
+                <strong>హైస్కూలు స్థాయిలో బోధనాంశాలు</strong>
+                • యవ్వనారంభ దశలో మార్పులు, వివాహం, కుటుంబ జీవనం<br>
+                • వ్యభిచారం, హోమోసెక్స్ వల్ల కలిగే నష్టాలు, అక్రమ సంబంధాల వల్ల ఇబ్బందులు<br>
+                • వివాహానికి ముందు సెక్స్ లో పాల్గొనకూడదని తెలియజేయడం<br>
+                • ఎయిడ్స్, సుఖవ్యాధుల గురించి అవగాహన<br>
+                • స్త్రీ, పురుష ప్రత్యుత్పత్తి అవయవాలు, గర్భధారణ, శిశుజననం గురించిన పరిజ్ఞానం<br>
+                • ఆకర్షణ, ప్రేమ, సెక్స్ కు గల తేడాలను వివరించడం
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>లైంగిక విద్య – బోధనా పద్ధతులు:</h3>
+            <ul>
+                <li>చార్టులు, బొమ్మల ద్వారా తెలియజేయడం, రేడియో, టీవీ, సినిమాల ద్వారా ఎడ్యుకేట్ చేయడం, నిపుణులతో ఉపన్యాసాలు ఇప్పించడం, ప్రశ్న-సమాధాన పద్ధతి, ఎగ్జిబిషన్స్, పుస్తకాల ద్వారా సమాచారం అందించడం మరియు సైకాలజిస్టులు, సైకియాట్రిస్టులు, డాక్టర్లచే కౌన్సిలింగ్ ఇప్పించడం.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. కౌమార విద్యా కార్యక్రమం (AEP) -->
+    <div class="card green" id="aep">
+        <h2>5. కౌమార విద్యా కార్యక్రమం (Adolescent Education Programme - AEP)</h2>
+        <ul>
+            <li><strong>ప్రారంభం:</strong> ఈ కార్యక్రమాన్ని <strong>2005 లో</strong> మాధ్యమిక ఉన్నత విద్యాశాఖ (MHRD) మరియు జాతీయ ఎయిడ్స్ నియంత్రణ సంస్థ (NACO) సంయుక్తంగా ప్రారంభించాయి.</li>
+            <li><strong>ఆర్థిక సహాయం:</strong> <strong>ఐక్యరాజ్య సమితి జనాభా కృత్య నిధి (UNFPA)</strong> వారు అందిస్తున్నారు.</li>
+            <li><strong>లక్ష్యిత వర్గం:</strong> <strong>9–10 తరగతులకు</strong> లేదా <strong>14–17 సంవత్సరాల</strong> వయస్సు గల పిల్లలకు అందిస్తున్నారు.</li>
+            <li>బాలికల్లో జీవన నైపుణ్యాలు పెంపొందించడం కోసం <strong>కిశోరప్రాయ యోజన</strong> పథకాన్ని అమలు చేస్తున్నారు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>కౌమార విద్యా కార్యక్రమం (AEP) 5 లక్ష్యాలు & 3 ప్రధాన అంశాలు:</h3>
+            <ul>
+                <li>1. కౌమార ఎదుగుదలకు సంబంధించి వయస్సుకు తగిన సమాచారాన్ని విద్యార్థులకు అందించడం.</li>
+                <li>2. HIV, ఎయిడ్స్ వ్యాప్తికి సంబంధించిన మౌలిక వాస్తవాలు, నివారణ చర్యలు సూచించడం.</li>
+                <li>3. మాదక ద్రవ్యాలపై అవగాహన కల్పించడం.</li>
+                <li>4. మంచి ప్రవర్తనను పెంచుతూ కౌమారులలో జీవన నైపుణ్యాలు పెంపొందించడం.</li>
+                <li>5. పిల్లలకు లైంగిక విజ్ఞానం, స్వీయ నియంత్రణ పెంపొందించడం.</li>
+                <li><strong>అవగాహన కల్పించే 3 ప్రధాన విషయాలు:</strong> <span class="badge">1. జీవన నైపుణ్యాలు</span> <span class="badge">2. లైంగిక విద్య</span> <span class="badge">3. మాదక ద్రవ్యాలు</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 6. మాదకద్రవ్యాల దుర్వినియోగం -->
+    <div class="card orange" id="drug-abuse">
+        <h2>6. మాదకద్రవ్యాల దుర్వినియోగం – పర్యవసానాలు & నిరోధం</h2>
+        <ul>
+            <li><strong>మాదకద్రవ్యాల వ్యసనం / దుర్వినియోగం (Drug Abuse):</strong> వ్యక్తికి, తనకు దగ్గరగా ఉండే ప్రజలకు శారీరకంగా, మానసికంగా, ఉద్వేగపరంగా, సామాజికంగా హాని కలిగించే ఏ రసాయన పదార్థాన్నైనా ఉపయోగించడం. మాదకద్రవ్యాలకు బానిస కావడాన్ని <strong>"డ్రగ్ డిపెండెన్స్" (Drug Dependence)</strong> అంటారు.</li>
+            <li><strong>శారీరకావలంబనం (Physical Dependence):</strong> శారీరకంగా మాదకద్రవ్యాలపై ఆధారపడటం ఎక్కువైనప్పుడు వీటిని తీసుకోకపోతే శరీరం పనిచేయని స్థితిలో ఉండటం.</li>
+            <li><strong>కౌమారదశలో మాదకద్రవ్యాల వాడకానికి కారణాలు:</strong> కుతూహలం, స్నేహితుల ఒత్తిడి, టెన్షన్ తగ్గించుకోవడం కోసం, శారీరక కారణాలు, సాంఘిక హోదాగా భావించడం, మాదకద్రవ్యాలు సులువుగా లభ్యం కావడం.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>మత్తుపదార్థాల వాడకం – పర్యవసానాలు:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 32%;">మత్తుపదార్థం</th>
+                        <th>శరీరం / మనస్సుపై కలిగే దుష్పరిణామాలు</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>గంజాయి, నల్లమందు</strong></td>
+                        <td>కేంద్ర నాడీమండలంపై పనిచేసి మత్తుగా, మగతగా ఉండేలా చేస్తాయి.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>హెరాయిన్, మార్ఫిన్, కొకైన్</strong></td>
+                        <td>కేంద్ర నాడీమండలంపై నేరుగా ప్రభావం చూపి ఆకలిని, లైంగిక వాంఛను తగ్గిస్తాయి; గుండె జబ్బులకు అవకాశాలు ఎక్కువ.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>మారిజువానా</strong></td>
+                        <td>జ్ఞాపకశక్తి కోల్పోవడం.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>పొగాకు సంబంధిత పదార్థాలు</strong></td>
+                        <td>శ్వాసకోశ వ్యాధులు, గుండెపోటు, ఊపిరితిత్తుల క్యాన్సర్.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>కొకైన్, బెంజెడ్రిన్</strong></td>
+                        <td>ఆత్మహత్య ఆలోచనలు, విపరీత ప్రవర్తనలు.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ఆల్కహాల్, మత్తుపానీయాలు</strong></td>
+                        <td>జ్ఞాపకశక్తి కోల్పోవటం, భ్రమలు భ్రాంతులకు లోనవడం, కాలేయం దెబ్బతినడం.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>మత్తుమందుల వాడకాన్ని నిరోధించడం</strong>
+                • జీవితం పట్ల సరైన అవగాహన ఏర్పడేలా చూడాలి, నైతిక విద్యను అందించాలి.<br>
+                • విద్యార్థులలో సమస్య పరిష్కార నైపుణ్యాలను పెంపొందించాలి.<br>
+                • మంచి స్నేహాలను కలిగి ఉండేలా చూడాలి.<br>
+                • కౌమారులకు ఉపాధ్యాయులు కౌన్సిలింగ్ అందించాలి.
+            </div>
+            <div class="mini-box">
+                <strong>లైంగిక విద్యలో ఉపాధ్యాయుని పాత్ర</strong>
+                • వ్యక్తి జీవిత దశల గూర్చి విద్యార్థులకు తెలియజేయాలి & తగిన సూచనలు, సలహాలు అందించాలి.<br>
+                • <strong>ఈ దశలో విద్యార్థులను దండించకూడదు.</strong><br>
+                • భావి జీవితానికి ఈ దశ పునాది అని తెలియజేయాలి.<br>
+                • అసాంఘిక ప్రవర్తనను గమనించి సక్రమ మార్గంలో నడిపించాలి, ఆసక్తులను ప్రోత్సహించి భావి భారత పౌరులుగా తీర్చిదిద్దాలి.
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. కిశోర శక్తి యోజన & SUCCESS స్కూల్స్ -->
+    <div class="card purple" id="schemes-success">
+        <h2>7. కిశోర శక్తి యోజన & SUCCESS స్కూల్స్ (2008)</h2>
+        <div class="sub-section">
+            <h3>కిశోర శక్తి యోజన (Kishori Shakti Yojana - 2001):</h3>
+            <ul>
+                <li><strong>ప్రారంభం:</strong> <strong>2001 సంవత్సరంలో</strong> కేంద్ర ప్రభుత్వం ప్రారంభించింది.</li>
+                <li><strong>ఉద్దేశం:</strong> <strong>11–18 సంవత్సరాల</strong> బాలికలకు సరైన పోషణను కల్పించి ఆరోగ్యాన్ని అందజేయడం.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>SUCCESS స్కూల్స్ (2008):</h3>
+            <ul>
+                <li><strong>SUCCESS పూర్తి రూపం:</strong> <em>Strengthening and Universalisation of Quality Access to Secondary School</em> (మరియు <em>Scheme for Universal Access and Improvement of Quality Education at Elementary Level</em>).</li>
+                <li><strong>ఉద్దేశం:</strong> మారుతున్న సాంకేతిక శాస్త్రం, గ్లోబలైజేషన్, ఉద్యోగాలలో ఆంగ్లభాష ప్రాధాన్యత దృష్ట్యా గ్రామీణ ప్రాంతాల పేద విద్యార్థులు కూడా ఆంగ్ల భాష నేర్చుకోవాలనే ఉద్దేశంతో ప్రారంభించారు.</li>
+                <li><strong>ప్రారంభ తేదీ:</strong> <strong>2008 సంవత్సరం జూన్ 10న</strong> ప్రారంభించారు.</li>
+                <li>2008–2009 విద్యా సంవత్సరంలో 6వ తరగతి నుండి ఆంగ్ల మాధ్యమంలో <strong>6,500 పాఠశాలల్లో</strong> SUCCESS స్కూల్స్ ను అభివృద్ధి చేశారు.</li>
+                <li>ప్రారంభంలో <strong>CBSE సిలబస్</strong> తో 6 నుండి 10 తరగతుల వరకు సాధారణ పాఠశాలల్లోనే అదనపు సెక్షన్ రూపంలో ప్రవేశపెట్టారు. ఆంగ్లము, గణితము, సైన్స్ సబ్జెక్టులకు ప్రాధాన్యతనిస్తూ కంప్యూటర్ ఆధారిత బోధన, స్పోకెన్ ఇంగ్లీష్ పై దృష్టి పెట్టారు.</li>
+                <li><strong>మార్పు:</strong> CBSE సిలబస్ కష్టంగా ఉండి మంచి ఫలితాలు రాకపోవడంతో <strong>2010–2011 విద్యా సంవత్సరం నుండి స్టేట్ సిలబస్ (State Syllabus)</strong> ను ఇంగ్లీష్ మీడియంలో అమలు చేస్తున్నారు[cite: 113].</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

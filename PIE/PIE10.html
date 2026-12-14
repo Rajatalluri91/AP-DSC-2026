@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>జనాభా విద్య & కుటుంబ జీవన విద్య - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #4338ca, #6d28d9);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #4c1d95);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #7c3aed;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-purple);
+            color: #fff;
+            border-color: var(--accent-purple);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-purple);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.green h2 { color: var(--accent-green); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.12);
+            color: var(--accent-purple);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-purple);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>జనాభా విద్య & కుటుంబ జీవన విద్య</h1>
+    <p>జనాభా అధ్యయనం, నిర్వచనాలు, భారత జనాభా లెక్కలు, జాతీయ విధానాలు, పాఠ్యప్రణాళిక & కుటుంబ జీవన విద్య</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#intro">1. జనాభా విద్య - పరిచయం & నిర్వచనాలు</a>
+            <a href="#aims-nature">2. లక్ష్యాలు, స్వభావం, కారణాలు & సమస్యలు</a>
+            <a href="#india-census">3. భారతదేశంలో జనాభా స్థితి & జనగణన (1901-2011)</a>
+            <a href="#policies">4. జాతీయ జనాభా విధానాలు (1976 & 2000)</a>
+            <a href="#curriculum">5. జనాభా విద్య పాఠ్యప్రణాళిక & 6 రంగాలు</a>
+            <a href="#npep-teaching">6. జాతీయ జనాభా విద్యా పథకం (NPEP) & బోధన</a>
+            <a href="#family-edu">7. కుటుంబ జీవన విద్య & నిర్మాణం</a>
+            <a href="#sustainable-dev">8. కుటుంబంలో సుస్థిరాభివృద్ధి & పాఠశాల సంబంధాలు</a>
+        </div>
+    </div>
+
+    <!-- 1. జనాభా విద్య - పరిచయం & నిర్వచనాలు -->
+    <div class="card" id="intro">
+        <h2>1. జనాభా విద్య – పరిచయం & నిర్వచనాలు</h2>
+        <ul>
+            <li><strong>సాక్షర భారత్ అదనపు లక్ష్యాలు (ముగింపు):</strong> స్త్రీ పురుష అక్షరాస్యత భేదంను <strong>10% కి</strong> తగ్గించుట, ప్రాంతీయ సామాజిక లింగ అసమానతలు తగ్గించడం, 15+ వయస్సు వారికి విద్యా కార్యక్రమాల విస్తరణ, 15 సం॥ పైబడిన వారికి కార్యాత్మక అక్షరాస్యతకు అవకాశం కల్పించి కనీస అక్షరాస్యత ద్వారా పనిలో నైపుణ్యం పెంచి జీవన, ఆర్థిక స్థితులు పెంచడం.</li>
+            <li><strong>థామస్ మాల్థస్ (Thomas Malthus)</strong> ను <strong>జనాభా పితామహుడు</strong>గా పేర్కొంటారు. జనాభా అధ్యయనాన్ని <strong>డెమోగ్రఫీ (Demography)</strong> అంటారు.</li>
+            <li><strong>1987 జులై 11</strong> న ప్రపంచ జనాభా <strong>500 కోట్లకు</strong> చేరింది. కావున ఆ రోజును (జులై 11) <strong>ప్రపంచ జనాభా దినోత్సవంగా</strong> జరుపుకుంటారు.</li>
+            <li>విద్యలో జనాభాను అధ్యయనం చేయడాన్నే <strong>జనాభా విద్య</strong> అంటారు.</li>
+            <li>ప్రపంచవ్యాప్తంగా జనాభా పెరగడం వల్ల <strong>1935 లో స్వీడన్</strong> లో జనాభా విద్య వెలుగులోకి వచ్చింది. ప్రథమంగా స్వీడన్ ప్రభుత్వం జనాభా సమస్య పరిష్కారానికి విద్య శక్తివంతమైన సాధనం అని గుర్తించింది.</li>
+            <li><strong>1970 లో బ్యాంకాక్</strong> లో జరిగిన <em>జనాభా మరియు కుటుంబ విద్యా సదస్సు</em> జనాభా విద్యా చరిత్రలో మైలురాయిగా పేర్కొంటారు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ప్రపంచ జనాభా పెరుగుదల క్రమం:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>సంవత్సరం</th>
+                        <th>1800</th>
+                        <th>1930</th>
+                        <th>1960</th>
+                        <th>1974</th>
+                        <th>1987</th>
+                        <th>1999</th>
+                        <th>2011</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ప్రపంచ జనాభా</strong></td>
+                        <td>100 కోట్లు</td>
+                        <td>200 కోట్లు</td>
+                        <td>300 కోట్లు</td>
+                        <td>400 కోట్లు</td>
+                        <td>500 కోట్లు</td>
+                        <td>600 కోట్లు</td>
+                        <td>700 కోట్లు</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sub-section">
+            <h3>జనాభా విద్య – నిర్వచనాలు:</h3>
+            <ul>
+                <li><strong>యునెస్కో (UNESCO):</strong> "కుటుంబంలో, సముదాయంలో, జాతిలో, ప్రపంచంలోను జనాభా స్థితిని అధ్యయనం చేసి పిల్లలలో బాధ్యతాయుతమైన వైఖరులను కల్గించే విద్యా కార్యక్రమమే జనాభా విద్య."</li>
+                <li><strong>ముస్సెల్స్ (Mussels - 1972):</strong> జనాభా విద్యను "మానవ జనాభా పరిస్థితిగా, జనాభా మార్పు వల్ల ఉత్పన్నమయ్యే స్వాభావిక పరిణామాల గురించి తెలుసుకునే బోధనాభ్యసన విధానంగా" నిర్వచించాడు.</li>
+                <li><strong>గోపాలరావు:</strong> "అధిక జనాభా పెరుగుదల వల్ల ఉద్భవించే సమస్యల పట్ల విద్యార్థులు హేతుబద్ధ నిర్ణయాలు తీసుకోవడానికి ఉపకరించే జనాభా అధ్యయనానికి తోడ్పడే విద్యా కార్యక్రమమే జనాభా విద్య."</li>
+                <li><strong>విదర్సన్ (Viederman - 1974):</strong> "జనాభా పెరుగుదల, జాతీయ అభివృద్ధి మధ్యగల సంబంధాలను, పరిణామాలను తెలుసుకొని సరియైన నిర్ణయాలు తీసుకోవడంలో తోడ్పడేది జనాభా విద్య."</li>
+                <li><strong>లేన్ (విలిమాన్ - 1974):</strong> "భౌతిక, సామాజిక, ఆర్థిక, సాంస్కృతిక, రాజకీయాలకు సంబంధించిన జనాభా అధ్యయనం - జనాభాలో ప్రజల జీవితంపై కలిగించే మార్పులు, విషయాలు గురించి తెలిపే అధ్యయనం జనాభా విద్య."</li>
+                <li><strong>కొరియా విద్యాభివృద్ధి సంస్థ (1975):</strong> "విద్యార్థుల్లో జనాభాకు సంబంధించిన విజ్ఞానం, నైపుణ్యాలు, ఉద్దేశాలపై సరియైన నిర్ణయాలు తీసుకొనే శక్తి పెంపొందించడానికి ఉద్దేశించే కార్యక్రమం జనాభా విద్య."</li>
+                <li><strong>శేషగిరిరావు:</strong> "జనాభా పెరుగుదల వల్ల ఉత్పన్నమయ్యే సమస్యల గురించి ప్రజల్లో మెలకువలను కలిగించే విద్యా ప్రణాళిక."</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. లక్ష్యాలు, స్వభావం, కారణాలు & సమస్యలు -->
+    <div class="card blue" id="aims-nature">
+        <h2>2. జనాభా విద్య లక్ష్యాలు, స్వభావం, కారణాలు & సమస్యలు</h2>
+        <div class="sub-section">
+            <h3>జనాభా విద్య లక్ష్యాలు:</h3>
+            <ul>
+                <li>జనాభా పెరుగుదల, దానివల్ల కలిగే ఫలితాలు, జనన-మరణ రేటును మరియు అధిక జనాభాకు గల కారణాలను తెలియజేయడం.</li>
+                <li>కుటుంబ పరిమాణాన్ని నియంత్రించవచ్చని విద్యార్థులు గ్రహించేటట్లు చేయడం & పరిమిత కుటుంబంతో కలిగే లాభాలు తెలియజేయడం.</li>
+                <li>దేశ అభివృద్ధికి, వ్యక్తుల జీవన ప్రమాణాన్ని పెంపొందించడానికి పరిమిత జనాభా తోడ్పడుతుందని తెలియజేయడం.</li>
+                <li>వాతావరణం, పరిసరాలపై అధిక జనాభా వల్ల కలిగే దుష్ఫలితాలను తెలియజేయడం & జనాభా-సుస్థిర అభివృద్ధి మధ్య అంతర సంబంధాల పట్ల అవగాహన కల్గించడం.</li>
+                <li>ప్రత్యుత్పత్తి, కౌమార ఆరోగ్య సంబంధ సంక్లిష్ట అంశాలపై (ఎయిడ్స్, మాదక ద్రవ్యాల దుర్వినియోగం) అవగాహన పెంచుట.</li>
+                <li>జనాభాలో హేతుబద్ధమైన వైఖరి, బాధ్యతాయుత ప్రవర్తనను పెంపొందించడం & భావి తరాల వారికి మెరుగైన జీవన నాణ్యతపై జనాభా స్థిరీకరణ అవసరాన్ని తెలియజేయడం.</li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>జనాభా విద్యా స్వభావం</strong>
+                • జనాభా సమస్యను మేలుకొల్పుతుంది.<br>
+                • జనాభా విస్ఫోటనానికి గల కారణాలను, జనాభా విజ్ఞానాన్ని కల్గిస్తుంది.<br>
+                • పరిమిత జనాభాను మెచ్చుకునే వైఖరిని విద్యార్థులలో పెంపొందిస్తుంది.<br>
+                • జాతీయ అభివృద్ధికి, అంతర్జాతీయ శాంతికి, జనాభా పెరుగుదలకు మధ్య సంబంధాన్ని తెలుసుకునేటట్లు చేస్తుంది.<br>
+                • పరిపోషిత అభివృద్ధికి, పర్యావరణ సమతౌల్యానికి జనాభాకు మధ్య సంబంధాన్ని తెలియజేస్తుంది.<br>
+                • జనాభా స్థిరత్వం ప్రాధాన్యతను విద్యార్థులు గుర్తెరిగేలా చేస్తుంది.
+            </div>
+            <div class="mini-box">
+                <strong>జనాభా విద్య ప్రాధాన్యత</strong>
+                • <em>నెహ్రూ:</em> "భారతదేశ జనాభా సమస్య ఒకటి కాదు 400 మిలియన్ల సమస్య; ఈ రోజు భారతదేశానికి ఈ సమస్య ఓ పెద్ద బాంబులా తయారయింది."<br>
+                • కుటుంబ నియంత్రణ పథకాలు విజయవంతం చేయడం.<br>
+                • ప్రజల సామాజిక, సాంస్కృతిక, మతపరమైన విలువలు మార్చడం.<br>
+                • జనాభా పెరుగుదల వల్ల వచ్చే నష్టాలు, అధిక జనాభా సమస్యలు మరియు జనాభా నియంత్రణ మార్గాలను పాఠశాల విద్యార్థులకు తెలియజేయడం.
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>జనాభా పెరుగుదలకు కారణాలు</strong>
+                • బాల్య వివాహాలు<br>
+                • జనన మరణాల రేట్ల మధ్య అంతరం<br>
+                • పేదరికం, ఆర్థిక కారణాలు<br>
+                • మత, సామాజిక కారణాలు & మూఢనమ్మకాలు<br>
+                • భారతదేశం ఉష్ణమండలంలో ఉండడం<br>
+                • గర్భ నిరోధక సాధనాలు లభించకపోవడం<br>
+                • సంతానోత్పత్తి సామర్థ్యంతో యుక్తవయస్సులో ఉన్న జనాభా ఎక్కువగా ఉండడం
+            </div>
+            <div class="mini-box">
+                <strong>జనాభా పెరుగుదల వల్ల కలిగే సమస్యలు</strong>
+                • పేదరికం పెరుగుతుంది.<br>
+                • నిరక్షరాస్యత, నిరుద్యోగం పెరుగుతుంది.<br>
+                • జాతీయ ఆదాయం, తలసరి ఆదాయం తగ్గిపోతాయి.<br>
+                • భూకమతాలు (కమతాల విభజన) పెరిగిపోతాయి.<br>
+                • పర్యావరణం పాడవుతుంది.<br>
+                • వలసలు పెరుగుతాయి.<br>
+                • అనేకమైన అనారోగ్య సమస్యలు కల్గుతాయి.<br>
+                • సంక్షేమ కార్యక్రమాలు అమలుపరచలేము.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. భారతదేశంలో జనాభా స్థితి & జనగణన -->
+    <div class="card green" id="india-census">
+        <h2>3. భారతదేశంలో జనాభా స్థితి & జనగణన (1901 – 2011)</h2>
+        <ul>
+            <li>ప్రపంచంలో భారతదేశం జనాభాలో రెండవ స్థానాన్ని ఆక్రమించింది.</li>
+            <li><strong>1872 లో లార్డ్ మేయో</strong> దేశంలో మొట్టమొదటిసారిగా జనాభా లెక్కలను సేకరించాడు. అది శాస్త్రీయబద్ధంగా లేదని <strong>1881 నుండి లార్డ్ రిప్పన్</strong> ఖచ్చితమైన జనాభా లెక్కలను సేకరించాడు. అప్పటి నుండి ప్రతి <strong>10 సంవత్సరాలకు ఒకసారి</strong> జనాభా లెక్కలను సేకరిస్తున్నారు.</li>
+            <li><strong>1901</strong> నుండి అధికారికంగా జనగణన ప్రారంభమయ్యింది. <strong>1921 జనాభా లెక్కలను "గొప్ప విభాజక సంవత్సరం" (Great Divide Year)</strong> గా పేర్కొంటారు (జనాభా తగ్గిన ఏకైక దశాబ్దం).</li>
+            <li><strong>2011 (15వ జనాభా లెక్కలు):</strong> 15వ జనాభా గణన రెండు దశలలో నిర్వహించారు. తొలిసారిగా <strong>బయోమెట్రిక్ సమాచారాన్ని</strong> సేకరించారు. 28 రాష్ట్రాలు, 8 కేంద్రపాలిత ప్రాంతాలలోని <strong>640 జిల్లాలలో, 6,40,930 గ్రామాలలోని</strong> జనాభాను గణించారు. <strong>సి. చంద్రమౌళి</strong> ఈ జనాభా లెక్కల కార్యదర్శిగా పనిచేశారు.</li>
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>సంవత్సరం</th>
+                    <th>భారత జనాభా</th>
+                    <th>సంవత్సరం</th>
+                    <th>భారత జనాభా</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1901</strong></td>
+                    <td>23,83,96,327</td>
+                    <td><strong>1961</strong></td>
+                    <td>43,92,34,771</td>
+                </tr>
+                <tr>
+                    <td><strong>1911</strong></td>
+                    <td>25,20,93,390</td>
+                    <td><strong>1971</strong></td>
+                    <td>54,81,59,652</td>
+                </tr>
+                <tr>
+                    <td><strong>1921</strong></td>
+                    <td>25,13,21,213 <em>(విభాజక సం॥)</em></td>
+                    <td><strong>1981</strong></td>
+                    <td>68,38,29,097</td>
+                </tr>
+                <tr>
+                    <td><strong>1931</strong></td>
+                    <td>27,89,77,238</td>
+                    <td><strong>1991</strong></td>
+                    <td>84,63,87,888</td>
+                </tr>
+                <tr>
+                    <td><strong>1941</strong></td>
+                    <td>31,86,60,580</td>
+                    <td><strong>2001</strong></td>
+                    <td>1,02,70,15,247</td>
+                </tr>
+                <tr>
+                    <td><strong>1951</strong></td>
+                    <td>36,10,88,090</td>
+                    <td><strong>2011</strong></td>
+                    <td>1,21,01,93,422 (121.02 కోట్లు)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4. భారతదేశంలో జనాభా విధానాలు & కార్యక్రమాలు -->
+    <div class="card orange" id="policies">
+        <h2>4. భారతదేశంలో జాతీయ జనాభా విధానాలు & కార్యక్రమాలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>1. జాతీయ జనాభా విధానం – 1976</strong>
+                • 1980 నాటికి పుట్టుక రేటును <strong>35 నుండి 25 శాతానికి</strong> తగ్గించడం.<br>
+                • వివాహ వయస్సు: పురుషులకు <strong>21 సంవత్సరాలు</strong>, స్త్రీలకు <strong>18 సంవత్సరాలు</strong> నిర్ణయించడం.<br>
+                • కుటుంబ నియంత్రణలో మెరుగైన ఫలితాలు చూపే రాష్ట్రాలకు ఆర్థిక సహాయం & ప్రతి సంవత్సరం ప్రగతి సమీక్ష.<br>
+                • కుటుంబ నియంత్రణ పద్ధతులు పాటించిన వారికి ప్రోత్సాహకాలు ఇవ్వడం.<br>
+                • గర్భనిరోధం, పునరుత్పాదక జీవ శాస్త్రాలలో పరిశోధనలు & బహుళ ప్రసార సాధనాల ద్వారా ప్రేరణ.<br>
+                • బాలికల విద్య కోసం ఎక్కువ నిధులు కేటాయించడం & విద్యావిధానంలో జనాభా విద్యను ప్రవేశపెట్టడం.
+            </div>
+            <div class="mini-box">
+                <strong>2. జాతీయ జనాభా విధానం – 2000</strong>
+                • <strong>2010</strong> నాటికి గర్భధారణ రేటును (TFR 2.1 కి) తగ్గించాలి.<br>
+                • <strong>2045</strong> నాటికి స్థిరమైన జనాభాను సాధించాలి.<br>
+                • <strong>14 సంవత్సరాల లోపు</strong> పిల్లలందరికీ ఉచిత నిర్బంధ విద్య అందించాలి.<br>
+                • శిశు మరణాల రేటును <strong>30 కంటే</strong> తగ్గించాలి.<br>
+                • ఆలస్య వివాహాలను ప్రోత్సహించాలి, చిన్న కుటుంబ ప్రమాణాన్ని పెంపొందించాలి.<br>
+                • ఎయిడ్స్ వ్యాధి వ్యాప్తిని నిరోధించాలి, విరివిగా గర్భనిరోధక మాత్రలను పంపిణీ చేయాలి.<br>
+                • <strong>జాతీయ జనాభా నిధిని</strong> ఏర్పాటు చేయాలి (2003 లో ఏర్పాటు చేశారు).
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>భారతదేశంలో ముఖ్య జనాభా కార్యక్రమాలు:</h3>
+            <ul>
+                <li><strong>1952:</strong> ప్రపంచంలోనే తొలిసారిగా భారతదేశం కుటుంబ నియంత్రణను అధికారికంగా ప్రకటించింది.</li>
+                <li>మహిళా అక్షరాస్యత చర్యలు తీసుకోవడం & ఇద్దరు పిల్లలతో కుటుంబ నియంత్రణ పాటించే కుటుంబాలకు <strong>బీమా సౌకర్యం</strong> కల్పించడం.</li>
+                <li>ప్రతి 10 సం॥లకు ఒకసారి జనగణన, 1976 & 2000 జనాభా విధానాలు, ప్రాథమిక ఆరోగ్య కేంద్రాల ద్వారా గర్భనిరోధక మాత్రల పంపిణీ.</li>
+                <li><strong>1980 ఏప్రిల్:</strong> పాఠశాల విద్యలో జనాభా విద్యను సంస్థాగతం చేసే ఉద్దేశంతో <strong>జాతీయ జనాభా విద్యా పథకాన్ని (NPEP)</strong> ప్రారంభించింది.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. జనాభా విద్య పాఠ్యప్రణాళిక & 6 రంగాలు -->
+    <div class="card teal" id="curriculum">
+        <h2>5. జనాభా విద్య పాఠ్యప్రణాళిక & 6 ప్రధాన రంగాలు</h2>
+        <div class="sub-section">
+            <h3>NCERT & అంతర్జాతీయ సమావేశాల మార్పులు:</h3>
+            <ul>
+                <li><strong>1971</strong> లో జాతీయ విద్యా సదస్సు సూచనల మేరకు <strong>NCERT</strong> రూపొందించిన జనాభా విద్యాప్రణాళికలోని 6 అంశాలు: 1. జనాభా పెరుగుదల, 2. జనాభా ఆర్థిక అభివృద్ధి, 3. జనాభా ఆరోగ్యం-పోషణ, 4. జనాభా జైవిక కారణాలు, 5. జనాభా కుటుంబ జీవనం, 6. జనాభా ఆచరణాత్మక ప్రాధాన్యత.</li>
+                <li><strong>1984 (మెక్సికో నగరం):</strong> అంతర్జాతీయ జనాభా సమావేశ సూచనల నేపథ్యంలో 6 ప్రధాన భావనలు గుర్తించారు: 1. కుటుంబ పరిమాణం-సంక్షేమం, 2. ఆలస్య వివాహాలు, 3. బాధ్యతాయుతమైన తల్లిదండ్రులు, 4. జనాభా మార్పులు, 5. వనరుల అభివృద్ధి, 6. జనాభా సంబంధిత విలువలు-విశ్వాసాలు.</li>
+                <li><strong>NCERT పునర్భవ రూపకల్పన (7 విద్యా భావనలు):</strong> 1. ఆర్థికాభివృద్ధి, 2. సాంఘికాభివృద్ధి, 3. పర్యావరణం-వనరులు, 4. కుటుంబ జీవనం, 5. ఆరోగ్యం-పోషణ, 6. జనాభాశాస్త్రం వినియోగాలు, 7. పునర్భవ రూపకల్పనకు జనాభా శాస్త్రాధారిత విద్యా భావనలు.</li>
+                <li><strong>NCERT నిర్వచనం:</strong> "జనాభా, అభివృద్ధి, వనరులు, పర్యావరణం, గుణాత్మక జీవనాల మధ్య పరస్పర సంబంధాల విద్యగా జనాభా విద్య."</li>
+                <li><strong>1994 (కైరో - ICPD):</strong> అంతర్జాతీయ జనాభా అభివృద్ధి సమావేశంలో విద్య ప్రాముఖ్యాన్ని రెండు రకాలుగా వర్గీకరించారు: 1. జనాభా స్థిరత్వానికి విద్య ఒక కీలక అంశం, 2. జనాభా, సుస్థిరాభివృద్ధికి గల సంబంధాల గురించి సృహను, బాధ్యతలను పెంపొందించు సాధనమే విద్య.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>జనాభా విద్య 6 ప్రధాన రంగాలు (Major Themes):</h3>
+            <div class="grid-3">
+                <div class="mini-box">
+                    <strong>1. జనాభా – సుస్థిరాభివృద్ధి</strong>
+                    • జనాభా స్వరూపం, పెరుగుదల, స్థిరత్వం<br>
+                    • జనాభా సుస్థిరాభివృద్ధి<br>
+                    • పరిసరాలు – జనాభా – పేదరికం
+                </div>
+                <div class="mini-box">
+                    <strong>2. మహిళా సాధికారత – లింగ సమానత్వం (Equity)</strong>
+                    • లింగ సమానత్వం, సమత<br>
+                    • ఆడపిల్ల<br>
+                    • పురుషుని బాధ్యతలు
+                </div>
+                <div class="mini-box">
+                    <strong>3. కౌమార ప్రత్యుత్పత్తి ఆరోగ్యం (కౌమార విద్య)</strong>
+                    • విదేశీ విధానం / లైంగిక విజ్ఞానం<br>
+                    • HIV / AIDS<br>
+                    • మాదక ద్రవ్యాల అలవాటు
+                </div>
+                <div class="mini-box">
+                    <strong>4. కుటుంబం – జీవన నాణ్యత</strong>
+                    • సాంస్కృతిక కారకాలు<br>
+                    • సహజ మౌలిక ప్రమాణంగా కుటుంబం<br>
+                    • కుటుంబ సాంఘిక ఆర్థిక స్వావలంబనం
+                </div>
+                <div class="mini-box">
+                    <strong>5. ఆరోగ్యం – విద్య</strong>
+                    • జనాభా మార్పుకు ప్రధాన కారకాలు<br>
+                    • శిశువుల మనుగడ<br>
+                    • స్త్రీల ఆరోగ్యం
+                </div>
+                <div class="mini-box">
+                    <strong>6. జనాభా విస్తరణ – నగరీకరణ – వలస</strong>
+                    • జనాభా విస్తరణ<br>
+                    • పట్టణ పెరుగుదల<br>
+                    • వలస (Migration)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. జాతీయ జనాభా విద్యా పథకం & బోధన -->
+    <div class="card rose" id="npep-teaching">
+        <h2>6. జాతీయ జనాభా విద్యా పథకం (NPEP) & బోధనా పద్ధతులు</h2>
+        <ul>
+            <li><strong>ప్రారంభం:</strong> <strong>1980 ఏప్రిల్</strong> లో ప్రారంభమైంది. ఈ కార్యక్రమ వ్యయాన్ని <strong>ఐక్యరాజ్య సమితి జనాభా నిధి (UNFPA)</strong> సమకూరుస్తుంది.</li>
+            <li><strong>అమలు ఏజెన్సీలు:</strong> దేశ స్థాయిలో <strong>NCERT</strong>, రాష్ట్ర స్థాయిలో <strong>SCERT</strong> అమలు ఏజెన్సీలుగా ఉంటాయి.</li>
+            <li><strong>లక్ష్యాలు:</strong> విద్యావిధానంలో జనాభా విద్యను భాగం చేయడం, పాఠశాల విద్యతో సంస్థాగతం చేయడం, జనాభా పెరుగుదలకు-ఆర్థిక అభివృద్ధికి సంబంధం తెలియజేయడం, ఆశించిన వైఖరులు పెంపొందించడం, మెటీరియల్ తయారుచేయడం.</li>
+        </ul>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>జనాభా విద్యా ఉపగమాలు (2 రకాలు)</strong>
+                <strong>1. సమైక్య ఉపగమం (Integrated Approach):</strong> వివిధ విషయాలను (1. భాషలు, 2. సామాజిక శాస్త్రాలు, 3. గణితం, 4. విజ్ఞానశాస్త్రం) బోధిస్తున్నప్పుడు సందర్భానుసారం జనాభాను బోధించడం. ప్రత్యేక పాఠ్యప్రణాళిక ఉండదు. <em>(భారతదేశంలో దీనిని అనుసరిస్తున్నారు)</em>.<br><br>
+                <strong>2. ప్రత్యేక ఉపగమం (Separate Subject Approach):</strong> జనాభాను ఒక ప్రత్యేక విషయంగా బోధించడం. ప్రత్యేక పాఠ్యప్రణాళిక ఉంటుంది. <em>(భారతదేశంలో ఈ ఉపగమంలో బోధించడం లేదు)</em>.
+            </div>
+            <div class="mini-box">
+                <strong>బోధనా పద్ధతులు & ఉపాధ్యాయుని పాత్ర</strong>
+                <strong>బోధనా పద్ధతులు:</strong> నిపుణులచే ఉపన్యాసాలు, చార్టులు-బులిటెన్లు, వ్యాసరచన-ఉపన్యాస పోటీలు, చర్చలు, నాటక ప్రదర్శనలు.<br><br>
+                <strong>ఉపాధ్యాయుని పాత్ర:</strong> జనాభా సమస్యపై అవగాహన కల్గించడం, ఆరోగ్య కేంద్రాలను సందర్శించడం, అధిక జనాభా నష్టాలు తెలియజేయడం, బోధనా పరికరాలు తయారుచేసుకోవడం, సహపాఠ్య కార్యక్రమాలు నిర్వహించడం.
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. కుటుంబ జీవన విద్య & నిర్మాణం -->
+    <div class="card" id="family-edu">
+        <h2>7. కుటుంబ జీవన విద్య (Family Life Education)</h2>
+        <ul>
+            <li>అతిపురాతనమైన సామాజిక వ్యవస్థ <strong>కుటుంబం</strong>. ఇది ఒక <strong>యాదృచ్ఛిక (అనియత) విద్యాసంస్థ</strong>.</li>
+            <li><strong>కుటుంబం మొదటి పాఠశాల; తల్లిదండ్రులు ప్రథమ గురువులు.</strong> విద్యకు కుటుంబం ఒక మౌలిక స్తంభం లాంటిది. ఇది సాంఘిక సమైక్యతకు మూలం.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>కుటుంబం – నిర్వచనాలు:</h3>
+            <ul>
+                <li><strong>ఫ్రోబెల్ (Froebel):</strong> "కుటుంబం ఇచ్చే శిక్షణ పునాదిపై బాలల భావి విద్య ఆధారపడి ఉంది."</li>
+                <li><strong>జాన్ లాక్ (John Locke):</strong> "పిల్లవాడికి ఇంటివద్దనే విద్యను ఇవ్వాలి."</li>
+                <li><strong>పెస్టాలజీ (Pestalozzi):</strong> "విద్య అంతటికీ కేంద్రబిందువు కుటుంబం. మిగతా సంస్థలు విద్యను ముందుకు కొనసాగించే పాత్ర మాత్రమే పోషిస్తాయి." మరియు "పిల్లలకు తగిన విలువలు, అలవాట్లు, సంస్కృతి, సమాజ కట్టుబాట్లు అన్నీ కుటుంబమే నేర్పుతుంది (ఉదా: ఒకడు దొంగ అయ్యాడంటే అది వారి కుటుంబ చరిత్రే కారణం)."</li>
+                <li><strong>రాల్ఫ్ లింటన్ (Ralph Linton):</strong> "సన్నిహిత, పరస్పర అన్యోన్య సంబంధాలు ఉండే సమూహమే కుటుంబం."</li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>1. సమిష్టి కుటుంబం (Joint Family)</strong>
+                • మూడు లేదా అంతకంటే ఎక్కువ తరాల వ్యక్తులు కలిసి ఉండే కుటుంబాన్ని సమిష్టి కుటుంబం అంటారు.<br>
+                • తల్లిదండ్రులకు, పిల్లలకు మధ్య మంచి సంబంధాలు, నైతిక విలువలు ఏర్పడతాయి.<br>
+                • యజమాని తీర్పును అందరూ శిరసావహిస్తారు. పిల్లలు విద్యలో రాణించినప్పటికీ వారిలో <strong>ఆత్మవిశ్వాసం, చొరవ లోపించే అవకాశం</strong> ఉంది.
+            </div>
+            <div class="mini-box">
+                <strong>2. వ్యష్టి కుటుంబం (Nuclear Family)</strong>
+                • భార్య, భర్త, వారి పిల్లలు ఉండే కుటుంబాన్ని వ్యష్టి కుటుంబం (చిన్న కుటుంబం) అంటారు.<br>
+                • స్వేచ్ఛాయుత కుటుంబాల్లో పిల్లలకు చక్కటి ప్రోత్సాహం, స్వేచ్ఛ లభించి మనోధైర్యం, ఆత్మవిశ్వాసం పెరిగి ప్రగతిని సాధిస్తారు.
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. కుటుంబంలో సుస్థిరాభివృద్ధి & పాఠశాల సంబంధాలు -->
+    <div class="card green" id="sustainable-dev">
+        <h2>8. కుటుంబంలో సుస్థిరాభివృద్ధి & కుటుంబం – పాఠశాల సంబంధాలు</h2>
+        <ul>
+            <li>కుటుంబంలో పిల్లలు సంపూర్ణ అభివృద్ధి చెందడాన్ని <strong>సుస్థిరాభివృద్ధి</strong> అంటారు. దీనివల్ల పిల్లల్లో సాంఘికీకరణం, శీలనిర్మాణం, సమతుల్య మూర్తిమత్వం, పౌరసత్వ లక్షణాలు, సమాజంలో సర్దుకుపోయే గుణం పెంపొందుతాయి.</li>
+            <li>కుటుంబంలో కలతలు, కలహాలు ఉంటే పిల్లలు మానసిక రుగ్మతలకు గురై విద్రోహక శక్తులుగా మారే ప్రమాదం ఉంది.</li>
+            <li><strong>కుటుంబం నిర్వర్తించే 3 ముఖ్య విద్యావిధులు:</strong> <span class="badge">1. భౌతిక వికాసం</span> <span class="badge">2. ఉద్వేగ సమతుల్యం</span> <span class="badge">3. వృత్తి నైపుణ్యాభివృద్ధి</span></li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>కుటుంబానికి – పాఠశాలకు మధ్య సత్సంబంధాల కోసం చేపట్టవలసిన చర్యలు:</h3>
+            <ul>
+                <li>పిల్లల ప్రగతిని ఉపాధ్యాయులు తల్లిదండ్రులకు ఎప్పటికప్పుడు తెలియజేయడం.</li>
+                <li>ఆయా ప్రాంతాల్లో పిల్లలు పాఠశాలకు వచ్చేలా తల్లిదండ్రులను ప్రేరేపించి బడిలో చేర్పించడం & తల్లిదండ్రులతో సత్సంబంధాలు ఏర్పాటు చేసుకోవడం.</li>
+                <li>ధనికులైన తల్లిదండ్రులు పాఠశాలకు కావలసిన వసతులు పెంపొందించడంలో సహకరించేలా చూడటం.</li>
+                <li>పాఠశాలలో జరిగే అన్ని కార్యక్రమాల్లో తల్లిదండ్రులను భాగస్వాములను చేయడం.</li>
+                <li><strong>P.T.A (తల్లిదండ్రుల-ఉపాధ్యాయుల సంఘాలు)</strong> ఏర్పాటు చేయడం, వాటిని సరిగా నడిపించడం, వసతుల పంపిణీలో తల్లిదండ్రులు పాల్గొనేటట్లు చేయడం ద్వారా పాఠశాల సమస్యలను పరిష్కరించడం.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

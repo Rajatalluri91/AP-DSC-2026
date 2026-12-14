@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>విద్య – ఆర్థికశాస్త్రం (Economics of Education) - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #047857, #0d9488);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #065f46);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #059669;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-green);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-green);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(5, 150, 105, 0.12);
+            color: var(--accent-green);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>విద్య – ఆర్థికశాస్త్రం (Economics of Education)</h1>
+    <p>అర్థశాస్త్ర స్వభావం, మానవ మూలధనంగా విద్య, మానవ వనరుల అభివృద్ధి & సాక్షర భారత్ మిషన్</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#nature">1. విద్య – ఆర్థికశాస్త్రం స్వభావం & నిర్వచనాలు</a>
+            <a href="#meaning-scope">2. విద్యా ఆర్థికశాస్త్రం - అర్థం & పరిధి</a>
+            <a href="#human-capital">3. మానవ మూలధనంగా విద్య (లక్షణాలు & దశలు)</a>
+            <a href="#hrd">4. విద్య మరియు మానవ వనరుల అభివృద్ధి (HRD)</a>
+            <a href="#hrd-theories">5. HRD సిద్ధాంతాలు, క్రమం & వ్యూహాలు</a>
+            <a href="#role-of-edu">6. మానవ వనరుల అభివృద్ధిలో విద్య పాత్ర & HDI</a>
+            <a href="#literacy-sakshar">7. అక్షరాస్యత – సాక్షర భారత్ మిషన్</a>
+        </div>
+    </div>
+
+    <!-- 1. విద్య – ఆర్థికశాస్త్రం స్వభావం -->
+    <div class="card" id="nature">
+        <h2>1. విద్య – ఆర్థికశాస్త్రం (Nature of Economics)</h2>
+        <ul>
+            <li><strong>Economics</strong> నే తెలుగులో <strong>"అర్థశాస్త్రము"</strong> అంటారు.</li>
+            <li>Economics అనే మాట <strong>Oikos (Oiklo), Nomos (Nomas)</strong> అనే గ్రీకు పదాల నుండి వచ్చింది.</li>
+            <li><strong>Oikos (Iklo)</strong> అంటే <strong>ఇల్లు</strong>, <strong>Nomos (Nomas)</strong> అంటే <strong>నిర్వహణ</strong>. దీనికి <strong>"గృహ సంబంధ నిర్వహణశాస్త్రము"</strong> అని అర్థము.</li>
+            <li>ఆర్థికశాస్త్రం అధ్యయనం చేసే ప్రధానాంశాలు: <strong>శ్రమ, సంపద, సంపద పంపిణీ</strong>. ఈ అంశాలన్నీ లౌకికమైనవి కాబట్టి ఆర్థికశాస్త్రం <strong>లౌకిక స్వభావాన్ని</strong> కలిగి ఉంటుంది.</li>
+            <li>శ్రమ, సంపద, సంపద పంపిణీలను హేతుబద్ధంగా వివరించి విశ్లేషిస్తుంది కాబట్టి ఆర్థికశాస్త్రం <strong>శాస్త్ర స్వభావాన్ని</strong> కలిగి ఉంటుంది.</li>
+            <li><strong>1933 లో రాగ్నార్ ఫిష్ (Ragnar Frisch)</strong> అర్థశాస్త్రాన్ని <strong>సూక్ష్మ (Micro), స్థూల (Macro)</strong> అర్థశాస్త్రాలుగా విభజించాడు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ఆర్థికవేత్తల నిర్వచనాలు:</h3>
+            <ul>
+                <li><strong>ఆడమ్ స్మిత్ (Adam Smith):</strong> సంపద మూలాంశంగా విద్య, అర్థశాస్త్రానికి మధ్య సంబంధం గుర్తించిన తొలి ఆర్థికవేత్త. ఇతను <strong>అర్థశాస్త్ర పితామహుడు</strong>. <em>"An Enquiry into Nature and Causes of Wealth of Nations"</em> అనే గ్రంథంలో <strong>"సంపదను గూర్చిన అధ్యయనమే ఆర్థికశాస్త్రం"</strong> అన్నాడు.</li>
+                <li><strong>జె.బి. సే (J.B. Say):</strong> "సంపదకు సంబంధించిన సూత్రాల అధ్యయనమే అర్థశాస్త్రం."</li>
+                <li><strong>ఆల్ఫ్రెడ్ మార్షల్ (Alfred Marshall):</strong> "శ్రేయస్సు దృష్ట్యా ప్రయోజనం లేని సంపదను కాక ప్రయోజనంతో కూడిన సంపదను అధ్యయనం చేస్తుందని" మరియు <strong>"మానవ శ్రేయస్సుకు అవసరమైన సాధనాల అర్జన, వినియోగాలతో సంబంధం కలిగిన వ్యక్తిగత, సామాజిక కార్యకలాపాల అధ్యయనమే ఆర్థికశాస్త్రం"</strong> అన్నాడు.</li>
+                <li><strong>బెవెరిడ్జ్ (Beveridge):</strong> "మానవులు తమ భౌతిక అవసరాలు తీర్చుకోవడానికి సహకరించే సాధారణ పద్ధతుల చర్చ."</li>
+                <li><strong>లయోనెల్ రాబిన్స్ (Lionel Robbins):</strong> "ఆర్థిక శాస్త్రమన్నది సంపద కొరతను, దాని సాధనాల గూర్చి అధ్యయనం చేయడం" మరియు <strong>"మానవుల కోర్కెలకు, ప్రత్యామ్నాయ ప్రయోజనాలున్న పరిమిత సాధనాలకు ఉండే సంబంధం పట్ల మానవ ప్రవర్తన అధ్యయనమే అర్థశాస్త్రం."</strong></li>
+                <li><strong>పాల్ శామ్యుల్ సన్ (Paul Samuelson):</strong> <strong>వృద్ధి సిద్ధాంతాన్ని</strong> ప్రతిపాదించాడు.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. విద్యా ఆర్థికశాస్త్రం - అర్థము & పరిధి -->
+    <div class="card blue" id="meaning-scope">
+        <h2>2. విద్యా ఆర్థికశాస్త్రం – అర్థము మరియు పరిధి</h2>
+        <ul>
+            <li><strong>1960 లో షుల్జ్ (T.W. Schultz)</strong> అనే ఆర్థికవేత్త <strong>"విద్యా అర్థశాస్త్రం" (Economics of Education)</strong> అనే పదాన్ని తొలిసారిగా వాడారు. విద్యా అర్థశాస్త్రం మానవ వికాసానికి సంబంధించినది.</li>
+            <li><strong>ఆడమ్ స్మిత్ ప్రకారం:</strong> విద్య ఒక <strong>పెట్టుబడి (Investment)</strong>.</li>
+            <li><strong>మార్షల్ ప్రకారం:</strong> విద్య అనేది మనం చేసే <strong>వ్యయం (Expenditure)</strong>.</li>
+            <li><strong>కీన్స్ ప్రకారం:</strong> విద్య <strong>వినిమయ అంశం (Consumption)</strong>.</li>
+            <li>ప్రభుత్వరంగ ఆర్థికశాస్త్రం, సంక్షేమ ఆర్థికశాస్త్రం, ఆర్థికాభివృద్ధి విషయాలు, అభివృద్ధి ఆర్థికశాస్త్రం, లేబర్ ఎకనామిక్స్ (శ్రామిక ఆర్థికశాస్త్రం) విషయాలతో విద్యా ఆర్థికశాస్త్రం పాలుపంచుకుంటుంది.</li>
+            <li>ఆర్థికశాస్త్రపు వెలుగులో విద్యను దర్శించేదే విద్యా ఆర్థికశాస్త్రం.</li>
+            <li><strong>ఆజాద్ అనే ఆర్థికవేత్త:</strong> "ఆర్థికాభివృద్ధితో విద్యకు హేతుబద్ధమైన సంబంధాన్ని ఏర్పరిచే ఆర్థికశాస్త్ర శాఖే విద్యా ఆర్థికశాస్త్రం" అని పేర్కొన్నాడు.</li>
+            <li><strong>కొహన్ (Cohn)</strong> రచించిన <em>విద్యా అర్థశాస్త్రం</em> పుస్తకంలో శామ్యూల్ సన్ అర్థశాస్త్ర నిర్వచనాన్ని అనుసరిస్తూ విద్యా అర్థశాస్త్రాన్ని నిర్వచించారు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>విద్యా ఆర్థికశాస్త్ర పరిధి (Scope):</h3>
+            <ul>
+                <li>విద్యా వ్యాప్తికి కావలసిన భౌతిక వనరులను సమకూర్చడంలో ఇమిడి ఉన్న ఆర్థికపరమైన అంశాలను కూలంకషంగా చర్చిస్తుంది (ద్రవ్యసంబంధ అంశాలతో విద్య ముడిపడి ఉన్న పార్శ్వాలను హేతుబద్ధంగా విశ్లేషిస్తుంది).</li>
+                <li>విద్యా లక్ష్యాల నిర్దేశనంలో ఆర్థిక కోణానికి గల ప్రాధాన్యతను వివరిస్తుంది.</li>
+                <li>విద్యకు ఆర్థిక వ్యవస్థతో ఉన్న సంబంధమును గూర్చి హేతుబద్ధమైన విశ్లేషణ చేస్తుంది. విద్యాభివృద్ధిని ఆర్థికాభివృద్ధితో అనుసంధానం చేస్తుంది.</li>
+                <li>విద్యలో ఆర్థిక పెట్టుబడి ఆవశ్యకతను వివరిస్తుంది. విద్యా బడ్జెట్ ను వివరంగా రూపొందించి, జమా ఖర్చులను విశ్లేషిస్తుంది.</li>
+                <li>విద్యా ప్రణాళికల రూపకల్పనలో అనుసరించవలసిన ఆర్థిక సంబంధ వ్యూహాలను సూచిస్తుంది, విద్యా స్వభావాన్ని నిర్దేశిస్తుంది.</li>
+                <li>ఒక్క మాటలో చెప్పాలంటే <strong>విద్యకు ఆర్థిక స్థాయిలో పునాదులు వేసే పనిని నిర్వహిస్తుంది</strong>.</li>
+                <li><strong>విద్యా ఆర్థికశాస్త్రం అధ్యయనం చేసే 4 ముఖ్యాంశాలు:</strong> 1. మానవ వనరుల అభివృద్ధి, 2. విద్యారంగం సాధించే అభివృద్ధి, 3. విద్యారంగంలో పెట్టుబడి విధానం, 4. విద్యా ప్రణాళిక.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. మానవ మూలధనంగా విద్య -->
+    <div class="card purple" id="human-capital">
+        <h2>3. మానవ మూలధనంగా విద్య (Education as Human Capital)</h2>
+        <ul>
+            <li>మానవ భౌతిక జీవనానికి కేంద్రబిందువే వ్యవస్థీకృత జ్ఞానమై, ఆ జ్ఞానాన్నిచ్చే విద్యావ్యవస్థకు ఆర్థిక వ్యవస్థతో బలమైన సంబంధం ఏర్పడగానే విద్యను ఆర్థిక పరిభాషలో నిర్వచించడం ప్రారంభమైంది. మనుషులకు ఇది మూలధనాన్ని ఇస్తుంది కాబట్టి <strong>"విద్య మానవ మూలధనము"</strong> గా నిర్వచించబడుతుంది.</li>
+            <li><strong>టి.డబ్ల్యూ. షుల్జ్ (T.W. Schultz)</strong> అనే ఆర్థికవేత్త విద్య కోసమై వ్యక్తి పెట్టే ఖర్చు <strong>పెట్టుబడి</strong> అని, అట్టి పెట్టుబడి <strong>మానవ మూలధనమనీ</strong> తీర్మానించాడు.</li>
+            <li>విద్యను <strong>యునెస్కో (UNESCO)</strong> పెట్టుబడిగా భావిస్తుంది. ఈ పెట్టుబడిని "మనిషిలో" పెడుతుంది కాబట్టి మనిషి మూలధనాత్మకమై "మానవ మూలధనంగా" రూపొందించబడతాడు.</li>
+            <li><strong>మానవ మూలధన కారకాలు:</strong> సృజనశీలత గల వ్యక్తిని తయారుచేయడానికి పెట్టే పెట్టుబడిని మానవ నైపుణ్య మూలధనమని అంటాం. దీనిలో <strong>ప్రాథమిక ఆరోగ్యం, వైద్య సౌకర్యాల కల్పన, గుణాత్మక విద్య, ఉపాధి శిక్షణ, సామాజిక సేవలు, పోషకాహారం మరియు రక్షణ</strong> ప్రముఖ పాత్ర పోషిస్తాయి.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>మానవ మూలధన లక్షణాలు (10 ముఖ్య లక్షణాలు):</h3>
+            <ul>
+                <li>1. మానవ మూలధన ప్రయోజన దశ, పరిపక్వ దశ <strong>దీర్ఘకాలం</strong> పడుతుంది.</li>
+                <li>2. మానవ మూలధనం <strong>అనన్య సంక్రమణం</strong> — దీనిని మరొకరికి బదిలీ చేయడానికి కానీ, తాకట్టు పెట్టడానికి కానీ వీలులేదు.</li>
+                <li>3. మానవ మూలధనం <strong>అవిభాజ్యం</strong> — దీనిని విభజించలేము.</li>
+                <li>4. మానవ మూలధనం <strong>అద్వితీయం</strong> — ఏ రెండు మానవ మూలధనాలూ ఒకేలా ఉండవు.</li>
+                <li>5. మానవ మూలధనం <strong>సంచయాత్మకమైనది</strong> (పెరుగుతూ పోతుంది).</li>
+                <li>6. మానవ మూలధనంలో <strong>తరుగుదలలు ఉండవు</strong>; ఉన్నా అంచనా వేయడం కష్టం.</li>
+                <li>7. మానవ మూలధనం <strong>గతిశీలత (Mobility)</strong> కలిగి ఉంటుంది.</li>
+                <li>8. మానవ మూలధనం స్పందనలను, ఉద్వేగాలను కలిగి ఉంటుంది. దీని ఉత్పాదక సామర్థ్యం సామాజిక, సాంస్కృతిక విలువలచే ప్రభావితం చేయబడుతుంది.</li>
+                <li>9. మానవ మూలధనం <strong>"అభౌతిక" లక్షణాలను</strong> కూడా కలిగి ఉంటుంది.</li>
+                <li>10. మానవ మూలధనానికి ఎంత వద్దనుకున్నా జాతీయ, ప్రాంతీయతా లక్షణాలుంటాయి. మానవ మూలధనంపై అదుపు దాన్ని కలిగివున్న వ్యక్తికీ ఉంటుంది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>మానవ మూలధనంలోని 3 దశలు:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>1. గుప్త దశ</strong>
+                    జననం నుండి 20 సంవత్సరాల వరకు ఉంటుంది. ఇది విద్య పొందే దశ.
+                </div>
+                <div class="mini-box">
+                    <strong>2. ఉత్పాదక దశ</strong>
+                    పని చేసే దశ. మనిషి వనరుగా ఉపయోగపడే దశ.
+                </div>
+                <div class="mini-box">
+                    <strong>3. జీవిత అవశిష్ట దశ</strong>
+                    విశ్రాంతి దశ (పదవీ విరమణ అనంతర దశ).
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. విద్య మరియు మానవ వనరుల అభివృద్ధి -->
+    <div class="card orange" id="hrd">
+        <h2>4. విద్య మరియు మానవ వనరుల అభివృద్ధి (Education & HRD)</h2>
+        <ul>
+            <li><strong>మానవ వనరు (Human Resource):</strong> "విద్యను శిక్షణ ద్వారా పొంది జ్ఞాన నైపుణ్యాలతో ఉత్పాదకుడయిన మనిషి."</li>
+            <li><strong>పీటర్ డ్రక్కర్ (Peter Drucker):</strong> "మనిషి వనరుగా మారాలంటే నిర్దిష్టమైన శిక్షణ పొందిన ఉత్పాదకుడు కావాలి."</li>
+            <li><strong>లియోనార్డ్ నాడ్లర్ (Leonard Nadler - 1969):</strong> మానవ వనరుల అభివృద్ధి భావనను <strong>తొలిసారిగా 1969 లో</strong> పేర్కొన్నారు. "వ్యక్తుల ప్రవర్తనలో మార్పులు పెంపొందించడానికి ఒక ప్రత్యేక కాల వ్యవధిలో నిర్వహించే వ్యవస్థీకృత కార్యకలాపాలను మానవ వనరుల అభివృద్ధి" అని నిర్వచించాడు.</li>
+            <li><strong>ఎం.ఎం. ఖాన్ (M.M. Khan):</strong> "ఒక వ్యాపార సంస్థలో పనిచేసే అన్ని స్థాయిల వ్యక్తులు జ్ఞానం, నైపుణ్యాలు, సముచిత ఉద్యోగ వైఖరులను పెంపొందించడం మానవ వనరుల అభివృద్ధి."</li>
+            <li><strong>హర్బిసన్ మరియు మైర్స్ (Harbison & Myers):</strong> "సమాజంలోని మనుషుల జ్ఞాన నైపుణ్యాలను పెంచే ప్రక్రియే మానవ వనరుల అభివృద్ధి."</li>
+            <li><strong>మానవ అభివృద్ధి:</strong> విద్య, ఉపాధి, ఆరోగ్యం, ఆదాయం లాంటి భౌతిక అవసరాలను మొదలుకొని రాజకీయ, ఆర్థిక స్వాతంత్ర్యం వరకు మానవ అభీష్టాల పెరుగుదలే మానవ అభివృద్ధి.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>మానవ వనరుల అభివృద్ధి ఆవశ్యకత:</h3>
+            <ul>
+                <li>ఆధునిక సమాజ నిర్మాణం బహు సంక్లిష్టమై, ఉన్నతమైన జ్ఞానము, నైపుణ్యాల అవసరం పెరిగిపోవడం వల్ల అభివృద్ధి అనేది భౌతిక వనరుల వినియోగంపై పూర్తిగా ఆధారపడక మానవ వనరుల అవసరం కూడా పెరిగిపోతుందని విద్యా ఆర్థికవేత్తల అభిప్రాయము.</li>
+                <li>నేటి ప్రపంచ అభివృద్ధి నమూనాకు మానవ వనరు ఇంధనంగా పనిచేస్తుంది.</li>
+                <li><strong>గాల్ బ్రెయిత్ (Galbraith)</strong> అనే ఆర్థికశాస్త్రవేత్త మానవ వనరుల అభివృద్ధికి, ఆర్థిక అభివృద్ధికి మధ్యగల ప్రత్యక్ష సంబంధాన్ని పేర్కొంటూ <strong>తైవాన్, కొరియాలు</strong> ఆర్థికంగా అనతి కాలంలోనే విజయం సాధించడానికి కారణం ఆయా దేశాలు అభివృద్ధిపరచిన మానవ వనరులే అన్నాడు.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 5. HRD సిద్ధాంతాలు, క్రమం & వ్యూహాలు -->
+    <div class="card teal" id="hrd-theories">
+        <h2>5. మానవ వనరుల అభివృద్ధి సిద్ధాంతాలు, క్రమం & వ్యూహాలు</h2>
+        <div class="sub-section">
+            <h3>మానవ వనరుల అభివృద్ధి 4 సిద్ధాంతాలు:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>1. క్లాసిక్ సైక్లిక్ సిద్ధాంతం</strong>
+                    దీనిని <b>గ్రీకులు, రోమన్లు </b>పేర్కొన్నారు. వీరి ప్రకారం స్వాభావికంగా పునరావృతమైన సహజ సంఘటనలు, ఋతువులు, మొక్కలు మొదలైన వాటి వల్ల మానవ వనరులు అభివృద్ధి చెందును.
+                </div>
+                <div class="mini-box">
+                    <strong>2. అగస్టియన్ సిద్ధాంతం</strong>
+                    మానవ జాతిలో ఒకే ఆవృత్తం ఉన్నది. ఇది ఆడమ్ ను సృష్టించడంతో మొదలై క్రీస్తు రావడంతో పూర్తిగా పుష్పించి వికసించింది. ఈ ఆవృత్తం మరణాలతోను, ప్రపంచం విధ్వంసంతోను అంతమౌతుంది. భగవంతుని ఇచ్ఛ ప్రపంచంలోని మార్పుకు కారణం అని ఈ సిద్ధాంత భావన.
+                </div>
+                <div class="mini-box">
+                    <strong>3. లీనియర్ సిద్ధాంతం (Linear)</strong>
+                    విజ్ఞానశాస్త్రం, సాంకేతిక పరిజ్ఞానం, నాగరికతలు గతంలో అభివృద్ధి చెందాయి, ఇప్పుడు ముందుకు పోతున్నాయి, భవిష్యత్తులో కూడా అభివృద్ధి చెందుతాయి. అభివృద్ధికి హద్దులు లేవు. అభివృద్ధి ఎల్లప్పుడు విస్తరించుకొనే విధానంలో ఉంటుంది. <strong>ఈ సిద్ధాంతం సామాజిక శాస్త్రవేత్తల ఆదరణ పొందింది.</strong>
+                </div>
+                <div class="mini-box">
+                    <strong>4. సైక్లిక్ – లీనియర్ సిద్ధాంతం</strong>
+                    అభివృద్ధి అభ్యుదయ మార్గంలో పయనిస్తుందని, అయితే అభివృద్ధిలో పెరుగుదల, తగ్గుదల ఉంటాయని ఈ సిద్ధాంతం పేర్కొంటుంది.
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>మానవ వనరుల అభివృద్ధి క్రమం (3 దశలు):</h3>
+            <ul>
+                <li><em>ఫ్లెచర్:</em> "అభివృద్ధి మనలోని శక్తిని పూర్తిగా బయలుపరచడం." | <em>పీటర్ డ్రక్కర్:</em> "వ్యక్తి వ్యక్తిగా వనరు కాదు; శిక్షణ పొంది ఉత్పాదనలో పాల్గొను శక్తి సాధించినప్పుడే అతడు వనరుగా మారతాడు."</li>
+                <li><strong>1.</strong> పిల్లలకు వర్తమాన, భవిష్యత్ జీవితాలకు అవసరమైన సామర్థ్యాలను అర్జించడానికి, పదునుపెట్టడానికి అవకాశాలను కల్పించడం.</li>
+                <li><strong>2.</strong> పిల్లలు తమలోని సామర్థ్యాలను, శక్తులను కనుగొనేటట్టు చేసి వాటిని వారివారి వ్యక్తిగత, సామాజిక అవసరాల కోసం వినియోగించేటట్టు చేయడం.</li>
+                <li><strong>3.</strong> పని ఎడల, సమసమాజం ఎడల సకారాత్మక వైఖరుల్ని, సహకార భావాన్ని, కలిపి పనిచేయడాన్ని వృద్ధిపరచే వ్యవస్థాపరమైన సంస్కృతిని పెంపొందించడం.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>రైస్ మాన్ నమూనా & హర్బిసన్ వ్యూహం:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>రైస్ మాన్ (Reisman) నమూనా</strong>
+                    <em>(అభివృద్ధి చెందుతున్న దేశాల కోసం ప్రతిపాదించారు)</em><br>
+                    • వృత్తి ప్రవేశ సమయంలో కనీస విద్యార్హతలు మరియు ఉపాధి శిక్షణలు సరిపోతాయి.<br>
+                    • ఉద్యోగస్తులు ఉన్నత చదువులు, శ్రేష్టమైన నైపుణ్యాలను అర్జించేందుకు వృత్త్యంతర విద్యావకాశాలు కల్పించడం.<br>
+                    • ఉన్నత బాధ్యతలను నిర్వహించేవారికి ఉద్యోగాలలో ఎదిగే అవకాశాలను కల్పించడం.<br>
+                    • పార్ట్-టైమ్ కోర్సులను ఉద్యోగానుభవంతో సంధానపరచి ఉద్యోగులు డిప్లొమాలు, డిగ్రీలు పొందేట్టు చూడడం.
+                </div>
+                <div class="mini-box">
+                    <strong>హర్బిసన్ (Harbison) HRD వ్యూహం</strong>
+                    1. నియత విద్య యొక్క అభిలషణీయమైన, హేతుబద్ధమైన అభివృద్ధి.<br>
+                    2. సరియైన ప్రేరకాలను ఇవ్వడం.<br>
+                    3. ఉద్యోగులకు సమర్థవంతమైన శిక్షణ ఇవ్వడం.<br><br>
+                    <em>(మానవ వనరుల అభివృద్ధిలో విద్యతో పాటు శిక్షణ మరియు ప్రేరణ కూడా ఉండాలి.)</em>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. HRD లో విద్య పాత్ర & HDI -->
+    <div class="card rose" id="role-of-edu">
+        <h2>6. మానవ వనరుల అభివృద్ధిలో విద్య పాత్ర & మానవ అభివృద్ధి సూచిక</h2>
+        <ul>
+            <li>ప్రపంచంలోని దేశాలలో భారతదేశం ఇంకా అభివృద్ధిలో <strong>134 వ స్థానంలో</strong> ఉండడానికి ప్రధాన కారణం మానవ వనరుల అభివృద్ధి అనుకున్న స్థాయిలో జరగకపోవడమే.</li>
+            <li>పాకిస్తాన్ ఆర్థికవేత్త <strong>మహబూబ్ ఉల్ హక్ (Mahbub ul Haq)</strong> మానవ అభివృద్ధికి ప్రధానంగా <strong>నాలుగు అంశాలను</strong> పేర్కొన్నాడు:
+                <br><span class="badge">1. సమానత్వం</span> <span class="badge">2. సుస్థిరత</span> <span class="badge">3. ఉత్పాదకత</span> <span class="badge">4. సాధికారత</span>
+            </li>
+            <li><strong>మహబూబ్ ఉల్ హక్</strong>, <strong>అమర్త్యసేన్</strong> తో కలిసి <strong>మానవ అభివృద్ధి సూచిక (HDI - Human Development Index)</strong> ను ప్రతిపాదించాడు. దీనిలో <strong>మూడు అంశాలు</strong> ఉంటాయి:
+                <br><span class="badge">1. ఆరోగ్య జీవితం</span> <span class="badge">2. జీవన ప్రమాణం</span> <span class="badge">3. అక్షరాస్యత</span>
+            </li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>మానవ వనరుల అభివృద్ధిలో విద్య తన పాత్ర పోషించడానికి అవసరమైన సంస్కరణలు:</h3>
+            <ul>
+                <li>సార్వజనీన నిర్బంధ ఉచిత విద్యను సమర్థవంతంగా అమలుపరచడం & సమాన విద్యావకాశాల కల్పన.</li>
+                <li>వివక్షకు గురైన వర్గాల విద్యాభివృద్ధిపై ప్రత్యేక దృష్టి పెట్టడం.</li>
+                <li>నిరక్షరాస్యతను నిర్మూలించే లక్ష్యంతో వయోజన, సామాజిక విద్యా కార్యక్రమాల అమలు.</li>
+                <li>వృత్తిపర విద్యను అమలుపరచడం మరియు సాంకేతిక విద్యను దృఢపరచడం.</li>
+                <li>చైతన్యం పెంపుదల కార్యక్రమాలను విద్యతో అనుసంధానపరచడం (ఉదా: ఎయిడ్స్ నివారణ, పర్యావరణ సమతుల్యత).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. అక్షరాస్యత - సాక్షర భారత్ మిషన్ -->
+    <div class="card" id="literacy-sakshar">
+        <h2>7. అక్షరాస్యత – సాక్షర భారత్ మిషన్</h2>
+        <div class="sub-section">
+            <h3>జాతీయ వయోజన విద్యా కార్యక్రమం (NAEP) & జాతీయ అక్షరాస్యత ఉద్యమం (NLM):</h3>
+            <ul>
+                <li>నిరక్షరాస్యతను తొలగించే ఉద్దేశ్యంతో <strong>1978 అక్టోబర్ 2వ తేదీన</strong> <strong>జాతీయ వయోజన విద్యా కార్యక్రమం (NAEP)</strong> ను ప్రారంభించారు.</li>
+                <li><strong>15–35 సంవత్సరాల</strong> వయస్సు గల నిరక్షరాస్యులైన వయోజనులు వారి వృత్తులను చేసుకుంటూ తీరిక సమయాలలో అనియత పాఠశాలలు, వయోజన విద్యా కేంద్రాల ద్వారా విద్యాభ్యాసం చేయడం దీని ప్రధాన లక్ష్యం.</li>
+                <li>పాఠశాల వెలుపలున్న వయోజనులు చదవడం, వ్రాయడం, లెక్కలు చేయడం అనే <strong>3 R's (Reading, Writing, Arithmetic)</strong> తో పాటు సామాజిక స్పృహను, వృత్తి నైపుణ్యాలు పెంపొందించుకునే విద్యా కార్యక్రమమే వయోజన విద్యా కార్యక్రమం.</li>
+                <li><strong>1988 మే 5న</strong> భారత ప్రభుత్వం <strong>జాతీయ అక్షరాస్యత ఉద్యమం (National Literacy Mission - NLM)</strong> ను ప్రారంభించింది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>సాక్షర భారత్ మిషన్ (Saakshar Bharat Mission - 2009):</h3>
+            <ul>
+                <li>అక్షరాస్యత సమాజాన్ని స్థాపించాలనే లక్ష్యంతో భారత ప్రభుత్వం నెలకొల్పిన కార్యక్రమం.</li>
+                <li><strong>ప్రధాన భాగస్వాములు:</strong> <em>Department of School Education & Literacy, Ministry of Human Resource Development (MHRD)</em>.</li>
+                <li><strong>ప్రారంభం:</strong> <strong>2009 సెప్టెంబర్ 8న</strong> (అంతర్జాతీయ అక్షరాస్యత దినోత్సవం నాడు) అప్పటి ప్రధాని <strong>మన్మోహన్ సింగ్</strong> చే ప్రారంభించబడింది.</li>
+                <li><strong>విధుల ప్రారంభం:</strong> <strong>2009 అక్టోబర్ 1</strong> నుండి ఈ మిషన్ తన విధులను ప్రారంభించింది.</li>
+                <li><strong>ప్రధాన లక్ష్యం:</strong> వయోజన విద్య, ముఖ్యంగా <strong>స్త్రీల విద్యావకాశాలు పెంపొందించడం</strong>.</li>
+                <li><strong>అమలు వ్యయం (కేంద్ర : రాష్ట్ర ప్రభుత్వాలు):</strong> <span class="badge">75 : 25</span> నిష్పత్తిలో భరిస్తాయి.</li>
+                <li><strong>ఎంపికైన ప్రాంతాలు:</strong> స్త్రీల అక్షరాస్యత <strong>50% కంటే తక్కువ</strong> ఉన్న ప్రాంతాలలో అమలు చేస్తారు. దేశంలోని <strong>27 రాష్ట్రాలలో 410 జిల్లాలను</strong> ఈ ప్రాజెక్టులో గుర్తించారు.</li>
+                <li><strong>ప్రధాన లక్ష్యాలు:</strong> 
+				<br>1. <strong>80% అక్షరాస్యత</strong> సాధించడం, 
+				<br>2. జీవితాంత అభ్యసనానికి (Lifelong Learning) అవకాశాలు కల్పించడం.
+				<br>3. స్త్రీ పురుష అక్షరాస్యత భేదాన్ని 10% కి తగ్గించుట.
+				<br>4. ప్రాంతీయ సామాజిక, లింగ అసమానతలు తగ్గించడం.
+				<br>5. 15+ వయస్సు వారికి విద్యా కార్యక్రమాల విస్తరణ.
+				<br>6. సం॥ పైబడిన వారికి కార్యక్రమాత్మక అక్షరాస్యతకు అవకాశం కల్పించుట 15
+				<br>7. కనీస అక్షరాస్యత ద్వారా పనిలో నైపుణ్యం పెంచి, వారి జీవన, ఆర్థిక స్థితులు పెంచడం.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
