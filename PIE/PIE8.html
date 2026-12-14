@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>వర్తమాన భారతదేశంలో విద్యా కార్యక్రమాలు - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #0369a1, #1d4ed8);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-blue);
+        }
+
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .quote-box {
+            background: rgba(37, 99, 235, 0.08);
+            border-left: 4px solid var(--accent-blue);
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 6px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.12);
+            color: var(--accent-purple);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>వర్తమాన భారతదేశంలో విద్యా కార్యక్రమాలు</h1>
+    <p>ప్రజాస్వామ్యం - విద్య, సమాన విద్యావకాశాలు, స్త్రీ విద్య, రాజ్యాంగ రక్షణలు & విద్య - ఆర్థికశాస్త్రం</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#democracy">1. ప్రజాస్వామ్యం - విద్య & నిర్వచనాలు</a>
+            <a href="#dem-edu">2. ప్రజాస్వామ్య విద్యా లక్షణాలు & లక్ష్యాలు</a>
+            <a href="#equal-opp">3. సమాన విద్యావకాశాలు & అసమానతలు</a>
+            <a href="#women-edu">4. స్త్రీ విద్య & కమిటీల సిఫార్సులు</a>
+            <a href="#commissions">5. కొఠారి కమిషన్, NPE 1986 & POA 1992</a>
+            <a href="#govt-steps">6. కేంద్ర & రాష్ట్ర ప్రభుత్వాల చర్యలు</a>
+            <a href="#const-rights">7. భారత రాజ్యాంగంలో విద్యా రక్షణలు</a>
+            <a href="#edu-economics">8. విద్య – ఆర్థికశాస్త్రం (Nature of Economics)</a>
+        </div>
+    </div>
+
+    <!-- 1. ప్రజాస్వామ్యం – విద్య -->
+    <div class="card" id="democracy">
+        <h2>1. ప్రజాస్వామ్యం – విద్య (Democracy & Education)</h2>
+        <ul>
+            <li>ప్రజాస్వామ్యాన్ని ఆంగ్లంలో <strong>డెమోక్రసీ (Democracy)</strong> అంటారు.</li>
+            <li>ఇది గ్రీకు పదాలైన <strong>డెమోస్ (Demos)</strong> మరియు <strong>క్రోటోస్ (Kratos / Cratia)</strong> అనే రెండు పదాల నుండి వచ్చింది.</li>
+            <li><strong>Demos (డెమోస్)</strong> అనగా <strong>ప్రజలు</strong>; <strong>Kratos (క్రోషియో / క్రోటోస్)</strong> అనగా <strong>పాలన / అధికారం / సామర్థ్యం</strong> అని అర్థం. కావున Democracy అనగా ప్రజల పాలన (ప్రజాస్వామ్యం) అని అర్థం.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ప్రజాస్వామ్యం - ప్రముఖుల నిర్వచనాలు:</h3>
+            <ul>
+                <li><strong>అబ్రహం లింకన్:</strong> "ప్రజాస్వామ్యమంటే ప్రజల యొక్క, ప్రజలచే, ప్రజల కొరకు నిర్వహించబడే ప్రభుత్వం (ప్రజలను ప్రజలే పరిపాలించే ప్రజల కోసమే)."</li>
+                <li><strong>గెటిల్ (Gettell):</strong> "సార్వభౌమాధికారాన్ని పంచుకోవడంలో జనబాహుళ్యానికి అధికారమున్న ప్రభుత్వ రూపమే ప్రజాస్వామ్యం."</li>
+                <li><strong>మెకైవర్ (MacIver):</strong> "ప్రజాస్వామ్యమంటే అధిక సంఖ్యాకుల పరిపాలన లేక మరొక రకమైన పరిపాలనా విధానమని కాక ఎవరు పరిపాలించాలి, ఏ లక్ష్యాల సాధనకు పరిపాలించాలో నిర్ణయించే పద్ధతి / పనిచేసే వ్యవస్థ."</li>
+                <li><strong>అరిస్టాటిల్ (Aristotle):</strong> "ఎక్కువ మందిచే నిర్వహించబడే ప్రభుత్వమే ప్రజాస్వామ్యం."</li>
+                <li><strong>ప్రొఫెసర్ సీలే (Seeley):</strong> "ప్రభుత్వాధికారంలో ప్రతి ఒక్కరికీ భాగస్వామ్యం గల విధానమే ప్రజాస్వామ్యం."</li>
+                <li><strong>కారల్ మార్క్స్ (Karl Marx):</strong> "ప్రజాస్వామ్యం ఒక సంఘం. ఇందులో ప్రతి ఒక్కరి స్వేచ్ఛా వికాసం అందరి స్వేచ్ఛా వికాసానికి ఒక ఆధారం."</li>
+                <li><strong>జాన్ డ్యూయీ (John Dewey):</strong> "రాజకీయ, ఆర్థిక, సామాజిక అంశాలతో కూడిన సామూహిక (ప్రామాణిక) జీవనాన్ని ప్రజాస్వామ్యం అనవచ్చు." మరియు "ప్రజాస్వామ్యం అనునది సంభాషణతో ప్రారంభం అవుతుంది."</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>ప్రజాస్వామ్యం మౌలిక సూత్రాలు & సుగుణాలు:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>మౌలిక సూత్రాలు</strong>
+                    • వ్యక్తి స్వేచ్ఛ & సమానత్వం<br>
+                    • హక్కులు & సమ న్యాయపాలన<br>
+                    • ప్రజా సార్వభౌమ అధికారం<br>
+                    • బహుళత్వం & మెజారిటీ పాలన<br>
+                    • ప్రజాశక్తికి ప్రాధాన్యత<br>
+                    • వ్యక్తులందరి సహకారం<br>
+                    • ప్రతి వ్యక్తికి సమర్థ గుర్తింపు
+                </div>
+                <div class="mini-box">
+                    <strong>ప్రజాస్వామ్యం 5 సుగుణాలు</strong>
+                    1. సమర్థవంతమైన ప్రభుత్వ రూపం<br>
+                    2. హక్కుల సాధన<br>
+                    3. స్వేచ్ఛా సమానత్వాల పరిరక్షణ<br>
+                    4. పౌరసత్వ శిక్షణాలయం<br>
+                    5. వ్యక్తి ప్రతిభను గుర్తించడం
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ప్రజాస్వామ్య విద్య -->
+    <div class="card green" id="dem-edu">
+        <h2>2. ప్రజాస్వామ్య విద్య (Democratic Education)</h2>
+        <ul>
+            <li>విద్యలో ప్రజాస్వామ్య లక్షణాలు ఉండడాన్ని <strong>ప్రజాస్వామ్య విద్య</strong> అంటారు. విద్య లేకుండా ప్రజాస్వామ్యం ఊహించలేం. ప్రజాస్వామ్యం విజయవంతంగా సాధించడానికి విద్య ఒక ఆయుధం.</li>
+            <li><strong>అబ్రహం లింకన్:</strong> "ప్రజాభిప్రాయ వ్యక్తీకరణకు జ్ఞానం పునాది వంటిది. ప్రభుత్వం పట్ల ప్రజల విశ్వాసం తెలుసుకోవడానికి ప్రజలకు తగిన జ్ఞానం ఉండాలి."</li>
+            <li><strong>సెకండరీ విద్యా కమిషన్ (1952-53):</strong> "జాతీయ జీవనంలో విద్యార్థులను తగిన పౌరులుగా తీర్చిదిద్దడంతో పాటు వారికి వృత్తిపరమైన సామర్థ్యాన్ని పెంపొందించాల్సిన బాధ్యత పాఠశాలపై ఉంది."</li>
+            <li><strong>డాక్టర్ శ్రీమాలి:</strong> "సంఘంలో పరస్పర సహకారంతో జీవించడానికి తగిన పరిస్థితులను పాఠశాల కల్పించి, అందుకు తగిన శిక్షణ విద్యార్థులకు ఇవ్వాలి."</li>
+            <li><strong>హెర్బార్ట్:</strong> "శిశువు పూర్తి అభివృద్ధి కోసం విభిన్నమైన అలవాట్లను కలుగజేయాలి."</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ప్రజాస్వామ్య విద్యా లక్షణాలు & లక్ష్యాలు:</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>ప్రజాస్వామ్య విద్యా లక్షణాలు</strong>
+                    • ప్రజలందరి సంక్షేమమే ప్రధాన ఉద్దేశ్యం<br>
+                    • అందరికీ సమాన అవకాశం & ఉత్తమ పౌరుల తయారీ<br>
+                    • సార్వజనీన విద్య & ఉచిత విద్య<br>
+                    • శిశు కేంద్రీకృత విద్య & క్రమశిక్షణ విద్య<br>
+                    • విద్యలో స్వేచ్ఛ, సమానత్వం<br>
+                    • మాతృభాషలో బోధన, విద్య ప్రాథమిక హక్కుగా ఉండటం<br>
+                    • ఎలాంటి వివక్ష లేకపోవడం, సంస్కృతి & సమాజ కేంద్రీకృత విద్య<br>
+                    • జాతీయ, అంతర్జాతీయ విలువలు & మంచి అలవాట్లు పెంపొందించడం
+                </div>
+                <div class="mini-box">
+                    <strong>మాధ్యమిక విద్యా కమిషన్ (1953) పేర్కొన్న 4 లక్ష్యాలు</strong>
+                    1. ప్రజాస్వామ్య పౌరసత్వ అభివృద్ధి<br>
+                    2. మూర్తిమత్వ అభివృద్ధి<br>
+                    3. నాయకత్వ అభివృద్ధి<br>
+                    4. వ్యక్తి తన సామర్థ్యాలను మెరుగుపరుచుకోవడం<br><br>
+                    <strong>బోధనా పద్ధతులు:</strong><br>
+                    • పనిచేస్తూ నేర్చుకోవడం (Learning by doing)<br>
+                    • సంవాద పద్ధతి, ప్రకల్పనా పద్ధతి (Project), సమస్య పద్ధతి
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>ప్రజాస్వామ్యంలో విద్యా ప్రణాళిక లక్షణాలు:</h3>
+            <ul>
+                <li>విస్తృత ఆధారిత పాఠ్యప్రణాళిక (Broad-based curriculum), వైవిధ్యం మరియు సరళత (Flexibility) కలిగి ఉంటుంది.</li>
+                <li>స్థానిక అవసరాలపై ఆధారపడి ఉంటుంది, సామాజిక చైతన్యాన్ని కలిగిస్తుంది, బతుకుతెరువును సంపాదించేలా చేస్తుంది, మార్పుకు అనుగుణంగా ఉంటూ విమర్శనాత్మక ఆలోచనలు పెంపొందిస్తుంది.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. సమాన విద్యావకాశాలు -->
+    <div class="card purple" id="equal-opp">
+        <h2>3. సమాన విద్యావకాశాలు (Equal Educational Opportunities)</h2>
+        <ul>
+            <li>సమాన విద్యా అవకాశాలు అంటే అందరికీ ఒకే విధమైన విద్యావకాశాలు కల్పించడం కాదు; ప్రతి వ్యక్తి తన అభిరుచి, అవసరాలకు అనుగుణంగా విద్యనభ్యసించే ఏర్పాట్లు చేయడాన్ని <strong>సమాన విద్యావకాశాలు</strong> అంటారు.</li>
+            <li><strong>సెకండరీ విద్యా కమిషన్:</strong> "విద్య ముఖ్య ధ్యేయం పౌరులందరికీ అవకాశాలు సమానంగా చేసి వెనుకబడిన బలహీన వర్గాలకు చెందిన పిల్లలు విద్యను ఒక ఆయుధంగా తీసుకొని వారి పరిస్థితులను మెరుగుపరచుకొని అభివృద్ధి చెందేలా చూడటం."</li>
+            <li><strong>అచ్చమైన అవకాశాలు vs సమానత్వం:</strong>
+                <br>• <strong>అచ్చంగా (Purely):</strong> అవకాశం కులం, మతం, వర్గం, లింగం, ప్రాంతం అను భేదం లేకుండా అందరికీ అందించడం.
+                <br>• <strong>సమానత్వం (Equality):</strong> విద్యావకాశాలు సమానమైన అభిరుచులు, నైపుణ్యాలు కలిగిన పౌరులకు కుల, మత, లింగ, వర్గ భేదం లేకుండా అందించడం.
+            </li>
+            <li><strong>అసమానతలకు 6 ప్రధాన రంగాలు:</strong> 1. ప్రాంతీయత, 2. లింగ భేదం, 3. విద్యాపరమైనవి, 4. ఆర్థికపరమైనవి, 5. సామాజిక అసమానతలు, 6. అంగవైకల్యాల అసమానత్వం.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>విద్యలో సమాన అవకాశాలు లేకపోవడానికి కారణాలు:</h3>
+            <ul>
+                <li>కొన్ని ప్రాంతాలలో ప్రాథమిక, మాధ్యమిక పాఠశాలల కొరత, ఉపాధ్యాయుల కొరత, అనేక పాఠశాలల్లో కనీస వసతులు లేకపోవడం.</li>
+                <li>తల్లిదండ్రుల పేదరికం, కుల ఆచారాలు, పురుషాధిక్య సమాజం, నిరుపయోగమైన పాఠ్యప్రణాళిక.</li>
+                <li>కొన్ని రాష్ట్రాలు, జిల్లాలు, ప్రాంతాలలో అక్షరాస్యత ఎక్కువగా ఉండటం మరియు కొన్నింటిలో తక్కువగా ఉండటం, రాష్ట్రాల ఆర్థిక పరిస్థితిలో తేడాలు.</li>
+                <li>సమాజంలో బాలికల విద్యపట్ల ఉదాసీన వైఖరి, స్త్రీలకు ప్రత్యేక విద్యాలయాలు & మహిళా ఉపాధ్యాయుల కొరత, ఛాందస భావాలు నేటికీ కొనసాగడం.</li>
+                <li>విద్య ప్రైవేటీకరణ కావడం, కిటకిటలాడే క్లాసురూంలతో ఉపాధ్యాయ-విద్యార్థి నిష్పత్తి ఎక్కువగా ఉండటం, విద్యా రంగానికి నిధులు పడిపోవడం, మాతృభాషలో విద్య జరపకపోవడం, రాజకీయ సంకల్పం లేకపోవడం.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. స్త్రీ విద్య & కమిటీలు -->
+    <div class="card rose" id="women-edu">
+        <h2>4. స్త్రీ విద్య (Women's Education) & కమిటీల సిఫార్సులు</h2>
+        <div class="sub-section">
+            <h3>స్త్రీ విద్య కోసం కృషి చేసిన ప్రముఖులు & కమిషన్లు:</h3>
+            <ul>
+                <li><strong>1840:</strong> <strong>బేతాని (Bethune)</strong> బాలికల పాఠశాలను కలకత్తాలో ఏర్పాటు చేశారు.</li>
+                <li><strong>1848 / 1851 (టెక్స్ట్ బుక్ ప్రకారం 1889/1848):</strong> <strong>జ్యోతిబాపూలే</strong> నిమ్నజాతి బాలికల కోసం పాఠశాలను స్థాపించారు. దీనిలో ఆయన భార్య <strong>సావిత్రీబాయి పూలే</strong> ఉపాధ్యాయురాలుగా పనిచేశారు.</li>
+                <li><strong>1854:</strong> <strong>ఉడ్ తాఖీదు (Wood's Despatch)</strong> స్త్రీ విద్యను ప్రభుత్వమే ప్రత్యేకంగా ప్రోత్సహించాలని పేర్కొంది.</li>
+                <li><strong>1855-58 మధ్యలో:</strong> <strong>ఈశ్వరచంద్ర విద్యాసాగర్</strong> 35 బాలికల పాఠశాలల ప్రారంభానికి కారకుడయ్యాడు.</li>
+                <li><strong>1882:</strong> <strong>హంటర్ కమిషన్</strong> బాలికల పాఠశాల పర్యవేక్షణకు మహిళా పర్యవేక్షకులను నియమించాలని సూచించింది. బ్రహ్మ సమాజం, పార్సీ సమాజం స్త్రీ విద్యా వ్యాప్తికి కృషి చేశాయి.</li>
+                <li><strong>1929:</strong> <strong>హార్టాగ్ కమిటీ (Hartog Committee)</strong> బాలికల్లో వృథా, స్తబ్దతను తగ్గించుటకు సెకండరీ స్థాయిలో ప్రత్యేక విద్యా ప్రణాళికలు ఉండాలని మరియు గ్రామీణ ప్రాంతాలలో ప్రత్యేక పాఠశాలలు ఏర్పాటు చేయాలని సూచించింది.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>1. దుర్గాబాయి దేశముఖ్ కమిటీ (స్త్రీ విద్య జాతీయ కమిటీ - 1958-59):</h3>
+            <ul>
+                <li>1958 లో <strong>దుర్గాబాయి దేశముఖ్</strong> అధ్యక్షతన ఏర్పడిన ఈ కమిటీ 1959 లో 10 ముఖ్య సిఫార్సులతో నివేదిక సమర్పించింది:
+                    <br>1. 14 సంవత్సరాలలోపు బాలికలందరినీ పాఠశాలలో నమోదు చేయించాలి.
+                    <br>2. స్త్రీ విద్యపై ప్రజలను చైతన్యం చేయడానికి డాక్యుమెంటరీ చిత్రాలను ప్రదర్శించాలి.
+                    <br>3. బాలికలకు అందుబాటులో అన్ని వసతులతో కూడిన పాఠశాలలు ఏర్పాటు చేయాలి.
+                    <br>4. ఉపకార వేతనాలు ఇవ్వాలి, వసతి గృహాలు ఏర్పాటు చేయాలి.
+                    <br>5. మధ్యాహ్న భోజనం, యూనిఫామ్ లను ఉచితంగా అందించాలి.
+                    <br>6. మహిళా ఉపాధ్యాయులను నియమించాలి.
+                    <br>7. మహిళలకు వయోజన విద్యను అందించాలి.
+                    <br>8. కో-ఎడ్యుకేషన్ విద్యను ప్రోత్సహించాలి.
+                    <br>9. జాతీయ మహిళా విద్యామండలి మరియు రాష్ట్ర మహిళా విద్యామండలాలను స్థాపించాలి.
+                    <br>10. పంచవర్ష ప్రణాళికలో మహిళా విద్యకు తగిన నిధులు కేటాయించాలి. (ప్రాథమిక స్థాయిలో ఒకే రకమైన పాఠ్యప్రణాళిక, మాధ్యమిక దశలో గృహవిజ్ఞానం బోధించాలని సూచించింది).
+                </li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>2. హన్స్ మెహతా కమిటీ (1962) & 3. భక్తవత్సలం కమిటీ (1963):</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>హన్స్ మెహతా కమిటీ (1962) సిఫార్సులు</strong>
+                    1. ప్రాథమిక స్థాయిలో బాలబాలికలకు ఒకే రకమైన విద్యాప్రణాళిక ప్రవేశపెట్టాలి.<br>
+                    2. విద్యా ప్రణాళికలో సంగీతం, నృత్యం, అల్లికలకు చోటు కల్పించాలి.<br>
+                    3. మాధ్యమిక స్థాయిలో చేతివృత్తులకు పాఠ్యప్రణాళికలో చోటు కల్పించాలి.<br>
+                    4. సెకండరీ స్థాయిలో ప్రత్యేక వృత్తివిద్యా కోర్సులను ప్రవేశపెట్టాలి, లైంగిక విద్యను బోధించాలి.<br>
+                    5. పాఠ్యపుస్తక కమిటీలలో మహిళలకు చోటు కల్పించి లింగ వివక్ష కలిగిన పాఠ్యాంశాలను తొలగించాలి.
+                </div>
+                <div class="mini-box">
+                    <strong>భక్తవత్సలం కమిటీ (1963) సిఫార్సులు</strong>
+                    <em>(గ్రామీణ ప్రాంతాలలో బాలికల విద్యపట్ల ప్రజామద్దతు లేకపోవడానికి కారణాల అధ్యయనం కోసం నియమించారు)</em><br>
+                    1. గ్రామీణ ప్రాంతాలలో స్వచ్ఛంద శ్రమదానంతో పాఠశాలలను నిర్మించాలి.<br>
+                    2. పాఠశాల కమిటీని ఏర్పాటు చేయాలి.<br>
+                    3. ఉచిత పాఠ్యపుస్తకాలు, ఉపకార వేతనాలు, మధ్యాహ్న భోజనం అందించాలి.<br>
+                    4. మహిళలు ఉపాధ్యాయ వృత్తికి వచ్చే విధంగా సౌకర్యాలు కల్పించి ప్రోత్సహించాలి.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. కమిషన్ల సూచనలు -->
+    <div class="card orange" id="commissions">
+        <h2>5. సమాన విద్యావకాశాలపై ప్రధాన కమిషన్ల సూచనలు</h2>
+        <div class="sub-section">
+            <h3>కొఠారి కమిషన్ (1964–66) సూచనలు:</h3>
+            <ul>
+                <li><strong>స్త్రీ విద్య:</strong> వెనుకబడిన ప్రాంతాలలో ప్రత్యేక హాస్టల్స్, రీడింగ్ రూంలు, లైబ్రరీలు, డిమాండ్ ఉన్న ప్రాంతంలో స్త్రీ కళాశాల స్థాపన, విశ్వవిద్యాలయాల్లో పరిశోధన విభాగాల ఏర్పాటు, విరివిగా ఉద్యోగావకాశాల కల్పన.</li>
+                <li><strong>ఉచిత విద్య & బుక్ బ్యాంక్స్:</strong> ప్రాథమిక మరియు మాధ్యమిక స్థాయిలో ట్యూషన్ ఫీజు రద్దు చేసి ఉచిత విద్య అందించాలి. ప్రాథమిక స్థాయిలో ఉచిత పుస్తకాలు, మాధ్యమిక & ఉన్నత విద్యాస్థాయిలో <strong>పుస్తక బ్యాంకుల (Book Banks)</strong> పథకం ప్రారంభించాలి.</li>
+                <li><strong>స్కాలర్షిప్పులు:</strong> వృత్తి, సాంకేతిక పాఠశాలల్లో <strong>30%</strong> విద్యార్థులకు, వృత్తి, సాంకేతిక కళాశాలల్లో <strong>50%</strong> విద్యార్థులకు స్కాలర్షిప్పులు ఇవ్వాలి. దేశంలో అత్యధిక ప్రతిభ గల <strong>500 మంది</strong> విద్యార్థులను గుర్తించి విదేశాలలో చదువుకునేందుకు స్కాలర్షిప్పులు మంజూరు చేయాలి.</li>
+                <li>విద్యా సంస్థలలో ప్రవేశం కల్పించడానికి పబ్లిక్ పరీక్షలలో పొందిన మార్కులను ప్రామాణికంగా తీసుకొనరాదు (గ్రామీణ, పట్టణ పాఠశాలల నాణ్యతలో తేడా వల్ల).</li>
+                <li>విద్యార్థులకు ఉచిత రవాణా సౌకర్యాలు, వికలాంగుల పిల్లలకు ప్రత్యేక విద్యా సౌకర్యాలు కల్పించాలి. గిరిజనులకు వారి ప్రాంతంలోనే వారి భాషలోనే విద్యను అందించాలి.</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>సార్జెంట్ నివేదిక (1944), NPE (1986) & POA (1992):</h3>
+            <div class="grid-2">
+                <div class="mini-box">
+                    <strong>సార్జెంట్ (1944) సూచనలు</strong>
+                    • ఉచిత విద్య అందించడం<br>
+                    • ఉచిత పాఠ్య పుస్తకాల సరఫరా<br>
+                    • ఉపకార వేతనాలు & మధ్యాహ్న భోజనం<br>
+                    • వైద్య సహాయం & స్టడీ సెంటర్లు ఏర్పాటు
+                </div>
+                <div class="mini-box">
+                    <strong>జాతీయ విద్యా విధానం (1986) & POA (1992)</strong>
+                    • గ్రామీణ ప్రతిభావంతుల కోసం <strong>నవోదయ పాఠశాలలు</strong> (1995 నాటికి అన్ని జిల్లాల్లో)<br>
+                    • OBB ద్వారా పాఠశాల సౌకర్యాలు, 2000 నాటికి సార్వజనీన ప్రాథమిక విద్య<br>
+                    • విద్యార్థులలో <strong>కనీస అభ్యసన స్థాయి (MLL)</strong> సాధించడం<br>
+                    • గ్రామీణ విశ్వవిద్యాలయాలు & +2 స్థాయిలో వృత్తి విద్య<br>
+                    • NCERT, SCERT ల ద్వారా కామన్ కోర్ కరిక్యులం, MHRD లో ఇంటర్ మినిస్టీరియల్ కమిటీ
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. కేంద్ర & రాష్ట్ర ప్రభుత్వాల చర్యలు -->
+    <div class="card teal" id="govt-steps">
+        <h2>6. సమాన విద్యావకాశాల కల్పనకు కేంద్ర & రాష్ట్ర ప్రభుత్వాల చర్యలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>కేంద్ర ప్రభుత్వం తీసుకున్న చర్యలు</strong>
+                • <strong>1976 (42వ సవరణ):</strong> విద్యను ఉమ్మడి జాబితాలో చేర్చింది.<br>
+                • <strong>1985:</strong> ఇందిరాగాంధీ జాతీయ సార్వత్రిక విశ్వవిద్యాలయం (IGNOU) ఏర్పాటు.<br>
+                • <strong>1987:</strong> నల్లబల్ల పథకం (OBB) ప్రారంభం.<br>
+                • <strong>1988:</strong> జాతీయ అక్షరాస్యత దళం (NLM) స్థాపన.<br>
+                • <strong>1994:</strong> జిల్లా ప్రాథమిక విద్యా కార్యక్రమం (DPEP) ప్రారంభం.<br>
+                • <strong>1995-96:</strong> మధ్యాహ్న భోజన పథకం ప్రారంభం.<br>
+                • <strong>73, 74 రాజ్యాంగ సవరణలు:</strong> విద్యను స్థానిక సంస్థలకు బదలాయించింది.<br>
+                • రాజస్థాన్ లో <strong>లోక్ జుంబిష్, శిక్షా కర్మి</strong>, బీహార్ విద్యా పథకాలకు సహాయం.<br>
+                • 'మహిళల సమానత కోసం విద్య' అనే నినాదంతో గుజరాత్, యూపీ, కర్ణాటకలలో <strong>మహిళా సమఖ్యా</strong> పథకం.
+            </div>
+            <div class="mini-box">
+                <strong>రాష్ట్ర ప్రభుత్వం తీసుకున్న చర్యలు</strong>
+                • <strong>1971:</strong> వృథా, నిలుపుదలను నివారించడానికి <strong>స్తబ్దరహిత విద్యా పథకం</strong> ప్రారంభం.<br>
+                • రాష్ట్రంలో <strong>97% ఆవాసాలకు</strong> ప్రాథమిక పాఠశాలల ఏర్పాటు.<br>
+                • పాఠశాల విద్యార్థులకు ఉచిత పాఠ్యపుస్తకాలు & మధ్యాహ్న భోజన సౌకర్యం.<br>
+                • గ్రామీణ ప్రతిభావంతుల కోసం నివాసిత (రెసిడెన్షియల్) పాఠశాలలు.<br>
+                • 348 ఉన్నత పాఠశాలల్లో వృత్తి విద్యా కార్యక్రమాలు.<br>
+                • స్త్రీల విద్యాభివృద్ధి కోసం <strong>ఆడపిల్లల సంరక్షణ పథకం</strong>.<br>
+                • ఓపెన్ స్కూల్ (APOSS) & ఓపెన్ యూనివర్సిటీ (BRAOU) ప్రారంభం.<br>
+                • పోచంపల్లిలో <strong>స్వామి రామానందతీర్థ గ్రామీణ విశ్వవిద్యాలయం</strong>.<br>
+                • గిరిజన ప్రాంతాల్లో ఏకోపాధ్యాయ పాఠశాలలు & <strong>'మళ్ళీ బడికి'</strong> కార్యక్రమం.
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>అంతర్జాతీయ సదస్సులు & తీర్మానాలు:</h3>
+            <ul>
+                <li><strong>1990 (జామోథియన్ - థాయిలాండ్):</strong> 'అందరికీ విద్య (Education for All)' అనే ఇతివృత్తంతో ప్రపంచ విద్యా సదస్సు జరిగింది.</li>
+                <li><strong>1994 (సాలమాంకా - స్పెయిన్):</strong> ప్రత్యేక అవసరాలు గల పిల్లలకు <strong>సమ్మిళిత విద్య (Inclusive Education)</strong> ద్వారా గుణాత్మక విద్యను అందించాలని తీర్మానించారు.</li>
+                <li><strong>1991–2000:</strong> సార్క్ (SAARC) దేశాలు ఈ దశాబ్దాన్ని <strong>"బాలికా దశాబ్దం"</strong>గా ప్రకటించాయి.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. భారత రాజ్యాంగంలో విద్యా రక్షణలు -->
+    <div class="card" id="const-rights">
+        <h2>7. సమాన విద్యావకాశాల కోసం భారత రాజ్యాంగంలో కల్పించిన రక్షణలు</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">రాజ్యాంగ అధికరణ</th>
+                    <th>విద్యా సంబంధమైన అంశం / రక్షణ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 14</span></td>
+                    <td>చట్టం ముందు అందరూ సమానమే (సమానత్వపు హక్కు).</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 15</span></td>
+                    <td>సామాజికంగా, విద్యావిషయకంగా వెనుకబడినవారికి ప్రత్యేక ఏర్పాట్లు చేయాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 15(1)</span></td>
+                    <td>రాజ్యం మత, జాతి, కుల, లింగ, జన్మస్థల వివక్ష ప్రదర్శించరాదు.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 15(3)</span></td>
+                    <td>స్త్రీ విద్య మరియు పిల్లల కోసం ప్రత్యేక చర్యలు తీసుకోవాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 16(4)</span></td>
+                    <td>ప్రభుత్వ ఉద్యోగాలలో వెనుకబడిన వారికి రిజర్వేషన్లు కల్పించాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 21(A)</span></td>
+                    <td>6–14 సంవత్సరాల పిల్లలు ఉచిత నిర్బంధ ప్రాథమిక విద్య పొందడం వారి ప్రాథమిక హక్కు (86వ సవరణ).</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 28</span></td>
+                    <td>ప్రభుత్వ విద్యాలయాలలో మతబోధన నిషేధం.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 29</span></td>
+                    <td>అల్ప సంఖ్యాకులు (మైనారిటీలు) వారి మతాన్ని, సంస్కృతిని, లిపిని కాపాడుకోవచ్చు.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 30</span></td>
+                    <td>అల్ప సంఖ్యాకులు వారి అభిరుచికి తగిన విద్యాలయాలను స్థాపించుకోవచ్చు & నిర్వహించుకోవచ్చు.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 45</span></td>
+                    <td>6 సంవత్సరాల లోపు (గతంలో 6-14 ఏళ్ల) పిల్లలకు ఉచిత నిర్బంధ విద్య / పూర్వ ప్రాథమిక విద్య అందించాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 46</span></td>
+                    <td>వెనుకబడిన తరగతుల (SC, ST, బలహీన వర్గాల) పిల్లలకు మెరుగైన విద్యా, ఆర్థిక సౌకర్యాలు కల్పించాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 350(A)</span></td>
+                    <td>ప్రాథమిక దశలో మాతృభాషలోనే బోధించాలి.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge">ఆర్టికల్ 351</span></td>
+                    <td>జాతీయ/అధికార భాష అయిన హిందీ అధ్యయనాన్ని ప్రోత్సహించాలి.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
