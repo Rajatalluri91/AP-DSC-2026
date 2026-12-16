@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1020">
+    <meta name="theme-color" content="#070b16">
     <meta name="description" content="AP DSC 2026 Pro Study Portal">
     <title>Target DSC - Pro Study Portal</title>
     <link rel="manifest" href="manifest.json">
@@ -14,125 +14,482 @@
 
     <style>
         :root{
-            --bg:#070b16; --panel:rgba(15,23,42,.72); --panel2:rgba(20,29,51,.82);
-            --line:rgba(148,163,184,.13); --text:#f8fafc; --muted:#94a3b8;
-            --primary:#ff8a00; --primary2:#ffb347; --blue:#60a5fa; --purple:#a78bfa;
-            --green:#34d399; --shadow:0 20px 60px rgba(0,0,0,.32);
+            --bg:#070b16;
+            --panel:rgba(15,23,42,.78);
+            --panel-hover:rgba(24,35,58,.92);
+            --line:rgba(148,163,184,.14);
+            --line-strong:rgba(255,138,0,.42);
+            --text:#f8fafc;
+            --muted:#94a3b8;
+            --primary:#ff8a00;
+            --primary2:#ffb347;
+            --blue:#60a5fa;
+            --purple:#a78bfa;
+            --green:#34d399;
+            --shadow:0 20px 60px rgba(0,0,0,.38);
+            --accent:var(--primary);
         }
         *{box-sizing:border-box}
         html{scroll-behavior:smooth}
         body{
-            margin:0; min-height:100vh; color:var(--text);
+            margin:0;
+            min-height:100vh;
+            color:var(--text);
             font-family:Inter,"Anek Telugu",sans-serif;
-            background: var(--bg);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(255,138,0,.11), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(96,165,250,.10), transparent 38%),
+                var(--bg);
             overflow-x:hidden;
         }
         body:before{
-            content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
-            background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-            background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%);
+            content:"";
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            opacity:.32;
+            background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+            background-size:34px 34px;
+            mask-image:linear-gradient(to bottom,#000,transparent 92%);
         }
         button,input{font:inherit}
-        button,a{ -webkit-tap-highlight-color:transparent }
+        button,a{-webkit-tap-highlight-color:transparent}
+
         .topbar{
-            position:sticky;top:0;z-index:100;
+            position:sticky;
+            top:0;
+            z-index:100;
             border-bottom:1px solid var(--line);
-            background:rgba(7,11,22,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+            background:rgba(7,11,22,.78);
+            backdrop-filter:blur(20px);
+            -webkit-backdrop-filter:blur(20px);
         }
-        .top-inner{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:12px;min-height:72px}
+        .top-inner{
+            max-width:1100px;
+            margin:auto;
+            padding:13px 18px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            min-height:70px;
+        }
         .back-btn{
-            border:1px solid var(--line);background:rgba(30,41,59,.7);color:#cbd5e1;
-            width:42px;height:42px;border-radius:14px;cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.18)
+            border:1px solid var(--line);
+            background:rgba(30,41,59,.75);
+            color:#e2e8f0;
+            width:42px;
+            height:42px;
+            border-radius:14px;
+            cursor:pointer;
+            transition:.22s;
+            box-shadow:0 8px 24px rgba(0,0,0,.22);
+            display:grid;
+            place-items:center;
         }
-        .back-btn:hover{background:rgba(51,65,85,.9);color:white;transform:translateX(-2px)}
-        .brand{flex:1;text-align:center;display:flex;justify-content:center;align-items:center;gap:10px}
+        .back-btn:hover{
+            background:rgba(51,65,85,.95);
+            border-color:rgba(255,138,0,.45);
+            color:#fff;
+            transform:translateX(-2px);
+        }
+        .brand{
+            flex:1;
+            text-align:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:11px;
+        }
         .brand-icon{
-            width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#111827;
-            background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 8px 28px rgba(255,138,0,.28)
+            width:40px;
+            height:40px;
+            border-radius:13px;
+            display:grid;
+            place-items:center;
+            color:#111827;
+            background:linear-gradient(135deg,var(--primary),var(--primary2));
+            box-shadow:0 8px 28px rgba(255,138,0,.32);
         }
         .brand-title{font-size:17px;font-weight:800;letter-spacing:.6px}
         .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.4px;margin-top:2px;text-transform:uppercase}
         .header-spacer{width:42px}
-        .page{max-width:1100px;margin:auto;padding:28px 18px 50px}
+
+        .page{max-width:1100px;margin:auto;padding:26px 18px 52px}
+
         .hero{
-            position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:25px;
-            background:linear-gradient(135deg,rgba(30,41,59,.75),rgba(15,23,42,.54));
-            box-shadow:var(--shadow);margin-bottom:20px
+            position:relative;
+            overflow:hidden;
+            border:1px solid var(--line);
+            border-radius:28px;
+            padding:24px;
+            background:linear-gradient(135deg,rgba(30,41,59,.78),rgba(15,23,42,.62));
+            box-shadow:var(--shadow);
+            margin-bottom:18px;
         }
-        .hero-row{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px}
-        .eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:var(--primary2);text-transform:uppercase}
-        .hero h2{margin:7px 0 5px;font-size:clamp(22px,4vw,32px);line-height:1.2}
-        .hero p{margin:0;color:var(--muted);font-size:13px}
+        .hero:after{
+            content:"";
+            position:absolute;
+            right:-50px;
+            top:-50px;
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(255,138,0,.16),transparent 70%);
+            pointer-events:none;
+        }
+        .hero-row{
+            position:relative;
+            z-index:1;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:18px;
+        }
+        .eyebrow{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            font-size:11px;
+            font-weight:800;
+            letter-spacing:1.6px;
+            color:var(--primary2);
+            text-transform:uppercase;
+            background:rgba(255,138,0,.1);
+            border:1px solid rgba(255,138,0,.22);
+            padding:5px 10px;
+            border-radius:999px;
+        }
+        .hero h2{margin:9px 0 6px;font-size:clamp(22px,4vw,32px);line-height:1.18}
+        .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+        .hero-pills{
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:14px;
+        }
+        .stat-pill{
+            display:inline-flex;
+            align-items:center;
+            gap:7px;
+            font-size:11.5px;
+            font-weight:600;
+            color:#e2e8f0;
+            background:rgba(15,23,42,.72);
+            border:1px solid var(--line);
+            padding:6px 12px;
+            border-radius:12px;
+        }
+        .stat-pill i{color:var(--primary2)}
         .fire{
-            width:58px;height:58px;border-radius:20px;display:grid;place-items:center;flex:none;
-            background:linear-gradient(135deg,rgba(255,138,0,.2),rgba(255,179,71,.06));
-            border:1px solid rgba(255,138,0,.25);color:var(--primary2);font-size:22px;box-shadow:0 12px 35px rgba(255,138,0,.12)
+            width:58px;
+            height:58px;
+            border-radius:20px;
+            display:grid;
+            place-items:center;
+            flex:none;
+            background:linear-gradient(135deg,rgba(255,138,0,.22),rgba(255,179,71,.07));
+            border:1px solid rgba(255,138,0,.28);
+            color:var(--primary2);
+            font-size:22px;
+            box-shadow:0 12px 35px rgba(255,138,0,.14);
         }
-        .search-wrap{position:relative;margin-bottom:22px}
+
+        .search-wrap{position:relative;margin-bottom:20px}
         .search{
-            width:100%;height:54px;padding:0 52px 0 48px;color:white;outline:none;
-            background:rgba(15,23,42,.78);border:1px solid var(--line);border-radius:18px;
-            box-shadow:0 12px 35px rgba(0,0,0,.18);transition:.25s
+            width:100%;
+            height:54px;
+            padding:0 52px 0 48px;
+            color:#fff;
+            outline:none;
+            background:rgba(15,23,42,.82);
+            border:1px solid var(--line);
+            border-radius:18px;
+            box-shadow:0 12px 35px rgba(0,0,0,.2);
+            transition:.22s;
         }
-        .search:focus{border-color:rgba(255,138,0,.55);box-shadow:0 0 0 4px rgba(255,138,0,.08),0 15px 40px rgba(0,0,0,.25)}
+        .search:focus{
+            border-color:rgba(255,138,0,.6);
+            box-shadow:0 0 0 4px rgba(255,138,0,.1),0 15px 40px rgba(0,0,0,.28);
+        }
         .search::placeholder{color:#64748b}
-        .search-icon{position:absolute;left:18px;top:18px;color:#64748b}
-        .clear-search{display:none;position:absolute;right:14px;top:9px;width:36px;height:36px;border:0;border-radius:12px;background:#1e293b;color:#94a3b8;cursor:pointer}
-        .section-head{display:flex;align-items:end;justify-content:space-between;margin:0 2px 12px}
-        .section-head h3{margin:0;font-size:13px;color:#cbd5e1;letter-spacing:.4px}
-        .count{font-size:11px;color:#64748b}
+        .search-icon{position:absolute;left:18px;top:19px;color:#64748b}
+        .clear-search{
+            display:none;
+            position:absolute;
+            right:14px;
+            top:9px;
+            width:36px;
+            height:36px;
+            border:0;
+            border-radius:12px;
+            background:#1e293b;
+            color:#cbd5e1;
+            cursor:pointer;
+        }
+        .clear-search:hover{background:#334155;color:#fff}
+
+        .section-head{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin:0 2px 13px;
+            gap:10px;
+        }
+        .section-head h3{
+            margin:0;
+            font-size:13.5px;
+            color:#e2e8f0;
+            letter-spacing:.4px;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+        .section-head h3 i{color:var(--primary2)}
+        .count{
+            font-size:11.5px;
+            color:#94a3b8;
+            background:rgba(15,23,42,.7);
+            border:1px solid var(--line);
+            padding:4px 10px;
+            border-radius:999px;
+        }
+
         .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
         .card{
-            position:relative;overflow:hidden;text-align:left;width:100%;cursor:pointer;
-            border:1px solid var(--line);border-radius:22px;padding:17px;
-            color:var(--text);background:linear-gradient(145deg,rgba(15,23,42,.88),rgba(17,24,39,.66));
-            display:flex;align-items:center;justify-content:space-between;gap:14px;
-            transition:transform .25s,border-color .25s,background .25s,box-shadow .25s;
-            box-shadow:0 10px 35px rgba(0,0,0,.16)
+            position:relative;
+            overflow:hidden;
+            text-align:left;
+            width:100%;
+            cursor:pointer;
+            border:1px solid var(--line);
+            border-radius:22px;
+            padding:17px;
+            color:var(--text);
+            background:linear-gradient(145deg,rgba(15,23,42,.92),rgba(17,24,39,.72));
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+            transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease;
+            box-shadow:0 10px 35px rgba(0,0,0,.2);
         }
-        .card:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,rgba(255,255,255,.045),transparent);transform:translateX(-120%);transition:.6s}
-        .card:hover{transform:translateY(-4px);border-color:rgba(255,138,0,.38);box-shadow:0 18px 45px rgba(0,0,0,.28)}
+        .card:after{
+            content:"";
+            position:absolute;
+            left:0;
+            top:14px;
+            bottom:14px;
+            width:4px;
+            border-radius:0 6px 6px 0;
+            background:var(--accent);
+            opacity:.8;
+            transition:.24s;
+        }
+        .card:before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(110deg,transparent,rgba(255,255,255,.05),transparent);
+            transform:translateX(-120%);
+            transition:.6s;
+        }
+        .card:hover{
+            transform:translateY(-4px);
+            border-color:color-mix(in srgb, var(--accent) 55%, transparent);
+            background:linear-gradient(145deg,rgba(22,33,56,.95),rgba(17,24,39,.82));
+            box-shadow:0 18px 45px rgba(0,0,0,.34);
+        }
+        .card:hover:after{width:5px;opacity:1}
         .card:hover:before{transform:translateX(120%)}
-        .card-main{display:flex;align-items:center;gap:14px;min-width:0}
-        .subject-icon{width:54px;height:54px;padding:7px;object-fit:contain;border-radius:17px;background:rgba(255,255,255,.045);border:1px solid var(--line);flex:none}
-        .card-title{font-weight:700;font-size:14px;line-height:1.45;word-break:break-word}
+        .card-main{display:flex;align-items:center;gap:14px;min-width:0;padding-left:4px}
+        .subject-icon{
+            width:56px;
+            height:56px;
+            padding:8px;
+            object-fit:contain;
+            border-radius:17px;
+            background:rgba(255,255,255,.05);
+            border:1px solid var(--line);
+            flex:none;
+        }
+        .card-title{font-weight:700;font-size:14.5px;line-height:1.4;word-break:break-word}
+        .card-meta{
+            display:flex;
+            flex-wrap:wrap;
+            gap:6px;
+            margin-top:6px;
+        }
+        .badge{
+            font-size:10.5px;
+            font-weight:600;
+            color:#cbd5e1;
+            background:rgba(30,41,59,.78);
+            border:1px solid var(--line);
+            padding:2px 8px;
+            border-radius:8px;
+        }
+        .badge.ready{
+            color:#6ee7b7;
+            border-color:rgba(52,211,153,.22);
+            background:rgba(16,185,129,.1);
+        }
         .arrow{
-            width:38px;height:38px;border-radius:13px;display:grid;place-items:center;flex:none;
-            color:#94a3b8;background:#172033;border:1px solid var(--line);transition:.25s
+            width:38px;
+            height:38px;
+            border-radius:13px;
+            display:grid;
+            place-items:center;
+            flex:none;
+            color:#94a3b8;
+            background:#172033;
+            border:1px solid var(--line);
+            transition:.24s;
         }
-        .card:hover .arrow{background:var(--primary);color:#111827;border-color:var(--primary);transform:translateX(2px)}
+        .card:hover .arrow{
+            background:var(--accent);
+            color:#0b1020;
+            border-color:var(--accent);
+            transform:translateX(2px);
+        }
+
+        .trail{
+            display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:6px;
+            margin-bottom:12px;
+            font-size:11.5px;
+            color:var(--muted);
+        }
+        .trail-link{
+            background:none;
+            border:0;
+            padding:3px 6px;
+            border-radius:8px;
+            color:#cbd5e1;
+            cursor:pointer;
+            font-weight:600;
+        }
+        .trail-link:hover{background:rgba(255,255,255,.06);color:var(--primary2)}
+        .trail-current{color:var(--primary2);font-weight:700;padding:3px 6px}
+
         .crumb{
-            display:flex;align-items:center;gap:12px;margin-bottom:15px;padding:15px 17px;border:1px solid var(--line);
-            border-radius:20px;background:rgba(15,23,42,.7);box-shadow:0 10px 30px rgba(0,0,0,.14)
+            display:flex;
+            align-items:center;
+            gap:13px;
+            margin-bottom:15px;
+            padding:15px 18px;
+            border:1px solid var(--line);
+            border-radius:20px;
+            background:linear-gradient(135deg,rgba(23,33,54,.85),rgba(15,23,42,.75));
+            box-shadow:0 10px 30px rgba(0,0,0,.18);
         }
-        .crumb-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,138,0,.12);color:var(--primary2);flex:none}
-        .crumb h2{margin:0;font-size:15px}.crumb p{margin:3px 0 0;color:#64748b;font-size:11px}
+        .crumb-icon{
+            width:44px;
+            height:44px;
+            border-radius:14px;
+            display:grid;
+            place-items:center;
+            background:rgba(255,138,0,.14);
+            border:1px solid rgba(255,138,0,.24);
+            color:var(--primary2);
+            flex:none;
+            font-size:17px;
+        }
+        .crumb h2{margin:0;font-size:15.5px}
+        .crumb p{margin:3px 0 0;color:#94a3b8;font-size:11.5px}
+
         .list{display:grid;gap:11px}
         .list-card{
-            width:100%;border:1px solid var(--line);background:rgba(15,23,42,.72);border-radius:19px;
-            padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:15px;
-            color:inherit;text-decoration:none;text-align:left;cursor:pointer;transition:.25s;box-shadow:0 8px 28px rgba(0,0,0,.12)
+            width:100%;
+            border:1px solid var(--line);
+            background:rgba(15,23,42,.78);
+            border-radius:19px;
+            padding:15px 16px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:15px;
+            color:inherit;
+            text-decoration:none;
+            text-align:left;
+            cursor:pointer;
+            transition:.22s;
+            box-shadow:0 8px 28px rgba(0,0,0,.15);
         }
-        .list-card:hover{transform:translateX(4px);background:rgba(25,36,58,.9);border-color:rgba(96,165,250,.34)}
+        .list-card:hover{
+            transform:translateX(4px);
+            background:var(--panel-hover);
+            border-color:rgba(96,165,250,.4);
+        }
         .list-left{display:flex;align-items:center;gap:13px;min-width:0}
-        .mini-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#172033;color:#94a3b8;flex:none;border:1px solid var(--line)}
-        .list-title{font-size:13px;font-weight:600;line-height:1.55;word-break:break-word}
+        .mini-icon{
+            width:40px;
+            height:40px;
+            border-radius:12px;
+            display:grid;
+            place-items:center;
+            background:#172033;
+            color:#93c5fd;
+            flex:none;
+            border:1px solid var(--line);
+        }
+        .list-title{font-size:13.5px;font-weight:600;line-height:1.5;word-break:break-word}
+        .list-sub{font-size:11px;color:var(--muted);margin-top:2px}
         .action{
-            flex:none;padding:9px 12px;border-radius:12px;border:1px solid rgba(52,211,153,.2);
-            background:rgba(52,211,153,.09);color:#6ee7b7;font-size:11px;font-weight:700;display:flex;align-items:center;gap:7px;white-space:nowrap
+            flex:none;
+            padding:9px 12px;
+            border-radius:12px;
+            border:1px solid rgba(52,211,153,.24);
+            background:rgba(52,211,153,.11);
+            color:#6ee7b7;
+            font-size:11px;
+            font-weight:700;
+            display:flex;
+            align-items:center;
+            gap:7px;
+            white-space:nowrap;
+            transition:.2s;
         }
         .list-card:hover .action{background:#10b981;color:#04130d;border-color:#10b981}
-        .empty{padding:45px 20px;text-align:center;border:1px dashed #334155;border-radius:22px;color:#64748b}
-        footer{text-align:center;color:#475569;font-size:11px;padding:20px;border-top:1px solid var(--line)}
-        .hidden{display:none!important}
-        @media(max-width:700px){
-            .page{padding:20px 13px 35px}.top-inner{padding:11px 13px;min-height:64px}
-            .brand-title{font-size:14px}.brand-sub{display:none}.brand-icon{width:36px;height:36px;border-radius:12px}
-            .hero{padding:20px;border-radius:23px}.hero h2{font-size:22px}.grid{grid-template-columns:1fr;gap:10px}
-            .card{padding:14px;border-radius:18px}.subject-icon{width:48px;height:48px}
-            .action{padding:8px 9px}.list-card{padding:13px;border-radius:17px}
+
+        .empty{
+            padding:45px 20px;
+            text-align:center;
+            border:1px dashed #334155;
+            border-radius:22px;
+            color:#94a3b8;
+            background:rgba(15,23,42,.5);
         }
-        @media(max-width:430px){.list-title{font-size:12px}.action{font-size:10px}.hero p{font-size:12px}}
+        footer{
+            text-align:center;
+            color:#64748b;
+            font-size:11.5px;
+            padding:22px 16px;
+            border-top:1px solid var(--line);
+            background:rgba(7,11,22,.5);
+        }
+        .hidden{display:none!important}
+
+        @media(max-width:700px){
+            .page{padding:20px 13px 38px}
+            .top-inner{padding:11px 13px;min-height:64px}
+            .brand-title{font-size:14px}
+            .brand-sub{display:none}
+            .brand-icon{width:36px;height:36px;border-radius:12px}
+            .hero{padding:19px;border-radius:23px}
+            .hero h2{font-size:21px}
+            .grid{grid-template-columns:1fr;gap:10px}
+            .card{padding:14px;border-radius:18px}
+            .subject-icon{width:50px;height:50px}
+            .action{padding:8px 10px}
+            .list-card{padding:13px;border-radius:17px;gap:10px}
+        }
+        @media(max-width:430px){
+            .list-title{font-size:12.5px}
+            .action{font-size:10.5px;padding:7px 9px}
+            .hero p{font-size:12px}
+        }
     </style>
 </head>
 
@@ -157,9 +514,10 @@
     <section id="statsBanner" class="hero">
         <div class="hero-row">
             <div>
-                <div class="eyebrow">Target DSC 2026</div>
+                <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> Target DSC 2026</div>
                 <h2>Study Smart. Stay Consistent.</h2>
                 <p>All your subjects, classes and lessons in one clean study portal.</p>
+                <div id="heroStats" class="hero-pills"></div>
             </div>
             <div class="fire"><i class="fa-solid fa-fire-flame-curved"></i></div>
         </div>
@@ -168,7 +526,7 @@
     <div id="searchContainer" class="search-wrap">
         <i class="fa-solid fa-magnifying-glass search-icon"></i>
         <input id="searchInput" class="search" type="search" autocomplete="off"
-               placeholder="Search subjects or topics..." oninput="filterSubjects()">
+               placeholder="Search subjects, classes, sections or lessons..." oninput="filterSubjects()">
         <button id="clearSearch" class="clear-search" onclick="clearSearch()" aria-label="Clear search">
             <i class="fa-solid fa-xmark"></i>
         </button>
@@ -177,9 +535,10 @@
     <div id="appContainer"></div>
 </main>
 
-<footer>&copy; 2026 AP DSC Master Portal • Built for Excellence</footer>
+<footer>&copy; 2026 AP DSC Master Portal • Built for Excellence	• Raja Talluri</footer>
 
 <script>
+    const subjectAccents = ['#ff8a00', '#a78bfa', '#34d399', '#60a5fa', '#f472b6', '#fbbf24', '#38bdf8'];
 
     const dscData = [
         {
@@ -203,8 +562,6 @@
 								{ title: "5.1.విద్య – ఆర్థికశాస్త్రం (Economics of Education)", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PIE/PIE9.html" },
 								{ title: "6.1.జనాభా విద్య & కుటుంబ జీవన విద్య", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PIE/PIE10.html" },
 								{ title: "7.1.కౌమార విద్య & లైంగిక విద్య (Adolescent Education)", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PIE/PIE11.html" }
-								
-								
                             ]
                         }
                     ]
@@ -231,9 +588,6 @@
 								{ title: "1.8 నైతిక వికాసము - కోల్బర్గ్ నైతిక వికాస సిద్ధాంతము", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.8.html" },
 								{ title: "1.9 సంజ్ఞానాత్మక వికాసం - పియాజే సిద్ధాంతం & ఉద్వేగ వికాసము", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.9.html" },
 								{ title: "1.10 వికాస కృత్యములు - ఆపదలు", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.10.html" }
-								
-
-				
                             ]
                         }
                     ]
@@ -254,9 +608,6 @@
 								{ title: "1.8 నైతిక వికాసము - కోల్బర్గ్ నైతిక వికాస సిద్ధాంతము", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.8.html" },
 								{ title: "1.9 సంజ్ఞానాత్మక వికాసం - పియాజే సిద్ధాంతం & ఉద్వేగ వికాసము", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.9.html" },
 								{ title: "1.10 వికాస కృత్యములు - ఆపదలు", githubLink: "https://rajatalluri91.github.io/AP-DSC-2026/PSYCHOLOGY/CHILD%20DEVELOPMENT/Psy%201.10.html" }
-								
-
-				
                             ]
                         }
                     ]
@@ -321,7 +672,6 @@
 								{ title: "8.CURRICULAM AND TEXT BOOKS", githubLink: "https://rajatalluri91.github.io/ENGLISH/ENGLISH%20METHODOLOGY/ENG%20Method%208.html?utm_source=chatgpt.com"},
 								{ title: "9.EVALUATION", githubLink: "https://rajatalluri91.github.io/ENGLISH/ENGLISH%20METHODOLOGY/ENG%20Method%209.html?utm_source=chatgpt.com"}
                             ]
-                            
                         }
                     ]
                 }
@@ -407,13 +757,11 @@
                                 { title: "కాంతి", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%2011.html" },
                                 { title: "అడవులు: మన జీవనాధారం", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%2012.html" },
                                 { title: "మురుగు నీటి కథ", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%2013.html" }
-                                
-                                
                                 ]
                         }
                     ]
                 },
-                                    {
+                {
                     className: "Class 8",
                     sections: [
                         {
@@ -426,7 +774,6 @@
                                 { title: "భౌతిక మరియు రసాయన మార్పులు", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%205.html" },
                                 { title: "జీవులలో శ్వాసక్రియ", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%206.html" },
                                 { title: "మొక్కలు మరియు జంతువులలో రవాణా", githubLink: "https://rajatalluri91.github.io/7th-Class-Science/7th%20Science%207.html" }
-                                
                                 ]
                         }
                     ]
@@ -620,6 +967,50 @@ function esc(value){
     return String(value).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
 }
 
+function isLinkReady(link){
+    return Boolean(link && link.trim() && link.trim() !== '#');
+}
+
+function getSubjectStats(sub){
+    let totalLessons = 0;
+    let readyLessons = 0;
+    sub.classes.forEach(cls=>{
+        cls.sections.forEach(sec=>{
+            sec.lessons.forEach(les=>{
+                totalLessons++;
+                if(isLinkReady(les.githubLink)) readyLessons++;
+            });
+        });
+    });
+    return {
+        classesCount: sub.classes.length,
+        totalLessons,
+        readyLessons
+    };
+}
+
+function getPortalTotals(){
+    let totalLessons = 0;
+    let readyLessons = 0;
+    dscData.forEach(sub=>{
+        const s = getSubjectStats(sub);
+        totalLessons += s.totalLessons;
+        readyLessons += s.readyLessons;
+    });
+    return { subjectsCount: dscData.length, totalLessons, readyLessons };
+}
+
+function renderHeroStats(){
+    const el = document.getElementById('heroStats');
+    if(!el) return;
+    const t = getPortalTotals();
+    el.innerHTML = `
+        <span class="stat-pill"><i class="fa-solid fa-layer-group"></i> ${t.subjectsCount} Subjects</span>
+        <span class="stat-pill"><i class="fa-solid fa-circle-check"></i> ${t.readyLessons} Notes Ready</span>
+        <span class="stat-pill"><i class="fa-solid fa-book-open"></i> ${t.totalLessons} Total Topics</span>
+    `;
+}
+
 function setChrome(){
     const isHome=currentView==='subjects';
     document.getElementById('backButton').classList.toggle('hidden',isHome);
@@ -627,21 +1018,77 @@ function setChrome(){
     document.getElementById('statsBanner').classList.toggle('hidden',!isHome);
 }
 
+function jumpToHome(){
+    currentView='subjects';
+    selectedSubjectIndex=null;
+    selectedClassIndex=null;
+    selectedSectionIndex=null;
+    history.pushState({view:'subjects'},'');
+    renderApp();
+}
+
+function jumpToSubject(){
+    if(selectedSubjectIndex===null) return;
+    currentView='classes';
+    selectedClassIndex=null;
+    selectedSectionIndex=null;
+    history.pushState({view:'classes',sub:selectedSubjectIndex},'');
+    renderApp();
+}
+
+function jumpToClass(){
+    if(selectedSubjectIndex===null || selectedClassIndex===null) return;
+    currentView='sections';
+    selectedSectionIndex=null;
+    history.pushState({view:'sections',sub:selectedSubjectIndex,cls:selectedClassIndex},'');
+    renderApp();
+}
+
+function renderTrail(){
+    const sub = selectedSubjectIndex !== null ? dscData[selectedSubjectIndex] : null;
+    const cls = (sub && selectedClassIndex !== null) ? sub.classes[selectedClassIndex] : null;
+    const sec = (cls && selectedSectionIndex !== null) ? cls.sections[selectedSectionIndex] : null;
+
+    let parts = [`<button class="trail-link" onclick="jumpToHome()"><i class="fa-solid fa-house"></i> Subjects</button>`];
+    if(currentView === 'classes' && sub){
+        parts.push(`<span>/</span><span class="trail-current">${esc(sub.subjectName)}</span>`);
+    } else if(currentView === 'sections' && sub && cls){
+        parts.push(`<span>/</span><button class="trail-link" onclick="jumpToSubject()">${esc(sub.subjectName)}</button>`);
+        parts.push(`<span>/</span><span class="trail-current">${esc(cls.className)}</span>`);
+    } else if(currentView === 'lessons' && sub && cls && sec){
+        parts.push(`<span>/</span><button class="trail-link" onclick="jumpToSubject()">${esc(sub.subjectName)}</button>`);
+        parts.push(`<span>/</span><button class="trail-link" onclick="jumpToClass()">${esc(cls.className)}</button>`);
+        parts.push(`<span>/</span><span class="trail-current">${esc(sec.sectionName)}</span>`);
+    }
+    return `<div class="trail">${parts.join('')}</div>`;
+}
+
 function renderApp(filteredData=dscData){
     const c=document.getElementById('appContainer');
     c.innerHTML='';
     setChrome();
+    renderHeroStats();
 
     if(currentView==='subjects'){
         const q=document.getElementById('searchInput').value.trim();
-        let html=`<div class="section-head"><h3>Explore Subjects</h3><span class="count">${filteredData.length} subject${filteredData.length===1?'':'s'}</span></div><div class="grid">`;
-        if(!filteredData.length) html+=`<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-magnifying-glass" style="font-size:25px;margin-bottom:10px"></i><div>No subjects found for “${esc(q)}”</div></div>`;
+        let html=`<div class="section-head"><h3><i class="fa-solid fa-book"></i> Explore Subjects</h3><span class="count">${filteredData.length} subject${filteredData.length===1?'':'s'}</span></div><div class="grid">`;
+        if(!filteredData.length){
+            html+=`<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-magnifying-glass" style="font-size:25px;margin-bottom:10px;display:block"></i><div>No subjects or lessons found for “${esc(q)}”</div></div>`;
+        }
         filteredData.forEach(sub=>{
             const originalIndex=dscData.findIndex(s=>s.subjectName===sub.subjectName);
-            html+=`<button class="card" onclick="openSubject(${originalIndex})">
+            const accent = subjectAccents[originalIndex % subjectAccents.length];
+            const stats = getSubjectStats(sub);
+            html+=`<button class="card" style="--accent:${accent}" onclick="openSubject(${originalIndex})">
                 <div class="card-main">
-                    <img class="subject-icon" src="${sub.icon}" alt="" loading="lazy">
-                    <div class="card-title">${esc(sub.subjectName)}</div>
+                    <img class="subject-icon" src="${sub.icon}" alt="${esc(sub.subjectName)}" loading="lazy">
+                    <div>
+                        <div class="card-title">${esc(sub.subjectName)}</div>
+                        <div class="card-meta">
+                            <span class="badge">${stats.classesCount} ${stats.classesCount===1?'Class/Part':'Classes/Parts'}</span>
+                            <span class="badge ready">${stats.readyLessons}/${stats.totalLessons} Notes</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
             </button>`;
@@ -651,22 +1098,48 @@ function renderApp(filteredData=dscData){
 
     const sub=dscData[selectedSubjectIndex];
     if(currentView==='classes'){
-        c.innerHTML=`${crumb(`<i class="fa-solid fa-layer-group"></i>`,sub.subjectName,'Select your class')}<div class="list">
-            ${sub.classes.map((cls,i)=>`<button class="list-card" onclick="openClass(${i})"><div class="list-left"><div class="mini-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="list-title">${esc(cls.className)}</div></div><div class="arrow"><i class="fa-solid fa-chevron-right"></i></div></button>`).join('')}
+        c.innerHTML=`${renderTrail()}${crumb(`<i class="fa-solid fa-layer-group"></i>`,sub.subjectName,'Select your class or part')}<div class="list">
+            ${sub.classes.map((cls,i)=>{
+                const secCount = cls.sections.length;
+                const lesCount = cls.sections.reduce((acc,s)=>acc+s.lessons.length,0);
+                return `<button class="list-card" onclick="openClass(${i})">
+                    <div class="list-left">
+                        <div class="mini-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div>
+                            <div class="list-title">${esc(cls.className)}</div>
+                            <div class="list-sub">${secCount} ${secCount===1?'Section':'Sections'} • ${lesCount} Topics</div>
+                        </div>
+                    </div>
+                    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                </button>`;
+            }).join('')}
         </div>`; return;
     }
 
     const cls=sub.classes[selectedClassIndex];
     if(currentView==='sections'){
-        c.innerHTML=`${crumb(`<i class="fa-solid fa-folder-open"></i>`,cls.className,'Select a section')}<div class="list">
-            ${cls.sections.map((sec,i)=>`<button class="list-card" onclick="openSection(${i})"><div class="list-left"><div class="mini-icon"><i class="fa-solid fa-book-bookmark"></i></div><div class="list-title">${esc(sec.sectionName)}</div></div><div class="arrow"><i class="fa-solid fa-chevron-right"></i></div></button>`).join('')}
+        c.innerHTML=`${renderTrail()}${crumb(`<i class="fa-solid fa-folder-open"></i>`,cls.className,'Select a section')}<div class="list">
+            ${cls.sections.map((sec,i)=>{
+                const readyCount = sec.lessons.filter(l=>isLinkReady(l.githubLink)).length;
+                return `<button class="list-card" onclick="openSection(${i})">
+                    <div class="list-left">
+                        <div class="mini-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div>
+                            <div class="list-title">${esc(sec.sectionName)}</div>
+                            <div class="list-sub">${sec.lessons.length} Lessons • ${readyCount} Ready</div>
+                        </div>
+                    </div>
+                    <div class="arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                </button>`;
+            }).join('')}
         </div>`; return;
     }
 
     const sec=cls.sections[selectedSectionIndex];
-    c.innerHTML=`${crumb(`<i class="fa-solid fa-book-open"></i>`,sec.sectionName,'Lessons & study notes')}<div class="list">
+    c.innerHTML=`${renderTrail()}${crumb(`<i class="fa-solid fa-book-open"></i>`,sec.sectionName,'Lessons & study notes')}<div class="list">
         ${sec.lessons.map(les=>{
-            const disabled=!les.githubLink || les.githubLink==='#';
+            const ready = isLinkReady(les.githubLink);
+            const disabled = !ready;
             return `<a class="list-card" href="${disabled?'javascript:void(0)':les.githubLink}" ${disabled?'aria-disabled="true" onclick="return false"':''}>
                 <div class="list-left"><div class="mini-icon"><i class="fa-solid fa-file-lines"></i></div><div class="list-title">${esc(les.title)}</div></div>
                 <span class="action" style="${disabled?'color:#94a3b8;background:rgba(148,163,184,.07);border-color:rgba(148,163,184,.12)':''}">
