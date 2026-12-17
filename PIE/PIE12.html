@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUCCESS స్కూల్స్, మోడల్ స్కూల్స్, NPEGEL, KGBV - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #1d4ed8, #0284c7);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-blue);
+        }
+
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SUCCESS స్కూల్స్, మోడల్ స్కూల్స్, NPEGEL, KGBV & RTI</h1>
+    <p>ప్రత్యేక విద్యా పథకాలు, బాలికల విద్యా కార్యక్రమాలు</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#success">1. SUCCESS స్కూల్స్ (2008)</a>
+            <a href="#model-schools">2. ఆదర్శ పాఠశాలలు / మోడల్ స్కూల్స్</a>
+            <a href="#npegel">3. NPEGEL (ఎలిమెంటరీ స్థాయి బాలికల విద్యా కార్యక్రమం)</a>
+            <a href="#kgbv">4. KGBV (కస్తూరిబా గాంధీ బాలికా విద్యాలయాలు)</a>
+            <a href="#rti">5. సమాచార హక్కు చట్టం – 2005 (RTI)</a>
+        </div>
+    </div>
+
+    <!-- 1. SUCCESS SCHOOLS -->
+    <div class="card" id="success">
+        <h2>1. SUCCESS స్కూల్స్ (2008)</h2>
+        <ul>
+            <li><strong>SUCCESS పూర్తి రూపం:</strong> <em>Strengthening and Universalisation of Quality Access to Secondary School</em> (మరియు <em>Scheme for Universal Access and Improvement of Quality Education at Elementary Level</em>).</li>
+            <li><strong>నేపథ్యం & ఉద్దేశం:</strong> మారుతున్న సాంకేతిక శాస్త్రం, విజ్ఞాన శాస్త్రం, ప్రపంచీకరణ (Globalization), సరళీకరణ దృష్ట్యా ఉద్యోగాలలో ఆంగ్లభాష ప్రాధాన్యత పెరగడం వల్ల గ్రామీణ ప్రాంతాల పేద విద్యార్థులు కూడా ఆంగ్ల భాష నేర్చుకోవాలనే ఉద్దేశంతో సక్సెస్ స్కూల్స్ ను ప్రారంభించారు.</li>
+            <li><strong>ప్రారంభ తేదీ:</strong> సక్సెస్ స్కూల్స్ పథకాన్ని <strong>2008 సంవత్సరం జూన్ 10న</strong> ప్రారంభించారు.</li>
+            <li><strong>విస్తరణ:</strong> 2008–2009 విద్యా సంవత్సరంలో 6వ తరగతి నుండి ఆంగ్ల మాధ్యమంలో <strong>6,500 పాఠశాలల్లో</strong> SUCCESS స్కూల్స్ ను అభివృద్ధి చేశారు.</li>
+            <li><strong>నిర్వహణ విధానం:</strong> 6 నుండి 10 తరగతుల వరకు సాధారణ పాఠశాలల్లోనే <strong>అదనపు సెక్షన్ (Additional Section)</strong> రూపంలో ప్రవేశపెట్టి ప్రత్యేకంగా బోధన చేశారు.</li>
+            <li><strong>బోధనాంశాలు:</strong> ప్రారంభంలో <strong>CBSE సిలబస్</strong> తో పాఠ్యాంశాలను ప్రవేశపెట్టారు. వీటిలో ఎక్కువగా <strong>ఆంగ్లము, గణితము, సైన్స్</strong> సబ్జెక్టులకు ప్రాధాన్యత ఇచ్చారు.</li>
+            <li><strong>బోధనా పద్ధతులు:</strong> కంప్యూటర్ ఆధారిత బోధన, బోధనోపకరణాల ద్వారా బోధన మరియు విద్యార్థులను ఇంగ్లీషులో మాట్లాడించడం (Spoken English) వంటి అంశాలపై దృష్టి పెట్టారు.</li>
+            <li><strong>సిలబస్ మార్పు:</strong> ఆంగ్లము మరియు CBSE సిలబస్ కష్టంగా ఉండి మంచి ఫలితాలు రాకపోవడంతో <strong>2010–2011 విద్యా సంవత్సరం నుండి స్టేట్ సిలబస్ (State Syllabus)</strong> ను ఇంగ్లీష్ మీడియంలో అమలు చేస్తున్నారు.</li>
+        </ul>
+    </div>
+
+    <!-- 2. ఆదర్శ పాఠశాలలు లేదా మోడల్ స్కూల్స్ -->
+    <div class="card green" id="model-schools">
+        <h2>2. ఆదర్శ పాఠశాలలు లేదా మోడల్ స్కూల్స్ (Model Schools)</h2>
+        <ul>
+            <li>జాతీయాభివృద్ధిలో విజ్ఞాన శాస్త్రం, సాంకేతికత, నూతన ఆవిష్కరణలను పాఠశాల స్థాయి నుండి ప్రోత్సహించే ఉద్దేశంతో మరియు విద్యార్థులలో అన్వేషణా దృక్పథాన్ని పెంచడానికి వీటిని ప్రారంభించారు.</li>
+            <li><strong>NCF-2005</strong>, <strong>యశ్ పాల్ కమిటీ (భార రహిత విద్యా నివేదిక)</strong> మొదలైన అంశాలను దృష్టిలో పెట్టుకుని మానవ వనరుల అభివృద్ధి శాఖ (MHRD), సర్వ శిక్షా అభియాన్ / RMSA ఆధ్వర్యంలో ప్రారంభించారు.</li>
+            <li>జాతీయ స్థాయిలో నిర్వహించబడుతున్న <strong>కేంద్రీయ విద్యాలయాల (KVs)</strong> మాదిరిగా గ్రామీణ ప్రాంతాల ప్రతిభావంతులైన విద్యార్థులకు ఆంగ్ల మాధ్యమంలో గుణాత్మక విద్యను అందించడం వీటి ప్రధాన ఉద్దేశం.</li>
+            <li><strong>2009–2010</strong> విద్యా సంవత్సరం నుండి మన రాష్ట్రంలో / దేశవ్యాప్తంగా అమలు చేస్తున్నారు.</li>
+            <li><strong>ఆదర్శ పాఠశాలలు 2 రకాలుగా అమలుపరిచారు:</strong>
+                <br>1. <strong>విద్యా విషయంగా వెనకబడిన గ్రామీణ బ్లాకులు (EBBs):</strong> 2009–10 విద్యా సంవత్సరంలో ప్రభుత్వమే ఈ పాఠశాలలను ఏర్పాటు చేసింది.
+                <br>2. <strong>విద్యా విషయంగా వెనకబడని గ్రామీణ బ్లాకులు:</strong> ప్రైవేటు, పబ్లిక్ భాగస్వామ్యంతో (PPP Mode) 2012–13 విద్యా సంవత్సరంలో స్థాపన ప్రారంభించారు.
+            </li>
+            <li>దేశవ్యాప్తంగా దాదాపు <strong>6,000 పాఠశాలల</strong> వరకు స్థాపించబడ్డాయి.</li>
+            <li><strong>ఆంధ్రప్రదేశ్ లో ప్రారంభం:</strong> <strong>2013 జూన్ 22న</strong> అప్పటి ముఖ్యమంత్రి <strong>కిరణ్ కుమార్ రెడ్డి</strong> గారు <strong>విశాఖపట్నం జిల్లా, కాసింకోట మండలం, తెగడ</strong> గ్రామంలో ఆదర్శ పాఠశాలలను మొదటిగా ప్రారంభించారు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ఆదర్శ పాఠశాలల లక్ష్యాలు & ముఖ్యాంశాలు:</h3>
+            <ul>
+                <li>మండల స్థాయిలో కేంద్రీయ పాఠశాలల మాదిరిగా <strong>సెంటర్ ఫర్ ఎక్సలెన్సు (Center for Excellence)</strong> గా స్థాపించాలి.</li>
+                <li>అధునాతన విద్య, విభిన్న పాఠ్యప్రణాళికలు, చక్కటి మౌలిక వసతులు, సమాచార నైపుణ్యాలు పెంపొందించాలి.</li>
+                <li><strong>ICT</strong> ని వినియోగించాలి మరియు <strong>CCE (నిరంతర సమగ్ర మూల్యాంకనం)</strong> పద్ధతిలో విద్యను అందించాలి.</li>
+                <li>ఈ పాఠశాలలు <strong>6 నుండి 12వ తరగతి వరకు</strong> ఇంగ్లీష్ మీడియంలో విద్యను అందిస్తున్నాయి.</li>
+                <li><strong>హాస్టల్ సౌకర్యం:</strong> బాలికలకు మాత్రం ప్రతి పాఠశాలలో <strong>100 మందికి</strong> (9 నుండి 10 తరగతుల వారికి మాత్రమే) హాస్టల్ సౌకర్యం కల్పిస్తారు.</li>
+                <li>ఆంధ్రప్రదేశ్ రాష్ట్రంలో <strong>164 ఆదర్శ పాఠశాలలు</strong> ఉన్నాయి. వీటిలో 10వ తరగతి వరకు మాత్రమే మధ్యాహ్న భోజన పథకం అందిస్తున్నారు.</li>
+                <li>మొదట్లో <strong>రాష్ట్రీయ మాధ్యమిక శిక్షా అభియాన్ (RMSA)</strong> నిధులతో ప్రారంభమైన ఈ పథకం, <strong>2016 సంవత్సరం నుండి</strong> రాష్ట్ర ప్రభుత్వం నిధులతోనే నడుస్తున్నాయి.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. NPEGEL -->
+    <div class="card purple" id="npegel">
+        <h2>3. NPEGEL (ఎలిమెంటరీ స్థాయి బాలికల జాతీయ విద్యా కార్యక్రమం)</h2>
+        <ul>
+            <li><strong>పూర్తి రూపం:</strong> <em>National Programme for Education of Girls at Elementary Level</em>.</li>
+            <li><strong>ప్రారంభం:</strong> <strong>2003 జూలై</strong> నెలలో దేశవ్యాప్తంగా అమలు జరిపారు. దీనిని <strong>SSA (సర్వ శిక్షా అభియాన్)</strong> లో భాగంగా అమలు చేశారు.</li>
+            <li><strong>లక్ష్యిత వర్గం:</strong> <strong>1 నుండి 8 తరగతుల</strong> విద్యార్థులకు (<strong>6 నుండి 14 సంవత్సరాల</strong> బాలికలను ఉద్దేశించి) ప్రారంభించారు.</li>
+            <li><strong>అమలు ప్రాంతాలు:</strong> స్త్రీల అక్షరాస్యత శాతం జాతీయ అక్షరాస్యత శాతం కన్నా తక్కువ ఉన్న ప్రాంతాలలో మరియు జాతీయ సగటు కన్నా జెండర్ వ్యత్యాసం ఎక్కువగా ఉన్న ప్రాంతాలలో చేపట్టారు. దేశవ్యాప్తంగా <strong>24 రాష్ట్రాలలో 3,272 వెనుకబడిన మండలాలలో</strong> అమలు జరిపారు.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>NPEGEL ఉద్దేశాలు & నిర్వహణ నిర్మాణం:</h3>
+            <ul>
+                <li>బాలికలకు పాఠశాలలు అందుబాటులోకి తెచ్చి బాలబాలికల మధ్య లింగ వివక్షతను తొలగించడం, ప్రచార & మోటివేషన్ కార్యక్రమాలు నిర్వహించడం, ఉపాధ్యాయులకు శిక్షణ ఇవ్వడం.</li>
+                <li>బాలికలను పాఠశాలలకు ఆకర్షించడానికి వృత్తి విద్యా నైపుణ్యాలు (కుట్లు, అల్లికలు, ఫ్యాషన్ టెక్నాలజీ) నేర్పించడం.</li>
+                <li><strong>కోఆర్డినేటర్లు:</strong> రాష్ట్ర, జిల్లా, మండల స్థాయిలో <strong>జెండర్ కోఆర్డినేటర్లు</strong> ఉంటారు. జిల్లా స్థాయిలో పర్యవేక్షణకు, శిక్షణలకు <strong>గర్ల్స్ చైల్డ్ డెవలప్మెంట్ ఆఫీసర్ (GCDO)</strong> ఉంటారు.</li>
+                <li><strong>క్లస్టర్ వ్యవస్థ:</strong> మహిళా అక్షరాస్యత తక్కువగా ఉండి బడి బయట పిల్లలు ఎక్కువగా ఉండే ప్రాంతాలను <strong>క్లస్టర్లు</strong> అంటారు. ప్రతి క్లస్టర్ లో <strong>8 నుంచి 10 పాఠశాలలు</strong> ఉంటాయి. వీటిని పర్యవేక్షించడానికి <strong>క్లస్టర్ కోఆర్డినేటర్</strong> ఉంటారు.</li>
+                <li><strong>ECCE కేంద్రాలు:</strong> ఆడపిల్లలను చిన్నపిల్లల సంరక్షణ బాధ్యతల నుంచి తప్పించేందుకు ప్రతి క్లస్టర్ లో <strong>3 నుండి 5 సంవత్సరాల</strong> వయసు గల చిన్నారుల కోసం పూర్వ ప్రాథమిక కేంద్రాలు / చిన్నారుల వికాస కేంద్రాలు ఏర్పాటు చేయాలి.</li>
+                <li>ఈ పథకంలో భాగంగా పాఠశాలలకు అదనపు తరగతి గదులు, బోధనోపకరణాలు, కంప్యూటర్లు, క్రీడా సామాగ్రి, పుస్తకాలు మరియు వృత్తి శిక్షణ అందిస్తారు.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. KGBV -->
+    <div class="card rose" id="kgbv">
+        <h2>4. KGBV (కస్తూరిబా గాంధీ బాలికా విద్యాలయాలు)</h2>
+        <ul>
+            <li><strong>ఉద్దేశం:</strong> ప్రాథమిక స్థాయిలో బడి మానివేసిన బాలికల కొరకు, ఇప్పటివరకు బడిలో చేరని <strong>SC, ST, OBC, ఇతర మైనారిటీ</strong> తెగలకు చెందిన బాలికలకు గుణాత్మక విద్యను అందించే <strong>ఆవాస పాఠశాలలు (Residential Schools)</strong>.</li>
+            <li><strong>ప్రారంభం:</strong> జాతీయ స్థాయిలో కేంద్ర ప్రభుత్వం <strong>2004 ఆగస్టులో</strong> ప్రారంభించింది. <strong>ఆంధ్రప్రదేశ్ రాష్ట్రంలో 2005 ఆగస్టు 14న</strong> ప్రారంభించబడ్డాయి.</li>
+            <li><strong>ఏర్పాటు ప్రమాణాలు:</strong> మహిళా అక్షరాస్యత శాతం జాతీయ అక్షరాస్యత శాతం కన్నా తక్కువగా ఉన్న ప్రాంతాలలో, ఎక్కువ శాతం ఆడపిల్లలు పాఠశాల బయట ఉన్న ప్రాంతాలలో, గిరిజన జనాభా ఎక్కువగా ఉన్న ప్రాంతాలలో మండలానికి ఒకటి చొప్పున ఏర్పాటు చేస్తారు.</li>
+            <li><strong>అర్హులు:</strong> 6, 7, 8 తరగతులలో చదువుతూ 6 నెలలు లేదా అంతకన్నా ఎక్కువ రోజులు బడి మానివేసిన బాలికలు, ఇంతవరకు బడిలో చేరనివారు, సింగిల్ పేరెంట్ గల పిల్లలు, అనాథలు, వలస (Migrated) పిల్లలు అర్హులు. వీరి వయస్సు కనీసం <strong>10 సంవత్సరాలు</strong> నిండి ఉండాలి.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>KGBV ముఖ్య విశేషాలు & నిర్వహణ:</h3>
+            <ul>
+                <li><strong>నిర్వహణ మార్పు:</strong> మొదటి రెండు సంవత్సరాలు SSA, NPEGEL, మహిళా సమఖ్యా సహాయంతో నడిచాయి. <strong>2007 ఏప్రిల్ 1</strong> నుంచి పూర్తిగా <strong>సర్వ శిక్షా అభియాన్ (SSA)</strong> ఈ పథకాన్ని అమలు చేస్తోంది.</li>
+                <li><strong>12వ తరగతి వరకు విస్తరణ:</strong> 2018 లో CBSE నియమించిన <em>"స్టేట్ ఆఫ్ గర్ల్ చైల్డ్ ఎడ్యుకేషన్ ఇన్ ఇండియా"</em> కమిటీ KGBV పాఠశాలల్లో ఇంటర్మీడియట్ ప్రవేశపెట్టాలని సిఫార్సు చేసింది. దీని ప్రకారం <strong>2018 మార్చి 18 నుండి 12వ తరగతి వరకు</strong> అమలు చేస్తున్నారు.</li>
+                <li><strong>ప్రవేశం & బ్రిడ్జి కోర్సులు:</strong> 6 నుండి 12వ తరగతి వరకు ఉచిత వసతితో కూడిన విద్య ఉంటుంది (ప్రవేశం 6, 7, 8 తరగతులలో ఉంటుంది). డ్రాపౌట్ పిల్లలను రెసిడెన్షియల్ బ్రిడ్జి కోర్సుల ద్వారా చేర్చుకుని <strong>3 నెలల శిక్షణ</strong> ఇచ్చి వయసుకు తగ్గ తరగతిలో చేర్చుకుంటారు.</li>
+                <li><strong>ఆర్థిక సాయం & సిబ్బంది:</strong> ఒక్కో బాలికపై నెలకు ప్రభుత్వం <strong>₹1,050</strong> ఖర్చు చేస్తుంది; అంతేకాక ప్రతి నెలా <strong>₹100 పాకెట్ మనీ</strong> కింద ఇస్తారు. ఇక్కడ అందరూ <strong>మహిళా ఉపాధ్యాయులే</strong> ఉండి, వీరితో పాటు ఆర్ట్, క్రాఫ్ట్, వ్యాయామ, కంప్యూటర్ టీచర్లు ఉంటారు.</li>
+            </ul>
+        </div>
+    </div>
+
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

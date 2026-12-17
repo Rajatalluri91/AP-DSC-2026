@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>సమాచార హక్కు చట్టం – 2005 (RTI Act) - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #b45309, #d97706);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #92400e);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #d97706;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.92rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-orange);
+            color: #fff;
+            border-color: var(--accent-orange);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-orange);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-teal);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.14);
+            color: var(--accent-orange);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-orange);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>సమాచార హక్కు చట్టం – 2005 (Right to Information Act)</h1>
+    <p>చరిత్ర, ముఖ్య తేదీలు, దరఖాస్తు విధానం, అప్పీళ్లు, కేంద్ర-రాష్ట్ర సమాచార కమిషన్లు, సెక్షన్లు & 2019 సవరణ</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#rti-history">1. చారిత్రక నేపథ్యం & ముఖ్య తేదీలు</a>
+            <a href="#info-process">2. సమాచారం పొందే విధానం, కాలపరిమితి & రుసుము</a>
+            <a href="#exemptions-appeals">3. మినహాయింపులు, అప్పీళ్లు & జరిమానాలు</a>
+            <a href="#cic-sic">4. కేంద్ర & రాష్ట్ర సమాచార కమిషన్లు (CIC & SIC)</a>
+            <a href="#chapters-sections">5. 6 అధ్యాయాలు, 31 సెక్షన్లు & 2 షెడ్యూల్స్</a>
+            <a href="#amendment-2019">6. సమాచార హక్కు సవరణ బిల్లు – 2019</a>
+            <a href="#whistleblowers-rte">7. విజిల్ బ్లోయర్స్ చట్టం (2014) </a>
+        </div>
+    </div>
+
+    <!-- 1. చారిత్రక నేపథ్యం & ముఖ్య తేదీలు -->
+    <div class="card" id="rti-history">
+        <h2>1. సమాచార హక్కు చట్టం – 2005 (చారిత్రక నేపథ్యం & ముఖ్య తేదీలు)</h2>
+        <ul>
+            <li>భారత రాజ్యాంగంలోని <strong>ఆర్టికల్ 19(1)(a)</strong> ప్రకరణ ప్రకారం భావ వ్యక్తీకరణ స్వేచ్ఛ హక్కులో భాగంగా ప్రజలకు సమాచారం పొందే హక్కు ఉంది.</li>
+            <li><strong>ప్రపంచ చరిత్ర:</strong> సమాచార హక్కు చట్టాన్ని ప్రపంచంలో మొదటిసారిగా <strong>1776 సంవత్సరంలో</strong> రూపొందించిన దేశం <strong>స్వీడన్ (Sweden)</strong>. ఆ తర్వాత <strong>ఫిన్లాండ్ (1951)</strong>, <strong>డెన్మార్క్ మరియు నార్వే (1970)</strong> సమాచార హక్కును చట్టబద్ధం చేశాయి.</li>
+            <li>సమాచార హక్కు చట్టాన్ని తీసుకువచ్చిన దేశాలలో భారతదేశం <strong>57వ స్థానంలో</strong> నిలిచింది.</li>
+            <li><strong>భారతదేశంలో పరిణామక్రమం:</strong>
+                <br>• <strong>1923:</strong> నాటి బ్రిటిష్ ప్రభుత్వం <strong>అధికార రహస్యాల చట్టాన్ని (Official Secrets Act)</strong> చేసింది.
+                <br>• <strong>2002:</strong> ఈ చట్టం స్థానంలో NDA ప్రభుత్వం <strong>సమాచార స్వాతంత్ర్య చట్టాన్ని (Freedom of Information Act)</strong> రూపొందించింది. దీని లోపాలను సవరించి UPA ప్రభుత్వం <strong>సమాచార హక్కు చట్టం – 2005</strong> ను రూపొందించింది.
+            </li>
+            <li><strong>1976 రాజ్ నారాయణ్ VS ఇందిరాగాంధీ కేసు:</strong> సుప్రీంకోర్టు భారతదేశం ప్రజాస్వామ్య దేశమని, ప్రజలు సార్వభౌములని, వారికి సేవలందించే ప్రభుత్వాలు, ప్రజాప్రతినిధుల పనితీరుకు సంబంధించి సమాచారాన్ని పౌరులకు తప్పనిసరిగా అందించాలని తీర్పు చెప్పింది.</li>
+            <li><strong>ఉద్యమ నినాదం:</strong> రాజస్థాన్ రాష్ట్రంలో (మజ్దూర్ కిసాన్ శక్తి సంఘటన్ - MKSS) ప్రభుత్వానికి వ్యతిరేకంగా చేసిన ఉద్యమ నినాదం <strong>"హమారా పైసా... హమారా హిసాబ్" (డబ్బు మాది.. లెక్క మాది)</strong> సమాచార హక్కు చట్టానికి పునాది వేసింది.</li>
+            <li><strong>కృషి చేసిన ప్రముఖులు:</strong> రామన్ మెగసెసే అవార్డు గ్రహీత <strong>శ్రీమతి అరుణా రాయ్</strong> మరియు సామాజికవేత్త, రామన్ మెగసెసే అవార్డు గ్రహీత <strong>సందీప్ పాండే</strong>.</li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>ముఖ్య తేదీలు & నిర్మాణం:</h3>
+            <ul>
+                <li><strong>పార్లమెంట్ ఆమోదం పొందిన తేదీ:</strong> <span class="badge">2005 మే 11</span></li>
+                <li><strong>రాష్ట్రపతి ఆమోదం పొందిన తేదీ:</strong> <span class="badge">2005 జూన్ 15</span></li>
+                <li><strong>దేశవ్యాప్తంగా అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">2005 అక్టోబర్ 12</span></li>
+                <li><strong>ఆంధ్రప్రదేశ్ రాష్ట్రంలో అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">2005 అక్టోబర్ 13</span></li>
+                <li><strong>జమ్మూ కాశ్మీర్ లో అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">2010 మార్చి 20</span> (ప్రస్తుతం 28 రాష్ట్రాలు, 8 కేంద్రపాలిత ప్రాంతాలకు వర్తిస్తుంది).</li>
+                <li><strong>చట్టం నిర్మాణం:</strong> మొత్తం <strong>6 అధ్యాయాలు (Chapters), 31 సెక్షన్లు (Sections), 2 షెడ్యూల్స్ (Schedules)</strong> ఉన్నాయి.</li>
+                <li><strong>ముఖ్య ఉద్దేశం:</strong> ప్రభుత్వ పాలనలో <strong>పారదర్శకత (Transparency)</strong> మరియు <strong>జవాబుదారీతనం (Accountability)</strong> పెంచడం.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. సమాచారం పొందే విధానం, కాలపరిమితి & రుసుము -->
+    <div class="card blue" id="info-process">
+        <h2>2. సమాచారం పొందే విధానం, కాలపరిమితి & రుసుము</h2>
+        <ul>
+            <li><strong>సమాచారం నిర్వచనం:</strong> ప్రభుత్వం దగ్గర ఉన్న మొత్తం <strong>17 రకాల సమాచారాన్ని</strong> పౌరులు పొందవచ్చు (రికార్డులు, పత్రాలు, మెమోలు, ఈ-మెయిల్స్, అభిప్రాయాలు, సలహాలు, పత్రికా ప్రకటనలు, సర్క్యులర్లు, ఆర్డర్లు, లాగ్ పుస్తకాలు, కాంట్రాక్టులు, నివేదికలు, వ్రాతప్రతులు, నమూనాలు, మోడల్స్, ఎలక్ట్రానిక్ రూపంలో ఉన్న గణాంకాలు, ప్రభుత్వ అధికారికి అందుబాటులో ఉన్న ప్రైవేట్ సంస్థల వివరాలు).</li>
+            <li><strong>భాష & నియమాలు:</strong> సమాచారాన్ని రాజ్యాంగం గుర్తించిన <strong>అన్ని జాతీయ భాషల్లో</strong> కోరవచ్చు. సమాచారం కోరుటకు గల కారణాలను వివరించవలసిన పనిలేదు; వ్యక్తిగత వివరాలను చెప్పనక్కర్లేదు (సమాచారం పంపుటకు చిరునామా తెలియజేయాలి).</li>
+            <li><strong>PIO నియామకం:</strong> ప్రతి ప్రభుత్వ ఆఫీసులో పబ్లిక్ అథారిటీ చేత నియమించబడిన అధికారిని <strong>పబ్లిక్ ఇన్ఫర్మేషన్ ఆఫీసర్ (PIO)</strong> అంటారు. చట్టం అమలులోకి వచ్చిన <strong>120 రోజులలోపు</strong> ప్రతి కార్యాలయం PIO ని నియమించాలి. నిరక్షరాస్యులు అయితే దరఖాస్తులను రాసి పెట్టే బాధ్యత PIO దే.</li>
+        </ul>
+
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>సమాచారం అందించవలసిన కాలపరిమితి</strong>
+                 <strong>సాధారణ సమాచారం (PIO):</strong> దరఖాస్తు పెట్టిన రోజు నుండి 30 రోజులలోగా.<br>
+                 <strong>వ్యక్తి జీవితం, స్వేచ్ఛ, జీవన్మరణ సమస్య:</strong> 48 గంటలలోగా (2 రోజులలోపు).<br>
+                 <strong>అసిస్టెంట్ PIO కి ఇచ్చినట్లయితే:</strong> 35 రోజులలోగా.<br>
+                 <strong>థర్డ్ పార్టీ (Third Party) ప్రయోజనాలు ఉన్నట్లయితే:</strong> 40 రోజులలోగా (థర్డ్ పార్టీకి 5 రోజులలోపు తెలియజేయాలి; అభ్యంతరం ఉంటే వారు 30 రోజుల్లో అప్పీల్ చేసుకోవచ్చు).
+            </div>
+            <div class="mini-box">
+                <strong>దరఖాస్తు రుసుము (Application Fee)</strong>
+                 <strong>గ్రామ స్థాయిలో:</strong> ఎలాంటి రుసుము లేదు (ఉచితం).<br>
+                 <strong>మండల స్థాయిలో:</strong> ₹5 చెల్లించాలి.<br>
+                 <strong>డివిజనల్ / పై స్థాయిలో:</strong> ₹10 (చలానా / నగదు రూపంలో) చెల్లించాలి.<br>
+                 <strong>మినహాయింపు:</strong> దారిద్ర్య రేఖకు దిగువన గల వారికి (BPL), తెల్ల రేషన్ కార్డు గల వారికి ఎలాంటి ఫీజు వసూలు చేయరాదు.<br>
+                <em>(నోట్: NRI లకు RTI కింద సమాచారం కోరే హక్కు లేదు).</em>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. మినహాయింపులు, అప్పీళ్లు & జరిమానాలు -->
+    <div class="card rose" id="exemptions-appeals">
+        <h2>3. సమాచారం ఇవ్వలేని అంశాలు, అప్పీళ్లు & జరిమానాలు</h2>
+        <div class="sub-section">
+            <h3>సమాచార హక్కు చట్టం ప్రకారం సమాచారం ఇవ్వలేని అంశాలు (సెక్షన్ 8):</h3>
+            <ul>
+                <li>దేశ సార్వభౌమత్వం, సమగ్రత, రక్షణ వ్యూహాలు, విదేశీ సంబంధాలు, ఆర్థిక, శాస్త్ర ప్రయోజనాలకు భంగం కలిగించేవి.</li>
+                <li>కోర్టు లేదా ట్రిబ్యునల్ ప్రచురణకు నిషేధించబడిన సమాచారం & పార్లమెంట్ లేదా రాష్ట్ర శాసనసభలకు సంబంధించిన సభా హక్కుల అంశాలు.</li>
+                <li>మేధో సంపత్తి హక్కులు (Intellectual Property Rights), క్యాబినెట్ పేపర్స్ & విదేశీ ప్రభుత్వాల నుండి అందుకున్న రహస్య సమాచారం.</li>
+                <li>సెక్యూరిటీ కారణాల వలన ఒక వ్యక్తి ప్రాణానికి ముప్పు వాటిల్లే సమాచారం & నేరస్తుల విచారణకు భంగం కలిగించే సమాచారం.</li>
+                <li>వాణిజ్యపరమైన గోప్యత, వ్యాపార రహస్యాలు & ప్రజా ప్రయోజనం లేని వ్యక్తిగత సమాచారం.</li>
+                <li><strong>మినహాయింపు పొందిన సంస్థలు (సెక్షన్ 24):</strong> కేంద్ర, రాష్ట్ర నిఘా సంస్థలు, ఇంటెలిజెన్స్, సెక్యూరిటీ, గూఢచారి ఏజెన్సీలకు మినహాయింపు ఇచ్చారు (అయితే అవినీతి, మానవ హక్కుల ఉల్లంఘనలకు సంబంధించిన సమాచారం ఇవ్వాలి).</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>అప్పీళ్లు & జరిమానాలు (సెక్షన్ 19 & 20):</h3>
+            <ul>
+                <li><strong>మొదటి అప్పీల్ (First Appeal):</strong> PIO <strong>30 రోజుల్లోగా</strong> సమాచారం ఇవ్వకపోయినా లేదా ఇచ్చిన సమాచారంతో సంతృప్తి చెందకపోయినా ఆ శాఖలోని ఉన్నత అధికారి అయిన <strong>మొదటి అప్పిలేట్ అధికారికి</strong> దరఖాస్తు చేసుకోవాలి. అతడు సమస్యను <strong>30 నుండి 45 రోజులలోగా</strong> పరిష్కరించాలి.</li>
+                <li><strong>రెండవ అప్పీల్ (Second Appeal):</strong> మొదటి అప్పిలేట్ అధికారి ద్వారా సమాచారం అందకపోయినా లేదా సంతృప్తి చెందకపోయినా <strong>90 రోజులలోగా</strong> కేంద్ర / రాష్ట్ర సమాచార కమిషన్ ను సంప్రదించాలి.</li>
+                <li><strong>జరిమానా (Penalty - సెక్షన్ 20):</strong> సమాచారం ఇవ్వడంలో ఆలస్యం, నిరాకరించడం, అసంపూర్తి లేదా తప్పుడు సమాచారం ఇవ్వడం వంటి సందర్భాలలో సమాచార అధికారికి <strong>రోజుకు ₹250 చొప్పున గరిష్టంగా ₹25,000</strong> వరకు జరిమానా విధించవచ్చు (మరియు క్రమశిక్షణ చర్యలకు సిఫార్సు చేయవచ్చు).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 4. కేంద్ర & రాష్ట్ర సమాచార కమిషన్లు -->
+    <div class="card green" id="cic-sic">
+        <h2>4. కేంద్ర & రాష్ట్ర సమాచార కమిషన్లు (CIC & SIC)</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>కేంద్ర సమాచార కమిషన్ (CIC)</strong>
+                 <strong>ఏర్పాటు:</strong> <b>2005 అక్టోబర్ 12</b> న గెజిట్ నోటిఫికేషన్ ద్వారా ఏర్పాటు చేయబడింది.<br>
+                 <strong>సభ్యులు:</strong> 1 ముఖ్య సమాచార కమిషనర్ + గరిష్టంగా 10 మంది సమాచార కమిషనర్లు (1 + 10).<br>
+                <strong>నియామక కమిటీ:</strong> 1. ప్రధానమంత్రి (చైర్మన్), 2. లోక్ సభ ప్రతిపక్ష నాయకుడు, 3. ప్రధాని నామినేట్ చేసిన క్యాబినెట్ మంత్రి. వీరి సిఫార్సు మేరకు <b>రాష్ట్రపతి</b> నియమిస్తారు (ప్రమాణ స్వీకారం రాష్ట్రపతి ఎదుట చేస్తారు).<br>
+                 <strong>పదవీ కాలం (2005 చట్టం ప్రకారం):</strong> 5 సంవత్సరాలు లేదా 65 ఏళ్లు (2019 సవరణ తర్వాత కేంద్రం నిర్ణయించిన 3 సం॥లు లేదా 65 ఏళ్లు). పునర్నియామకానికి అనర్హులు.<br>
+                 <strong>జీతాలు (2005 ప్రకారం):</strong> చీఫ్ కమిషనర్ కు ₹2,50,000 (CEC తో సమానం), కమిషనర్లకు ₹2,25,000 (EC తో సమానం).<br>
+                 <strong>మొదటి CIC:</strong> వజహత్ హబీబుల్లా (2005-2010), 2వ వ్యక్తి: ఏ.ఎన్. తివారీ (2010), నోట్స్ ప్రకారం: యశ్ వర్ధన్ కుమార్ సిన్హా.
+            </div>
+            <div class="mini-box">
+                <strong>రాష్ట్ర సమాచార కమిషన్ (SIC)</strong>
+                 <strong>ఏర్పాటు:</strong> సెక్షన్ 15(1) ప్రకారం ప్రతి రాష్ట్ర ప్రభుత్వం ఏర్పాటు చేయాలి.<br>
+                 <strong>సభ్యులు:</strong> 1 రాష్ట్ర ముఖ్య సమాచార కమిషనర్ + గరిష్టంగా 10 మంది సమాచార కమిషనర్లు (1 + 10).<br>
+                 <strong>నియామక కమిటీ:</strong> 1. ముఖ్యమంత్రి (చైర్మన్), 2. అసెంబ్లీ ప్రతిపక్ష నేత, 3. ముఖ్యమంత్రి నియమించిన ఒక క్యాబినెట్ మంత్రి. వీరి సలహా మేరకు <b>రాష్ట్ర గవర్నర్</b> నియమిస్తారు.<br>
+                 <strong>జీతాలు (2005 ప్రకారం):</strong> రాష్ట్ర ప్రధాన ఎన్నికల కమిషనర్ / ఎలక్షన్ కమిషన్ తో సమానంగా ఉండేది.<br>
+                 <strong>ఆంధ్రప్రదేశ్ మొదటి సమాచార కమిషనర్:</strong> చరణ్ దాస్ అర్హ.<br>
+                 <strong>AP సమాచార కమిషనర్ (నోట్స్ ప్రకారం):</strong> శ్రీ R. మహబూబ్ బాషా.
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 6 అధ్యాయాలు, 31 సెక్షన్లు & 2 షెడ్యూల్స్ -->
+    <div class="card purple" id="chapters-sections">
+        <h2>5. సమాచార హక్కు చట్టం: 6 అధ్యాయాలు, 31 సెక్షన్లు & 2 షెడ్యూల్స్</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">అధ్యాయం (Chapter)</th>
+                    <th>సెక్షన్లు & ముఖ్య వివరాలు</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>అధ్యాయం – 1</strong><br>ప్రాథమిక అంశాలు</td>
+                    <td>• <strong>సెక్షన్ 1:</strong> చట్టం పేరు, పరిధి, అమలులోకి వచ్చిన తేదీ.<br>• <strong>సెక్షన్ 2:</strong> చట్టంలో ఇవ్వబడిన పదాల నిర్వచనాలు.</td>
+                </tr>
+                <tr>
+                    <td><strong>అధ్యాయం – 2</strong><br>సమాచార హక్కు, అధికార యంత్రాంగాల విధులు</td>
+                    <td>• <strong>సెక్షన్ 3:</strong> పౌరులందరికీ సమాచారాన్ని పొందే హక్కు.<br>• <strong>సెక్షన్ 4(1):</strong> ప్రభుత్వ యంత్రాంగం, అధికారుల విద్యుక్త ధర్మాలు, బాధ్యతలు (Suo-motu disclosure).<br>• <strong>సెక్షన్ 5(1):</strong> సమాచార అధికారుల (PIO) నియామకం, బాధ్యతలు.<br>• <strong>సెక్షన్ 6(1):</strong> ప్రతి పౌరుడు సమాచారం పొందడం కోసం అభ్యర్థన (దరఖాస్తు) చేసుకునే అవకాశం.<br>• <strong>సెక్షన్ 7:</strong> వ్యక్తి అభ్యర్థనకు సమాచారం ఇవ్వడం (30 రోజులు / 48 గంటలు).<br>• <strong>సెక్షన్ 8:</strong> సమాచారం ఇవ్వకుండా మినహాయింపులు ఉండే సందర్భాలు.<br>• <strong>సెక్షన్ 9:</strong> సమాచారం నిరాకరించుటకు గల కారణాలు (కాపీరైట్ ఉల్లంఘన).<br>• <strong>సెక్షన్ 10:</strong> విభజన లేదా వేరు చేయుట (Severability - ఇవ్వదగిన సమాచారాన్ని వేరు చేసి అందించడం).<br>• <strong>సెక్షన్ 11(1):</strong> థర్డ్ పార్టీ (Third Party) కి సంబంధించిన సమాచారం.</td>
+                </tr>
+                <tr>
+                    <td><strong>అధ్యాయం – 3</strong><br>కేంద్ర సమాచార కమిషన్</td>
+                    <td>• <strong>సెక్షన్ 12:</strong> కేంద్ర సమాచార కమిషన్ ఏర్పాటు, విధివిధానాలు.<br>• <strong>సెక్షన్ 13:</strong> కేంద్ర సమాచార కమిషన్ సభ్యుల పదవీకాలం, జీతభత్యాలు.<br>• <strong>సెక్షన్ 14:</strong> కేంద్ర ప్రధాన సమాచార కమిషనర్, ఇతర కమిషనర్ల తొలగింపు సందర్భాలు.</td>
+                </tr>
+                <tr>
+                    <td><strong>అధ్యాయం – 4</strong><br>రాష్ట్ర సమాచార కమిషన్</td>
+                    <td>• <strong>సెక్షన్ 15:</strong> రాష్ట్ర సమాచార కమిషన్ ఏర్పాటు, విధివిధానాలు.<br>• <strong>సెక్షన్ 16:</strong> రాష్ట్ర సమాచార కమిషన్ సభ్యుల పదవీకాలం, జీతభత్యాలు.<br>• <strong>సెక్షన్ 17:</strong> రాష్ట్ర ప్రధాన సమాచార కమిషనర్, ఇతర కమిషనర్ల తొలగింపు సందర్భాలు.</td>
+                </tr>
+                <tr>
+                    <td><strong>అధ్యాయం – 5</strong><br>కమిషన్ అధికారాలు, అప్పీళ్లు & జరిమానాలు</td>
+                    <td>• <strong>సెక్షన్ 18:</strong> సమాచార కమిషన్ యొక్క అధికారాలు, విధులు, బాధ్యతలు.<br>• <strong>సెక్షన్ 19:</strong> సమాచారం రాకపోతే పౌరులు అప్పీల్ చేసుకునే అవకాశం, విధివిధానాలు.<br>• <strong>సెక్షన్ 20:</strong> సమాచారం అందించని పక్షంలో అధికారులపై జరిమానాలు, క్రమశిక్షణ చర్యలు.</td>
+                </tr>
+                <tr>
+                    <td><strong>అధ్యాయం – 6</strong><br>ఇతరేతర నిబంధనలు</td>
+                    <td>• <strong>సెక్షన్ 21:</strong> సదుద్దేశంతో (Good faith) చర్యలు చేపట్టిన వారిపై దావాలు వేయరాదు.<br>• <strong>సెక్షన్ 22:</strong> ఇతర చట్టాలను అధిగమించి RTI చట్టంలోని అంశాలను అమలు చేసే అవకాశం.<br>• <strong>సెక్షన్ 23:</strong> ఈ చట్టానికి సంబంధించిన విచారణ, దావాలను ఏ న్యాయస్థానం చేపట్టరాదు.<br>• <strong>సెక్షన్ 24:</strong> రెండవ షెడ్యూల్ లో పేర్కొన్న భద్రతా/నిఘా సంస్థలకు వర్తించదు (అవినీతి, మానవ హక్కుల ఉల్లంఘనలకు తప్ప).<br>• <strong>సెక్షన్ 25:</strong> చట్టం అమలు తీరుపై సంబంధిత ప్రభుత్వానికి నివేదిక సమర్పించడం.<br>• <strong>సెక్షన్ 26:</strong> ప్రభుత్వాలు ఈ చట్టం సజావుగా అమలు చేయడానికి చేపట్టే అవగాహన కార్యక్రమాలు.<br>• <strong>సెక్షన్ 27:</strong> కేంద్ర ప్రభుత్వం నియమాలు రూపొందించే, మార్చే అధికారం.<br>• <strong>సెక్షన్ 28:</strong> అధికార గెజిట్ ద్వారా సమర్థ అధికారి రూల్స్ రూపొందించవచ్చు.<br>• <strong>సెక్షన్ 29:</strong> రూపొందించిన ప్రతి నియమాన్ని పార్లమెంట్ / శాసనసభ ముందు ఉంచాలి.<br>• <strong>సెక్షన్ 30:</strong> చట్టం అమలులో అవరోధాలను అధిగమించడానికి కేంద్రం నిబంధనలు రూపొందించవచ్చు.<br>• <strong>సెక్షన్ 31:</strong> ఈ చట్టం ఏర్పడిన తర్వాత <em>సమాచార స్వేచ్ఛ చట్టం (2002)</em> రద్దు అవుతుంది.</td>
+                </tr>
+                <tr>
+                    <td><strong>2 షెడ్యూల్స్</strong></td>
+                    <td>• <strong>షెడ్యూల్ – 1:</strong> కేంద్ర, రాష్ట్ర సమాచార కమిషన్ సభ్యుల <strong>ప్రమాణ స్వీకార నమూనా</strong> (సెక్షన్ 13(3), 16(3)).<br>• <strong>షెడ్యూల్ – 2:</strong> కేంద్ర ప్రభుత్వం నెలకొల్పిన <strong>భద్రతా, నిఘా సంస్థల జాబితా</strong> (సెక్షన్ 24) [18 సంస్థలు].</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 6. సమాచార హక్కు సవరణ బిల్లు – 2019 -->
+    <div class="card teal" id="amendment-2019">
+        <h2>6. సమాచార హక్కు సవరణ బిల్లు – 2019 (RTI Amendment Act, 2019)</h2>
+        <ul>
+            <li>2019 లో చేసిన సవరణలో భాగంగా RTI చట్టం 2005 లోని <strong>సెక్షన్ 13, సెక్షన్ 16, సెక్షన్ 27</strong> లలో మార్పులు తీసుకువచ్చారు:
+                <br>• <strong>సెక్షన్ 13:</strong> కేంద్ర సమాచార కమిషన్ ప్రధాన కమిషనర్, మిగతా కమిషనర్ల జీతభత్యాలు, పదవీకాలం.
+                <br>• <strong>సెక్షన్ 16:</strong> రాష్ట్ర సమాచార కమిషన్ వారి జీతభత్యాలు, పదవీకాలం.
+                <br>• <strong>సెక్షన్ 27:</strong> ఈ మార్పులు చేసే అధికారం కేంద్ర ప్రభుత్వానికి కలదని తెలియజేసింది.
+            </li>
+            <li><strong>2005 vs 2019 ముఖ్య మార్పులు:</strong>
+                <br>• 2005 చట్టం ప్రకారం కేంద్ర, రాష్ట్ర కమిషన్ సభ్యుల జీతభత్యాలు, పదవీకాలం ఎన్నికల కమిషన్ (Election Commission) సభ్యులతో సరిసమానంగా ఉండేవి.
+                <br>• 2019 సవరణ ప్రకారం ఎన్నికల కమిషన్ రాజ్యాంగబద్ధమైన సంస్థ అని, సమాచార కమిషన్ చట్టబద్ధమైన సంస్థ అని పేర్కొంటూ <strong>కేంద్ర, రాష్ట్ర కమిషనర్ల జీతభత్యాలను కేంద్ర ప్రభుత్వమే నిర్ణయిస్తుంది</strong> అని మార్చారు.
+                <br>• వీరి పదవీకాలం గతంలో ఉన్న <strong>5 సంవత్సరాలు లేదా 65 ఏళ్ల</strong> నిబంధనను తొలగించి, కేంద్రమే నిర్ణయిస్తుందని తెలియజేశారు.
+                <br>• గతంలో పెన్షన్ పొందుతున్నవారికి జీతంలో నుండి ఆ పెన్షన్ మొత్తాన్ని తగ్గించి ఇచ్చే నిబంధనను తొలగించారు.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 7. విజిల్ బ్లోయర్స్ రక్షణ చట్టం (2014) & RTE-2009 పరిచయం -->
+    <div class="card rose" id="whistleblowers-rte">
+        <h2>7. విజిల్ బ్లోయర్స్ రక్షణ చట్టం (2014) & RTE–2009 (పరిచయం)</h2>
+        <div class="sub-section">
+            <h3>విజిల్ బ్లోయర్స్ రక్షణ (RTI కార్యకర్తల పరిరక్షణ) చట్టం – 2014:</h3>
+            <ul>
+                <li>దీనిని <strong>సమాచార హక్కు చట్టం కార్యకర్తల పరిరక్షణ చట్టం</strong> అని కూడా పిలుస్తారు. ప్రజా సమాచారాన్ని ప్రజా ప్రయోజనాల కోసం బహిర్గతం చేసే వ్యక్తులకు రక్షణ కల్పించే చట్టం ఇది.</li>
+                <li>ఈ బిల్లును <strong>2014 మే 9న</strong> రాష్ట్రపతి ఆమోదించడంతో <strong>2014 మే 12న</strong> గెజిట్ లో ప్రచురించారు.</li>
+                <li><strong>శిక్ష:</strong> కార్యకర్తల గోప్యతను నిర్లక్ష్యంగా లేదా ఉద్దేశపూర్వకంగా బయటపెట్టే అధికారులకు <strong>3 సంవత్సరాల జైలు శిక్షతో పాటు ₹50,000 జరిమానా</strong> విధిస్తారు.</li>
+                <li><strong>సుప్రీంకోర్టు తీర్పు:</strong> సుప్రీంకోర్టు ప్రధాన న్యాయమూర్తి (CJI) కార్యాలయం కూడా RTI చట్టం పరిధిలోకి వస్తుందని సుప్రీంకోర్టు తీర్పు ఇచ్చింది.</li>
+            </ul>
+        </div>
+
+        
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
