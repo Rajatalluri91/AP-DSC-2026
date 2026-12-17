@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>మానవ హక్కులు (30 ప్రకరణలు), NHRC & APHRC - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #1d4ed8, #0284c7);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-blue);
+            color: #fff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-blue);
+        }
+
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.42rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.18rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-purple);
+            display: block;
+            font-size: 1.05rem;
+           
+            
+        
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.14);
+            color: var(--accent-blue);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 9px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--accent-blue);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>మానవ హక్కులు (30 ప్రకరణలు), NHRC & APHRC</h1>
+    <p>POCSO & బాల్య వివాహ చట్టం (2006), విశ్వ మానవ హక్కుల ప్రకటన (1948 – 30 ప్రకరణలు), జాతీయ & రాష్ట్ర మానవ హక్కుల కమిషన్లు</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            
+            <a href="#hr-history">1. మానవ హక్కులు – చారిత్రక నేపథ్యం & 1948 ప్రకటన</a>
+            <a href="#udhr-30">2. విశ్వ మానవ హక్కుల ప్రకటనలోని 30 ప్రకరణలు</a>
+            <a href="#constitution-covenants">3. భారత రాజ్యాంగం & కోవనెంట్లు</a>
+            <a href="#nhrc">4. జాతీయ మానవ హక్కుల కమిషన్ (NHRC)</a>
+            <a href="#aphrc">5. రాష్ట్ర & ఆంధ్రప్రదేశ్ మానవ హక్కుల కమిషన్ (APHRC)</a>
+            
+        </div>
+    </div>
+
+   
+
+    <!-- 1. మానవ హక్కులు – చారిత్రక నేపథ్యం & 1948 ప్రకటన -->
+    <div class="card" id="hr-history">
+        <h2>1. మానవ హక్కులు – భావన, చారిత్రక నేపథ్యం & 1948 ప్రకటన</h2>
+        <ul>
+            <li><strong>నిర్వచనం:</strong> పరిస్థితులతో సంబంధం లేకుండా ప్రతి వ్యక్తి మానవ సమాజంలో ఒక సభ్యుడిగా అనుభవించే కనీస హక్కులే <strong>మానవ హక్కులు</strong>. ఇవి మానవ స్వభావంలో అంతర్లీనంగా ఉంటాయి; ఇతరులకు అన్యాక్రాంతం చేయలేనివి, వాటిని రాజ్యం కూడా ఉల్లంఘించడానికి వీలు లేదు. మానవ ప్రగతికి, వికాసానికి దోహదం చేసే పరిస్థితులను మానవ హక్కులు అంటారు.</li>
+            <li><strong>చారిత్రక డాక్యుమెంట్లు / మైలురాళ్లు:</strong>
+                <br>• బ్రిటిష్ ప్రభుత్వం ప్రవేశపెట్టిన <strong>ఇంగ్లీష్ పిటిషన్ ఆఫ్ రైట్స్ (English Petition of Rights):</strong> <span class="badge">1627</span>
+                <br>• బ్రిటిష్ ప్రభుత్వం ప్రవేశపెట్టిన <strong>చట్టం (హెబియస్ కార్పస్ చట్టం):</strong> <span class="badge">1674</span> (నోట్స్ ప్రకారం 1674)
+                <br>• <strong>అమెరికా స్వతంత్ర ప్రకటన (American Declaration of Independence):</strong> <span class="badge">1776</span>
+                <br>• <strong>ది ఫ్రెంచ్ డిక్లరేషన్ ఆఫ్ రైట్స్ ఆఫ్ మ్యాన్ అండ్ సిటిజన్:</strong> <span class="badge">1789</span>
+                <br>• <strong>అమెరికా బిల్ ఆఫ్ రైట్స్ (US Bill of Rights):</strong> <span class="badge">1791</span>
+            </li>
+            <li><strong>మాగ్నా కార్టా (Magna Carta) & జేమ్స్ I:</strong> ప్రపంచ దేశాలలో మొదటిసారిగా మానవ హక్కుల గురించి ఇంగ్లాండు రాజు అయిన <strong>జేమ్స్ 1 (James I)</strong> తొలిసారిగా మానవ హక్కులను ప్రకటించాడు. ఇంగ్లాండ్‌లో జేమ్స్ 1 చేత ప్రతిపాదించబడిన ఈ మానవ హక్కులకు <strong>మాగ్నా కార్టా</strong> అంటారు. <em>మాగ్నా</em> అనగా <strong>పెద్దది</strong> అని, <em>కార్టా</em> అనగా <strong>చట్టం</strong> అని అర్థము.</li>
+            <li><strong>సహజ హక్కుల సిద్ధాంతం (Natural Rights Theory):</strong> సహజ హక్కుల సిద్ధాంతాన్ని రూపొందించిన వ్యక్తి <strong>జాన్ లాక్ (John Locke)</strong>.</li>
+            <li><strong>1946 & 1948 డిసెంబర్ 10:</strong> <strong>1946 సంవత్సరంలో</strong> ఐక్యరాజ్యసమితి మానవ హక్కుల కమిషన్ ను నియమించి, దాని సిఫారసుల మేరకు <strong>విశ్వ మానవ హక్కుల ప్రకటన (UDHR)</strong> చేసింది.
+                <br>• విశ్వ మానవ హక్కుల ప్రకటన చేయబడిన రోజు: <span class="badge">1948 డిసెంబర్ 10</span>
+                <br>• <strong>మానవ హక్కుల దినోత్సవం</strong> జరుపుకునే రోజు: <span class="badge">డిసెంబర్ 10</span>
+            </li>
+            <li><strong>30 ప్రకరణలు – 2 తత్వాలు:</strong> ఐక్యరాజ్యసమితి ప్రకటించిన మానవ హక్కులలో మొత్తం <strong>30 ప్రకరణలు</strong> ఉన్నాయి.
+                <br>• <strong>1 నుండి 20 వరకు</strong> ఉన్న ప్రకరణలు <strong>ఉదారవాద తత్వమును (Liberalism)</strong> ప్రతిబింబిస్తాయి.
+                <br>• <strong>21 నుండి 30 వరకు</strong> ఉన్న ప్రకరణలు <strong>సామ్యవాద తత్వమును (Socialism)</strong> ప్రతిబింబిస్తాయి.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 2. విశ్వ మానవ హక్కుల ప్రకటనలోని 30 ప్రకరణలు -->
+    <div class="card green" id="udhr-30">
+        <h2>2. విశ్వ మానవ హక్కుల ప్రకటనలోని మొత్తం 30 ప్రకరణలు (UDHR Articles 1–30)</h2>
+        <div class="sub-section">
+            <h3>భాగం – 1: ఉదారవాద తత్వాన్ని ప్రతిబింబించే ప్రకరణలు (1 – 20)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 14%;">ప్రకరణ</th>
+                        <th>వివరాలు</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1</strong></td><td>మానవులందరూ స్వేచ్ఛగా, గౌరవప్రదంగా, భద్రతాపరంగా, హోదా హక్కుల పరంగా మనుషులందరూ సమానంగా జన్మించారు.</td></tr>
+                    <tr><td><strong>2</strong></td><td>జాతి, మత, వర్ణ, లింగ, జాతీయత, సామాజిక పుట్టుక, సంపద లేదా ఇతర అంతస్తుల ఆధారంగా ఎలాంటి వివక్షత లేకుండా ఈ ప్రకటనలో పొందుపరిచిన సర్వ హక్కులకు, స్వేచ్ఛలకు ప్రతి ఒక్కరూ అర్హులే.</td></tr>
+                    <tr><td><strong>3</strong></td><td>ప్రతి వ్యక్తికి జీవించే హక్కు, స్వేచ్ఛ హక్కు, రక్షణ హక్కు ఉన్నాయి.</td></tr>
+                    <tr><td><strong>4</strong></td><td>ఏ వ్యక్తి కూడా బానిసత్వంలో గాని, దాస్యంలో గాని ఉండడానికి వీలు లేదు. బానిసత్వం, బానిస వ్యాపారం ఏ రూపంలో ఉన్నా నిషేధించాలి.</td></tr>
+                    <tr><td><strong>5</strong></td><td>ఏ వ్యక్తిని క్రూర హింసకు, అమానుషమైన లేదా అగౌరవపరిచే శిక్షలకు గురి చేయరాదు.</td></tr>
+                    <tr><td><strong>6</strong></td><td>ప్రతి వ్యక్తి ప్రతిచోట మనిషిగా చట్టం ముందు గుర్తింపు పొందే హక్కు కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>7</strong></td><td>చట్టం ముందు వ్యక్తులందరూ సమానులే. వివక్షారహిత సమానమైన రక్షణను చట్టం కల్పించాలి.</td></tr>
+                    <tr><td><strong>8</strong></td><td>చట్టం ద్వారా గాని, రాజ్యాంగం ద్వారా గాని వ్యక్తికి లభించిన హక్కుల ఉల్లంఘన జరిగినట్లయితే సంబంధిత న్యాయస్థానాల ద్వారా ఉపశమనాలు పొందే హక్కు ప్రతి వ్యక్తి కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>9</strong></td><td>ఏ వ్యక్తిని సరైన కారణము లేకుండా అరెస్టు చేయడానికి, నిర్బంధించడానికి లేదా దేశం నుండి బహిష్కరించడానికి వీలు లేదు.</td></tr>
+                    <tr><td><strong>10</strong></td><td>తన హక్కుల గురించి, బాధ్యతల గురించి, తన మీద వచ్చిన నేరారోపణ గురించి స్వతంత్రమైన, నిష్పక్షికమైన న్యాయస్థానాల ద్వారా బహిరంగ విచారణ జరపాలని కోరే హక్కు ప్రతి వ్యక్తి కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>11</strong></td><td>నేరం ఆరోపించబడిన వ్యక్తి నేరాలు రుజువయ్యే వరకు నిరపరాధిగానే ప్రకటించబడతాడు. అంతేకాకుండా విచారణలో అట్టి వ్యక్తిని తనను తాను కాపాడుకోవడానికి అవసరమైన సదుపాయాలు కల్పించాలి.</td></tr>
+                    <tr><td><strong>12</strong></td><td>ఒక వ్యక్తి తన వ్యక్తిగత రహస్య గోపనంలో గాని, అతని కుటుంబ విషయంలో గాని, ఇంటి విషయంలో గాని, ఉత్తర ప్రత్యుత్తరాల విషయంలో గాని, అతని గౌరవ ప్రతిష్టల విషయంలో గాని ఇతరులు ఎవరు అకారణంగా జోక్యం చేసుకోవడానికి వీలు లేదు. ఇటువంటి జోక్యానికి, దాడులకు వ్యతిరేకంగా రక్షించుకునే హక్కు చట్ట ప్రకారం ప్రతి వ్యక్తి కలిగి ఉంటాడు. <em>(ఐక్యరాజ్యసమితి మానవ హక్కుల కమిటీ 2013 నవంబర్ 26న వ్యక్తిగత జీవన హక్కు తీర్మానాన్ని ఆమోదించింది).</em></td></tr>
+                    <tr><td><strong>13</strong></td><td>ప్రతి వ్యక్తి తన దేశ సరిహద్దులలో సంచరించడానికి, నివసించడానికి హక్కు కలిగి ఉంటాడు. అదేవిధంగా ప్రతి వ్యక్తి తన దేశంతో సహా ఏ దేశానైనా వదిలి వెళ్ళడానికి, తిరిగి తన దేశానికి రావడానికి హక్కు కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>14</strong></td><td>తన దేశంలో తన మీద జరిగే వేధింపు చర్యలను తప్పించుకునే నిమిత్తం ఇతర దేశాలలో నివసించడానికి ఆశ్రయాన్ని (Asylum) కోరవచ్చు.</td></tr>
+                    <tr><td><strong>15</strong></td><td>జాతీయతను పొందే హక్కు ప్రతి వ్యక్తి కలిగి ఉంటాడు. ఏ వ్యక్తి జాతీయతను సరైన కారణాలు లేకుండా హరించడానికి వీలు లేదు. అదేవిధంగా ఒక వ్యక్తి తన జాతీయతను మార్చుకునే హక్కును నిరాకరించడానికి వీలు లేదు.</td></tr>
+                    <tr><td><strong>16</strong></td><td>యువతీ యువకులు జాతి, మత, జాతీయతతో సంబంధం లేకుండా వివాహం చేసుకొని కుటుంబాన్ని ఏర్పరచుకునే హక్కును కలిగి ఉంటారు. అదేవిధంగా వివాహ విషయంలో గాని, వివాహ రద్దు విషయంలో గాని స్త్రీ పురుషులు ఇద్దరూ సమాన హక్కు కలిగి ఉంటారు.</td></tr>
+                    <tr><td><strong>17</strong></td><td>ప్రతి వ్యక్తి సొంతంగా గాని, ఇతర వ్యక్తులతో కలిసి గాని ఆస్తి పొందే హక్కు కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>18</strong></td><td>ప్రతి వ్యక్తి భావ ప్రకటన, తన మనస్సాక్షి చెప్పినట్లు నడుచుకునే స్వేచ్ఛను, మతపరమైన స్వాతంత్రాన్ని కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>19</strong></td><td>ప్రతి వ్యక్తి తన సొంత అభిప్రాయాన్ని రూపొందించుకునే హక్కు, ఆ అభిప్రాయాన్ని ప్రకటించే హక్కును కలిగి ఉంటాడు. అంతేగాక ఏ సమాచార సాధనాల నుంచైనా సమాచారం పొందే హక్కు, సమాచారాన్ని అందజేసే హక్కు కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>20</strong></td><td>శాంతియుతంగా సమూహంగా ఏర్పడే హక్కు, సంఘముగా ఏర్పడే హక్కును ప్రతి వ్యక్తి కలిగి ఉంటాడు.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="sub-section">
+            <h3>భాగం – 2: సామ్యవాద తత్వాన్ని ప్రతిబింబించే ప్రకరణలు (21 – 30)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 14%;">ప్రకరణ</th>
+                        <th>వివరాలు</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>21</strong></td><td>తమ దేశంలోని ప్రభుత్వంలో భాగస్వామ్యం పొందే హక్కు ప్రతి వ్యక్తికి ఉంటుంది. అదేవిధంగా తమ దేశంలోని ప్రభుత్వ ఉద్యోగాలలో చేరడానికి ప్రతి వ్యక్తి అవకాశాన్ని కలిగి ఉంటాడు. ప్రతి దేశంలోనూ రహస్య ఓటు పద్ధతిలో ఎన్నికలు జరగాలి; ఆ ఎన్నికలలో అందరికీ సమాన ఓటు హక్కు ఉండాలి.</td></tr>
+                    <tr><td><strong>22</strong></td><td>ప్రతి వ్యక్తి సామాజిక భద్రతను పొందే హక్కును కలిగి ఉంటాడు. దానిలో భాగంగా తన దేశ సహకారాన్ని గాని, అంతర్జాతీయ సహకారాన్ని గాని తీసుకునే హక్కు కలిగి ఉంటాడు. అదేవిధంగా ప్రతి వ్యక్తి తన గౌరవాన్ని ఇనుమడింపజేసే ఆర్థిక, సామాజిక, సాంస్కృతిక హక్కులను కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>23</strong></td><td>ప్రతి వ్యక్తికి పనిచేసే హక్కు, తనకి ఇష్టమైన ఉద్యోగాన్ని ఎంపిక చేసుకునే హక్కులు ఉన్నాయి. అదేవిధంగా నిరుద్యోగం నుండి రక్షణ కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>24</strong></td><td>పనిచేసే ప్రతి వ్యక్తి విశ్రాంతి కోసం విరామం పొందే హక్కు కలిగి ఉండడమే కాకుండా పరిమితమైన పనిగంటలు, జీతంతో కూడిన సెలవు కూడా కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>25</strong></td><td>ప్రతి వ్యక్తి తనకు, తన కుటుంబానికి ఆరోగ్యపరంగా తగిన జీవన ప్రమాణాన్ని పొందే హక్కు కలిగి ఉంటాడు. ప్రతి వ్యక్తి నిరుద్యోగం వల్ల గాని, అనారోగ్యం వల్ల గాని, వైకల్యం వల్ల గాని, వైధవ్యం వల్ల గాని, వృద్ధాప్యం వల్ల గాని, తమ పరిసరాలలోని పరిస్థితుల వల్ల గాని జీవనోపాధి కోల్పోయినప్పుడు భద్రతను పొందే హక్కు కలిగి ఉంటాడు. తల్లి కాబోయే మహిళలు, బాలబాలికలు ప్రత్యేక సహాయం పొందే హక్కు కలిగి ఉంటారు. వివాహం వల్ల జన్మించిన పిల్లలకు, వివాహం లేకుండానే జన్మించిన పిల్లలకు ఒకే రకమైన సామాజిక రక్షణ ఉంటుంది.</td></tr>
+                    <tr><td><strong>26</strong></td><td>ప్రతి వ్యక్తి విద్యను పొందే హక్కు కలిగి ఉంటాడు. కనీసం ప్రాథమిక దశ వరకు ఉచిత నిర్బంధ విద్యా బోధన జరగాలి. సాంకేతిక, వృత్తి విద్య అందరికీ అందుబాటులో ఉండాలి.</td></tr>
+                    <tr><td><strong>27</strong></td><td>సామాజిక, సాంస్కృతిక జీవనంలో స్వేచ్ఛగా పాల్గొనే హక్కు ప్రతి వ్యక్తికి ఉంటుంది. కళలను ఆనందించేందుకు, వైజ్ఞానిక అభివృద్ధి ద్వారా లభించే ప్రయోజనాలను పొందేందుకు ప్రతి వ్యక్తి హక్కు కలిగి ఉంటాడు.</td></tr>
+                    <tr><td><strong>28</strong></td><td>మానవ హక్కుల ప్రకటనలో పొందుపరిచిన హక్కులు, స్వేచ్ఛల సాఫల్యం కొరకు అవసరమైన సామాజిక, అంతర్జాతీయ వ్యవస్థలో పాలుపంచుకునే హక్కు ప్రతి వ్యక్తికి ఉంటుంది.</td></tr>
+                    <tr><td><strong>29</strong></td><td>ఏ సమాజంలో అయితే ప్రతి వ్యక్తి తన సంపూర్ణ మూర్తిమత్వ వికాసాన్ని అభివృద్ధి చేసుకోగలుగుతాడో, అటువంటి సమాజం పట్ల మాత్రమే ఆ వ్యక్తికి బాధ్యతలు ఉంటాయి.</td></tr>
+                    <tr><td><strong>30</strong></td><td>మానవ హక్కుల ప్రకటనలో పొందుపరిచిన హక్కులను, స్వేచ్ఛలను భంగపరిచే చర్యలు ఏ దేశానికి, ఏ వర్గానికి ఇచ్చినట్లు ఈ ప్రకటనలో పేర్కొనబడలేదు.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3. భారత రాజ్యాంగం & కోవనెంట్లు -->
+    <div class="card orange" id="constitution-covenants">
+        <h2>3. మానవ హక్కులు – భారత రాజ్యాంగం & కోవనెంట్లు</h2>
+        <ul>
+            <li><strong>భారత రాజ్యాంగంపై ప్రభావం:</strong> 1948లో ఐక్యరాజ్యసమితి చేసిన మానవ హక్కుల ప్రకటన మన దేశ రాజ్యాంగంపై అధిక ప్రభావాన్ని చూపింది:
+                <br>• <strong>14వ ప్రకరణ నుండి 32వ ప్రకరణ వరకు:</strong> ప్రాథమిక హక్కులు.
+                <br>• <strong>36వ ప్రకరణ నుండి 51వ ప్రకరణ వరకు:</strong> ఆదేశిక సూత్రాలు.
+                <br>• <strong>330, 332, 335, 338, 339, 340 ప్రకరణలు:</strong> షెడ్యూల్డ్ కులాలు (SC) మరియు షెడ్యూల్డ్ తెగల (ST) రిజర్వేషన్లు.
+            </li>
+            <li><strong>కోవనెంట్ (Covenant):</strong> రెండు లేదా అంతకన్నా ఎక్కువ సంఘాలు/దేశాలు కలిసి ఒక లక్ష్యం కొరకు పరస్పరం ఆమోదించుకున్న అంగీకార ఒప్పందం.</li>
+            <li><strong>ముఖ్య తేదీలు:</strong>
+                <br>• <strong>1966 డిసెంబర్ 16:</strong> ఐక్యరాజ్యసమితి సాధారణ సభ ఆమోదించిన పౌర మరియు రాజకీయ హక్కులపై అంతర్జాతీయ కోవనెంట్ (ICCPR).
+                <br>• <strong>1976:</strong> ఆమోదించిన ఆప్షనల్ ప్రోటోకాల్ టు ది సివిల్ అండ్ పొలిటికల్ రైట్స్ కోవనెంట్.
+                <br>• <strong>1979 ఏప్రిల్ 10:</strong> భారత ప్రభుత్వం ఈ కోవనెంట్‌లను అనుసరిస్తుంది.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 4. జాతీయ మానవ హక్కుల కమిషన్ (NHRC) -->
+    <div class="card purple" id="nhrc">
+        <h2>4. జాతీయ మానవ హక్కుల కమిషన్ (NHRC)</h2>
+        <ul>
+            <li><strong>నేపథ్యం & ఏర్పాటు:</strong> పంజాబ్ మరియు జమ్మూ కాశ్మీర్‌లలో మానవ హక్కుల ఉల్లంఘన జరుగుతుందని ఆమ్నెస్టీ ఇంటర్నేషనల్, ఏసియా వాచ్ ఆరోపణలు రావడంతో, భారత రాష్ట్రపతి <strong>1993 సెప్టెంబర్ 27న</strong> ఆర్డినెన్స్ జారీ చేశారు. దీని ప్రకారం <strong>1993 అక్టోబర్ 12న</strong> జాతీయ మానవ హక్కుల కమిషన్ ఏర్పాటు చేయబడింది.</li>
+            <li><strong>చట్టం:</strong> మానవ హక్కుల రక్షణ బిల్లును లోక్‌సభ <strong>1993 డిసెంబర్ 18న</strong> ఆమోదించింది; రాష్ట్రపతి <strong>1994 జనవరి 8న</strong> ఆమోదించడంతో మానవ హక్కుల రక్షణ చట్టం – 1993 <strong>1993 సెప్టెంబర్ 28</strong> నుండి అమల్లోకి వచ్చింది. ఈ చట్టాన్ని <strong>2006</strong> మరియు <strong>2019</strong> లలో సవరించారు. ఇది రాజ్యాంగబద్ధమైన సంస్థ కాదు, <strong>చట్టబద్ధమైన సంస్థ (Statutory Body)</strong>.</li>
+            <li><strong>నిర్మాణం:</strong> ఒక అధ్యక్షుడు (చైర్‌పర్సన్) మరియు పూర్తికాల సభ్యులు ఉంటారు.
+                <br>• <strong>అధ్యక్షుడు:</strong> సుప్రీంకోర్టు మాజీ ప్రధాన న్యాయమూర్తిని లేదా సుప్రీంకోర్టు మాజీ న్యాయమూర్తిని రాష్ట్రపతి నియమిస్తాడు. <em>(2019 జూలై 19కి ముందు సుప్రీంకోర్టు మాజీ ప్రధాన న్యాయమూర్తి మాత్రమే అర్హులు).</em>
+                <br>• <strong>సభ్యులు:</strong> సుప్రీంకోర్టు న్యాయమూర్తిగా ప్రస్తుతం పని చేస్తున్న లేదా పనిచేసిన న్యాయమూర్తి (1), రాష్ట్ర హైకోర్టు ప్రధాన న్యాయమూర్తిగా పనిచేస్తున్న లేదా మాజీ న్యాయమూర్తి (1), మానవ హక్కుల పరిజ్ఞానం కలిగి ఉన్న/కృషి చేసిన ముగ్గురు వ్యక్తులు (వీరిలో <strong>ఒకరు తప్పనిసరిగా మహిళ</strong> అయి ఉండాలి).
+                <br>• <strong>హోదా రీత్యా సభ్యులు (Ex-officio Members):</strong> జాతీయ మైనారిటీల కమిషన్, SC కమిషన్, ST కమిషన్ అధ్యక్షులు; జాతీయ మహిళా కమిషన్, BC కమిషన్, బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR), దివ్యాంగుల కమిషన్ చైర్‌పర్సన్లు.
+            </li>
+            <li><strong>ఎంపిక కమిటీ (Selection Committee):</strong> ప్రధానమంత్రి అధ్యక్షతన ఉండే కమిటీ సిఫారసు మేరకు రాష్ట్రపతి నియమిస్తారు. కమిటీలో అధ్యక్షుడు + 5గురు సభ్యులు:
+                <br>– అధ్యక్షుడు: <strong>ప్రధానమంత్రి</strong>
+                <br>– సభ్యులు: <strong>లోక్‌సభ స్పీకర్, కేంద్ర హోంశాఖ మంత్రి, లోక్‌సభ ప్రతిపక్ష నాయకుడు, రాజ్యసభ ప్రతిపక్ష నాయకుడు, రాజ్యసభ డిప్యూటీ చైర్మన్</strong>.
+            </li>
+            <li><strong>పదవీకాలం & తొలగింపు:</strong> పదవీకాలం <strong>3 సంవత్సరాలు లేదా 70 సంవత్సరాల వయసు</strong> పూర్తయ్యే వరకు (ఏది ముందైతే అది). <em>(2019 జూలై 19 సవరణకు ముందు పదవీకాలం 5 సంవత్సరాలు మరియు పునర్నియామకానికి అవకాశం ఉండేది; వాటిని తొలగించారు).</em> దుష్ప్రవర్తన లేదా అసమర్థత ఆరోపణలపై రాష్ట్రపతి సిఫారసు మేరకు సుప్రీంకోర్టు విచారణ జరిపి నిర్ధారించిన తర్వాత రాష్ట్రపతి ఆదేశం ప్రకారం తొలగిస్తారు.</li>
+            <li><strong>NHRC చైర్మన్లు:</strong>
+                <br>1. <strong>జస్టిస్ రంగనాథ్ మిశ్రా</strong> (మొదటి చైర్మన్ – 1993–96)
+                <br>2. జస్టిస్ MN వెంకటాచలయ్య
+                <br>3. జస్టిస్ JS వర్మ
+                <br>4. జస్టిస్ AS ఆనంద్
+                <br>5. జస్టిస్ రాజేంద్ర బాబు
+                <br>6. జస్టిస్ KG బాలకృష్ణన్
+                <br>7. జస్టిస్ HL దత్తు
+                <br>8. జస్టిస్ అరుణ్ కుమార్ మిశ్రా
+            </li>
+        </ul>
+    </div>
+
+    <!-- 5. రాష్ట్ర & ఆంధ్రప్రదేశ్ మానవ హక్కుల కమిషన్ (APHRC) -->
+    <div class="card teal" id="aphrc">
+        <h2>5. రాష్ట్ర మానవ హక్కుల కమిషన్ & ఆంధ్రప్రదేశ్ కమిషన్ (APHRC)</h2>
+        <ul>
+            <li><strong>సెక్షన్ 21 (ఐచ్చికం):</strong> 1993 మానవ హక్కుల చట్టంలోని సెక్షన్ 21 ప్రకారం రాష్ట్ర మానవ హక్కుల కమిషన్ ఏర్పాటు చేయడం ఐచ్చికమైనందున కొన్ని రాష్ట్రాలు ఏర్పాటు చేయలేదు.</li>
+            <li><strong>ఆంధ్రప్రదేశ్ రాష్ట్ర మానవ హక్కుల కమిషన్:</strong> 1993 చట్టం ప్రకారం <strong>2005 ఆగస్టు 11న</strong> జారీ చేసిన గెజిట్ ద్వారా ఏర్పాటు చేసి, <strong>2005 ఆగస్టు 12</strong> నుండి పనిచేయడం ప్రారంభించింది.</li>
+            <li><strong>నియామకం & అర్హతలు:</strong> గవర్నర్ నియమిస్తారు. హైకోర్టు మాజీ ప్రధాన న్యాయమూర్తి లేదా మాజీ న్యాయమూర్తి చైర్మన్ గా ఉంటారు. సభ్యులుగా హైకోర్టు న్యాయమూర్తి/మాజీ న్యాయమూర్తి లేదా 7 ఏళ్ల జిల్లా జడ్జి అనుభవం ఉన్న వ్యక్తి మరియు మానవ హక్కుల కోసం పాటుపడిన వ్యక్తి ఉంటారు.</li>
+            <li><strong>ఎంపిక కమిటీ:</strong> <strong>రాష్ట్ర ముఖ్యమంత్రి (అధ్యక్షుడు)</strong>, శాసనసభ స్పీకర్, రాష్ట్ర హోంశాఖ మంత్రి, శాసనసభ ప్రతిపక్ష నాయకుడు.</li>
+            <li><strong>పదవీకాలం:</strong> <strong>3 సంవత్సరాలు లేదా గరిష్ట వయోపరిమితి 70 సంవత్సరాలు</strong>. (2019 సవరణ తర్వాత CEO చైర్‌పర్సన్ నియంత్రణకు లోబడి న్యాయవిధులు తప్ప పరిపాలన, ఆర్థిక విధులు నిర్వహిస్తారు).</li>
+            <li><strong>ఆంధ్రప్రదేశ్ రాష్ట్ర మానవ హక్కుల కమిషన్ చైర్మన్లు:</strong>
+                <br>• మొదటి చైర్మన్: <strong>జస్టిస్ సుభాష్ రెడ్డి</strong> (2005–2012)
+                <br>• రెండవ చైర్మన్: <strong>జస్టిస్ నిసార్ అహ్మద్ కక్రు</strong>
+                <br>• నోట్స్ ప్రకారం పేర్కొన్న చైర్మన్: <strong>జస్టిస్ ఎం. సీతారామమూర్తి</strong>
+            </li>
+        </ul>
+    </div>
+
+    
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

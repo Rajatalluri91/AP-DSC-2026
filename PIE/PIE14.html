@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ఉచిత నిర్బంధ విద్యకు బాలల హక్కుల చట్టం – 2009 (RTE Act) - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #065f46, #0d9488);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #065f46);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #0d9488;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-teal);
+            color: #fff;
+            border-color: var(--accent-teal);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-teal);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.purple { border-left-color: var(--accent-purple); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.42rem;
+            color: var(--accent-teal);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.green h2 { color: var(--accent-green); }
+        .card.purple h2 { color: var(--accent-purple); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.18rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.purple ul li::before { color: var(--accent-purple); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-blue);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(13, 148, 136, 0.14);
+            color: var(--accent-teal);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-teal);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-teal);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ఉచిత నిర్బంధ విద్యకు బాలల హక్కుల చట్టం – 2009 (RTE Act)</h1>
+    <p>చారిత్రక నేపథ్యం, 86వ సవరణ, 7 అధ్యాయాలు – 38 సెక్షన్లు, అనుబంధ షెడ్యూల్ & AP RTE రూల్స్ – 2010</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#history">1. చారిత్రక నేపథ్యం & ముఖ్య తేదీలు</a>
+            <a href="#ch1">2. అధ్యాయం 1 (సెక్షన్లు 1–2: నిర్వచనాలు)</a>
+            <a href="#ch2">3. అధ్యాయం 2 (సెక్షన్లు 3–5: విద్యా హక్కు)</a>
+            <a href="#ch3">4. అధ్యాయం 3 (సెక్షన్లు 6–11: ప్రభుత్వ విధులు)</a>
+            <a href="#ch4">5. అధ్యాయం 4 (సెక్షన్లు 12–28: బడులు & టీచర్లు)</a>
+            <a href="#ch5-6-7">6. అధ్యాయాలు 5, 6, 7 (సెక్షన్లు 29–38)</a>
+            <a href="#schedule">7. అనుబంధ షెడ్యూల్ (PTR, పని దినాలు & గంటలు)</a>
+            <a href="#ap-rte">8. ఆంధ్రప్రదేశ్ బాలల హక్కుల చట్టం – 2010</a>
+        </div>
+    </div>
+
+    <!-- 1. చారిత్రక నేపథ్యం & ముఖ్య తేదీలు -->
+    <div class="card" id="history">
+        <h2>1. చారిత్రక నేపథ్యం, 86వ సవరణ & ముఖ్య తేదీలు</h2>
+        <ul>
+            <li><strong>ఆదేశిక సూత్రాలు (భాగం–4, ఆర్టికల్ 45):</strong> భారతదేశానికి స్వాతంత్ర్యం వచ్చిన తర్వాత సంపూర్ణ అక్షరాస్యత సాధించాలని రాజ్యాంగంలోని 4వ భాగంలో ఉన్న ఆదేశిక సూత్రాలలోని <strong>45వ ఆర్టికల్</strong> 6 నుండి 14 సంవత్సరాల బాలబాలికలకు ఉచిత నిర్బంధ విద్యను అందించాలని పేర్కొంది. కానీ ఆదేశిక సూత్రాలకు న్యాయ సంరక్షణ లేకపోవడం వల్ల అమలు చేయలేకపోయారు.</li>
+            <li><strong>1911 – గోపాలకృష్ణ గోఖలే తీర్మానం:</strong> స్వాతంత్ర్యానికి పూర్వం <strong>1911 సంవత్సరంలో</strong> శాసనమండలిలో ఉచిత నిర్బంధ విద్యా హక్కు గురించి తీర్మానాన్ని ప్రవేశపెట్టిన వ్యక్తి <strong>గోపాలకృష్ణ గోఖలే</strong> (ఆ బిల్లు వీగిపోయింది). <em>"విధి నిర్వహణ సమయంలో కృషి చేయకపోవడం కంటే కృషి చేసి విఫలం కావడమే మంచిది"</em> అని గోఖలే తెలిపారు.</li>
+            <li><strong>2002 – జస్టిస్ వెంకటాచలయ్య కమిషన్:</strong> స్వాతంత్ర్యానంతరం 2002లో <strong>జస్టిస్ వెంకటాచలయ్య</strong> ఆధ్వర్యంలో నియమించబడిన <strong>రాజ్యాంగ సమీక్ష కమిషన్</strong> చేసిన ప్రధాన తీర్మానాలు:
+                <br>1. 6 నుండి 14 సంవత్సరాల లోపు ప్రతి శిశువుకు ఉచిత విద్యను పొందే హక్కు కలదు.
+                <br>2. విద్యా హక్కును <strong>ఆర్టికల్ 21(A)</strong> క్రింద చేర్చాలి.
+                <br>3. 14 సంవత్సరాలు వచ్చేవరకు ఉచితంగా విద్యను పొందే హక్కు కల్పించాలి.
+                <br>4. బాలికలు, SC, ST లకు గరిష్టంగా <strong>18 సంవత్సరాల వరకు</strong> ఉచిత విద్యా హక్కు కల్పించాలని సిఫారసు చేసింది.
+            </li>
+            <li><strong>86వ రాజ్యాంగ సవరణ (2002):</strong> జస్టిస్ వెంకటాచలయ్య కమిటీ సిఫారసుల మేరకు <strong>2002లో 86వ రాజ్యాంగ సవరణ</strong> ద్వారా 3 మార్పులు చేశారు:
+                <br>• <strong>ఆర్టికల్ 21(A):</strong> 6–14 ఏళ్ల పిల్లలకు ఉచిత నిర్బంధ విద్యను <strong>ప్రాథమిక హక్కు</strong>గా చేర్చారు.
+                <br>• <strong>ఆర్టికల్ 51(A)(k):</strong> 6–14 ఏళ్ల లోపు పిల్లలందరినీ తల్లిదండ్రులు తప్పనిసరిగా బడికి పంపించాలని తెలిపే <strong>11వ ప్రాథమిక విధి</strong>ని చేర్చారు.
+                <br>• <strong>ఆర్టికల్ 45 సవరణ:</strong> 6 సంవత్సరాల లోపు చిన్నారులకు పూర్వ ప్రాథమిక విద్య & సంరక్షణ అందించాలని మార్చారు.
+            </li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>RTE చట్టం – 2009 ముఖ్య తేదీలు & నిర్మాణం:</h3>
+            <ul>
+                <li><strong>రాజ్యసభ ఆమోదం పొందిన తేదీ:</strong> <span class="badge">2009 జూలై 20</span></li>
+                <li><strong>లోక్ సభ ఆమోదం పొందిన తేదీ:</strong> <span class="badge">2009 ఆగస్టు 4</span></li>
+                <li><strong>రాష్ట్రపతి ఆమోదం పొందిన తేదీ:</strong> <span class="badge">2009 ఆగస్టు 26</span></li>
+                <li><strong>గెజిట్ లో ముద్రించబడిన తేదీ:</strong> <span class="badge">2009 ఆగస్టు 27</span></li>
+                <li><strong>దేశవ్యాప్తంగా అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">2010 ఏప్రిల్ 1</span></li>
+                <li><strong>చట్టం నిర్మాణం:</strong> మొత్తం <strong>7 అధ్యాయాలు (Chapters), 38 సెక్షన్లు (Sections), 1 షెడ్యూల్ (Schedule)</strong> ఉన్నాయి.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. అధ్యాయం 1 -->
+    <div class="card blue" id="ch1">
+        <h2>2. అధ్యాయం 1: చట్టం పేరు, పరిధి & నిర్వచనాలు (సెక్షన్లు 1 – 2)</h2>
+        <ul>
+            <li><strong>సెక్షన్ 1:</strong> ఈ చట్టాన్ని <em>"ఉచిత నిర్బంధ విద్యకు బాలల హక్కుల చట్టం – 2009"</em> అని పిలుస్తారు. ఇది <strong>2010 ఏప్రిల్ 1</strong> నుండి దేశమంతా అమలులోకి వచ్చింది (అప్పటి జమ్మూ కాశ్మీర్ మినహా).</li>
+            <li><strong>సెక్షన్ 2 (ముఖ్య పదాల నిర్వచనాలు):</strong>
+                <br>• <strong>సంబంధిత ప్రభుత్వం:</strong> కేంద్ర ప్రభుత్వం గానీ, రాష్ట్ర ప్రభుత్వం గానీ లేదా కేంద్ర పాలిత ప్రభుత్వం.
+                <br>• <strong>క్యాపిటేషన్ రుసుము:</strong> బడి ప్రకటించిన రుసుము కాకుండా, ఇతర రూపాలలో వసూలు చేసే చందాలు, విరాళాలు, చెల్లింపులు.
+                <br>• <strong>బాలలు:</strong> <strong>6 నుండి 14 సంవత్సరాల</strong> లోపు బాలబాలికలు.
+                <br>• <strong>ప్రతికూల వర్గాలు (Disadvantaged Groups):</strong> SC, ST లు మరియు సామాజికంగా, విద్యాపరంగా వెనకబడిన తెగల పిల్లలు.
+                <br>• <strong>బలహీన వర్గాలు (Weaker Sections):</strong> సంబంధిత ప్రభుత్వ ప్రకటన ద్వారా నిర్ణయించిన కనీస మొత్తం కంటే వార్షిక ఆదాయం తక్కువగా ఉన్న పిల్లలు.
+                <br>• <strong>ప్రాథమిక విద్య:</strong> <strong>1 నుండి 8 తరగతుల</strong> మధ్య విద్య.
+                <br>• <strong>సంరక్షకులు:</strong> తల్లిదండ్రులు లేదా దత్తత తీసుకున్న సంరక్షకులు.
+                <br>• <strong>స్థానిక ప్రభుత్వాలు:</strong> నగరపాలక సంస్థలు, పురపాలక సంఘాలు మరియు పంచాయతీ సంస్థలు.
+                <br>• <strong>జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR):</strong> బాలల హక్కుల సంరక్షణ చట్టం 2005 లోని సెక్షన్ 3 ప్రకారం ఏర్పాటు చేయబడిన కమిషన్.
+                <br>• <strong>ప్రత్యేక వర్గీకరణకు చెందిన బడులు:</strong> కేంద్రీయ విద్యాలయాలు, నవోదయ పాఠశాలలు, సైనిక పాఠశాలలు మరియు ప్రభుత్వ ప్రకటన ద్వారా గుర్తించిన బడులు.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 3. అధ్యాయం 2 -->
+    <div class="card green" id="ch2">
+        <h2>3. అధ్యాయం 2: ఉచిత నిర్బంధ విద్యా హక్కు (సెక్షన్లు 3 – 5)</h2>
+        <ul>
+            <li><strong>సెక్షన్ 3 (ఉచిత నిర్బంధ విద్యా హక్కు):</strong> 6 నుండి 14 సంవత్సరాల లోపు పిల్లలకు వారి పరిసరాలలోనే ప్రాథమిక విద్యను పూర్తి చేసే వరకు ఉచిత నిర్బంధ విద్యను పొందే హక్కు కలదు. ఎలాంటి రుసుము, చార్జీలు చెల్లించవలసిన అవసరం లేదు. వికలాంగులకు కూడా ప్రాథమిక విద్యను పొందే హక్కు కలదు.</li>
+            <li><strong>సెక్షన్ 4 (వయసుకు తగిన తరగతిలో ప్రవేశం):</strong> 6 సంవత్సరాలు నిండిన బాలబాలికలు బడిలో చేరకపోయినా, వారు చేరిన తర్వాత వారి <strong>వయసుకు తగిన తరగతులలో (Age-appropriate class)</strong> చేర్పించాలి. ఆలస్యంగా బడిలో చేరిన వారికి <strong>3 నెలలు కనీస ప్రత్యేక శిక్షణ</strong> ఇవ్వాలి మరియు 14 సంవత్సరాలు దాటినా కూడా ప్రాథమిక విద్య పూర్తయ్యే వరకు అవకాశం కల్పించాలి.</li>
+            <li><strong>సెక్షన్ 5 (బదిలీ ధృవీకరణ పత్రం - TC):</strong> వివిధ కారణాల చేత విద్యార్థి వేరే పాఠశాలకు బదిలీ కోరుకుంటే బదిలీ ధృవీకరణ పత్రాన్ని (TC) సులువుగా, భేషరతుగా పొందే హక్కు ఉంటుంది. <strong>TC లేదనే కారణంతో విద్యార్థి ప్రవేశాన్ని నిరాకరించకూడదు.</strong></li>
+        </ul>
+    </div>
+
+    <!-- 4. అధ్యాయం 3 -->
+    <div class="card orange" id="ch3">
+        <h2>4. అధ్యాయం 3: ప్రభుత్వాలు, తల్లిదండ్రుల విధులు (సెక్షన్లు 6 – 11)</h2>
+        <ul>
+            <li><strong>సెక్షన్ 6 (పాఠశాలల ఏర్పాటు):</strong> చట్టం అమల్లోకి వచ్చిన <strong>3 సంవత్సరాల లోపు</strong> ఆవాస ప్రాంతంలో <strong>1 కిలోమీటర్</strong> పరిధిలో ప్రాథమిక పాఠశాల (1–5), <strong>3 కిలోమీటర్ల</strong> పరిధిలో ప్రాథమికోన్నత పాఠశాల (6–8) ను సంబంధిత లేదా స్థానిక ప్రభుత్వాలు ఏర్పాటు చేయాలి.</li>
+            <li><strong>సెక్షన్ 7 (నిధుల కేటాయింపు):</strong> చట్టం అమలుకు కేంద్ర, రాష్ట్ర ప్రభుత్వాలు నిధులను పంచుకోవాలి:
+                <br>• సాధారణ రాష్ట్రాలకు కేంద్ర–రాష్ట్ర నిష్పత్తి: <strong>65 : 35</strong>
+                <br>• ఈశాన్య రాష్ట్రాలకు కేంద్ర–రాష్ట్ర నిష్పత్తి: <strong>90 : 10</strong>
+            </li>
+            <li><strong>సెక్షన్ 8 (సంబంధిత / రాష్ట్ర ప్రభుత్వ బాధ్యతలు):</strong> 6–14 ఏళ్ల పిల్లలందరినీ గుర్తించి ఉచిత నిర్బంధ విద్య అందించడం, బడి మానేసిన వారికి 3 నెలల ప్రత్యేక శిక్షణ ఇవ్వడం, టీచర్లకు శిక్షణ, పాఠశాలల్లో మౌలిక వసతులు కల్పించడం, పాఠ్యప్రణాళికలు సిఫారసు చేయడం.</li>
+            <li><strong>సెక్షన్ 9 (స్థానిక ప్రభుత్వ విధులు):</strong> సెక్షన్ 8 లోని విధులతో పాటు తమ పరిధిలో నివసిస్తున్న 14 ఏళ్ల లోపు బాలలందరి రికార్డులను నిర్వహించడం, <strong>వలస కుటుంబాల పిల్లలు</strong> బడిలో ప్రవేశం పొందేలా చూడటం.</li>
+            <li><strong>సెక్షన్ 10 (తల్లిదండ్రుల బాధ్యత):</strong> ప్రాథమిక పాఠశాలలో తమ పిల్లలను చేర్పించడం ప్రతి తల్లిదండ్రులు మరియు సంరక్షకుల బాధ్యత.</li>
+            <li><strong>సెక్షన్ 11 (పూర్వ ప్రాథమిక విద్య):</strong> <strong>3 సంవత్సరాలు నిండిన బాలబాలికలకు 6 సంవత్సరాలు నిండే వరకు</strong> పాఠశాలకు సిద్ధం చేయడానికి ఉచిత పూర్వ పాఠశాల విద్యను (Pre-school education) సంబంధిత, స్థానిక ప్రభుత్వం ఏర్పాటు చేయాలి.</li>
+        </ul>
+    </div>
+
+    <!-- 5. అధ్యాయం 4 -->
+    <div class="card purple" id="ch4">
+        <h2>5. అధ్యాయం 4: బడులు, ఉపాధ్యాయుల బాధ్యతలు (సెక్షన్లు 12 – 28)</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>సెక్షన్లు 12 – 19 (పాఠశాలల నియమాలు & జరిమానాలు)</strong>
+                 <strong>సెక్షన్ 12 (25% రిజర్వేషన్):</strong> ప్రభుత్వ బడులు పూర్తిగా ఉచిత విద్య అందించాలి. ఎయిడెడ్ బడులు గ్రాంట్ శాతానికి తగ్గకుండా (కనీసం 25%) ఉచిత విద్య ఇవ్వాలి. <b>పూర్తి ప్రైవేటు బడులు బలహీన, ప్రతికూల వర్గాల పిల్లలకు 1వ తరగతిలో 25% సీట్లలో ఉచిత విద్య అందించాలి</b> (ప్రభుత్వం ఆ ఖర్చులను రీయింబర్స్ చేస్తుంది).<br>
+                 <strong>సెక్షన్ 13 (క్యాపిటేషన్ ఫీజు & స్క్రీనింగ్ టెస్ట్ నిషేధం):</strong> క్యాపిటేషన్ ఫీజు వసూలు చేస్తే <b>వసూలు చేసిన దానికి 10 రెట్లు జరిమానా</b>. ఎంపిక పరీక్ష నిర్వహిస్తే <b>మొదటిసారి ₹25,000, రెండోసారి నుండి ప్రతిసారి ₹50,000 జరిమానా</b>.<br>
+                 <strong>సెక్షన్ 14 (వయసు నిర్ధారణ):</strong> 1886 జనన మరణాల చట్టం ప్రకారం జనన ధృవీకరణ పత్రం ఆధారంగా వయసు నిర్ధారించాలి. <b>పత్రం లేదన్న కారణంతో ప్రవేశాన్ని తిరస్కరించకూడదు</b> (తల్లిదండ్రుల ధృవీకరణతో చేర్చుకోవాలి).<br>
+                 <strong>సెక్షన్ 15 (ప్రవేశ గడువు):</strong> విద్యా సంవత్సరం ప్రారంభంలోనే కాకుండా పెంచిన గడువు తీరిన తర్వాత వచ్చినా ప్రవేశాన్ని తిరస్కరించకూడదు.<br>
+                 <strong>సెక్షన్ 16 (No Detention Policy):</strong> ప్రవేశం పొందిన వారిని సరిగా చదవలేదని అదే తరగతిలో కొనసాగించకూడదు లేదా బడి నుండి తీసివేయకూడదు.<br>
+                 <strong>సెక్షన్ 17 (శిక్షల నిషేధం):</strong> పిల్లలను శారీరకంగా శిక్షించడం, మానసికంగా వేధించడం నేరం (సంప్రదించవలసిన హెల్ప్‌లైన్ నంబర్: <b>1098</b>).<br>
+                 <strong>సెక్షన్ 18 (గుర్తింపు తప్పనిసరి):</strong> గుర్తింపు లేకుండా పాఠశాల నడిపితే <b>మొదటిసారి ₹1,00,000 జరిమానా, కొనసాగితే రోజుకు ₹10,000 జరిమానా</b>.<br>
+                 <strong>సెక్షన్ 19 (ప్రమాణాలు):</strong> పాఠశాలలు చట్టం అమలులోకి వచ్చిన <b>3 సంవత్సరాల లోపు</b> నియమ ప్రమాణాలు కలిగి ఉండాలి.
+            </div>
+
+            <div class="mini-box">
+                <strong>సెక్షన్లు 20 – 28 (SMC & ఉపాధ్యాయుల విధులు)</strong>
+                 <strong>సెక్షన్ 20:</strong> షెడ్యూల్ లోని నియమాలు, ప్రమాణాలను సవరించే అధికారం కేంద్ర ప్రభుత్వానికి ఉంది.<br>
+                 <strong>సెక్షన్ 21 (బడి యాజమాన్య సంఘం - SMC):</strong> ప్రైవేట్ బడులు మినహా మిగతా పాఠశాలల్లో చట్టం అమలులోకి వచ్చిన <b>6 నెలల లోపు SMC</b> ఏర్పాటు చేయాలి. ఇందులో <b>3/4 వంతు (75%) సభ్యులు తల్లిదండ్రులే</b> ఉండాలి; అందులో <b>50% మహిళలు</b> ఉండాలి. తల్లిదండ్రులలో ఒకరు చైర్మన్, మరొకరు వైస్ చైర్మన్; ప్రధానోపాధ్యాయుడు కన్వీనర్.<br>
+                 <strong>సెక్షన్ 22 (బడి అభివృద్ధి ప్రణాళిక - SDP):</strong> SMC సూచించిన విధంగా బడి అభివృద్ధి ప్రణాళిక తయారు చేయాలి.<br>
+                 <strong>సెక్షన్ 23 (టీచర్ల అర్హతలు):</strong> NCTE నిర్ధారించిన కనీస అర్హతలు మరియు TET అర్హత ఉండాలి (5 సంవత్సరాల లోపు అర్హతలు పూర్తి చేయాలి).<br>
+                 <strong>సెక్షన్ 24 (టీచర్ల విధులు):</strong> సమయపాలన, సకాలంలో సిలబస్ పూర్తి చేయడం, తల్లిదండ్రులకు పిల్లల అభ్యసన పురోగతి తెలియజేయడం.<br>
+                 <strong>సెక్షన్ 25 (PTR):</strong> 6 నెలల లోపు విద్యార్థి-ఉపాధ్యాయ నిష్పత్తి ఉండేలా చూడాలి. ఉపాధ్యాయులను ఇతర బడులు/కార్యాలయాల్లో పని చేయించకూడదు.<br>
+                 <strong>సెక్షన్ 26 (ఖాళీలు):</strong> పాఠశాలలలో ఉపాధ్యాయ ఖాళీలు <b>10 శాతానికి</b> మించకుండా చూడాలి.<br>
+                 <strong>సెక్షన్ 27 (విద్యేతర పనుల నిషేధం):</strong> <b>1. జనాభా గణన (Census), 2. ఎన్నికల విధులు, 3. ప్రకృతి వైపరీత్యాల సహాయ పనులు</b> కాకుండా ఏ విద్యేతర పనులకు టీచర్లను వినియోగించరాదు.<br>
+                 <strong>సెక్షన్ 28:</strong> ఏ ఉపాధ్యాయుడు ప్రైవేట్ ట్యూషన్లు చెప్పరాదు.
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. అధ్యాయాలు 5, 6, 7 -->
+    <div class="card rose" id="ch5-6-7">
+        <h2>6. అధ్యాయాలు 5, 6, 7: పాఠ్యప్రణాళిక, బాలల హక్కులు & ఇతర అంశాలు (సెక్షన్లు 29 – 38)</h2>
+        <ul>
+            <li><strong>అధ్యాయం – 5 (పాఠ్యప్రణాళిక & మూల్యాంకనం):</strong>
+                <br>• <strong>సెక్షన్ 29:</strong> సంబంధిత ప్రభుత్వం ప్రకటన ద్వారా ప్రాథమిక విద్యకు పాఠ్యప్రణాళిక, మూల్యాంకన విధానాన్ని (CCE) నిర్ధారిస్తుంది.
+                <br>• <strong>సెక్షన్ 30:</strong> ప్రాథమిక విద్య పూర్తయ్యే వరకు బాలలు ఎటువంటి <strong>బోర్డు పరీక్షలకు హాజరు కావలసిన అవసరం లేదు</strong>. పూర్తయిన తర్వాత ధృవీకరణ పత్రం జారీ చేయాలి.
+            </li>
+            <li><strong>అధ్యాయం – 6 (బాలల హక్కుల సంరక్షణ):</strong>
+                <br>• <strong>సెక్షన్ 31:</strong> 2007లో ఏర్పడిన <strong>జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR)</strong> కు ఈ చట్టం పర్యవేక్షణను అప్పగించారు.
+                <br>• <strong>సెక్షన్ 32:</strong> బాలల హక్కులపై ఫిర్యాదు అందిన <strong>3 నెలల లోపు</strong> స్థానిక ప్రభుత్వం విచారణ చేపట్టి చర్యలు తీసుకోవాలి. సంతృప్తి చెందకపోతే రాష్ట్ర లేదా జాతీయ కమిషన్ కు అప్పీల్ చేసుకోవచ్చు.
+                <br>• <strong>సెక్షన్ 33:</strong> కేంద్ర ప్రభుత్వం <strong>15 మందికి మించకుండా జాతీయ సలహా సంఘాన్ని (NAC)</strong> ఏర్పాటు చేయాలి.
+                <br>• <strong>సెక్షన్ 34:</strong> రాష్ట్ర ప్రభుత్వం <strong>15 మందికి మించకుండా రాష్ట్ర సలహా సంఘాన్ని (SAC)</strong> ఏర్పాటు చేయాలి.
+            </li>
+            <li><strong>అధ్యాయం – 7 (ఇతర అంశాలు):</strong>
+                <br>• <strong>సెక్షన్ 35:</strong> చట్టం అమలు కోసం కేంద్రం రాష్ట్రాలకు, రాష్ట్రం స్థానిక సంస్థలకు/SMC లకు మార్గదర్శక సూత్రాలు జారీ చేయవచ్చు.
+                <br>• <strong>సెక్షన్ 36:</strong> విద్యా సంబంధ నేరాలకు సంబంధిత అధికారి ఆమోదం పొందిన తర్వాతే ప్రాసిక్యూషన్ చేపట్టాలి.
+                <br>• <strong>సెక్షన్ 37:</strong> సదుద్దేశంతో (Good faith) చేపట్టిన చర్యలపై దావా లేదా చట్టపరమైన ప్రొసీడింగ్స్ చేపట్టడానికి వీలులేదు.
+                <br>• <strong>సెక్షన్ 38:</strong> చట్టం అమలు కోసం సంబంధిత ప్రభుత్వం నియమాలు (Rules) రూపొందించవచ్చు.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 7. అనుబంధ షెడ్యూల్ -->
+    <div class="card" id="schedule">
+        <h2>7. అనుబంధ షెడ్యూల్: ఉపాధ్యాయ-విద్యార్థి నిష్పత్తి, పని దినాలు & బోధనా గంటలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>1 నుండి 5 తరగతులకు (ప్రాథమిక స్థాయి)</strong>
+                 <strong>ఉపాధ్యాయ–విద్యార్థి నిష్పత్తి (PTR):</strong> <b>1 : 30</b><br>
+                 <strong>0 – 60 విద్యార్థులు:</strong> 2 ఉపాధ్యాయులు<br>
+                 <strong>61 – 90 విద్యార్థులు:</strong> 3 ఉపాధ్యాయులు<br>
+                 <strong>91 – 120 విద్యార్థులు:</strong> 4 ఉపాధ్యాయులు<br>
+                 <strong>121 – 200 విద్యార్థులు:</strong> 5 ఉపాధ్యాయులు<br>
+                 <strong>150 కి మించితే:</strong> 1 ప్రధానోపాధ్యాయుడు + 5 గురు ఉపాధ్యాయులు<br>
+                 <strong>200 కి మించితే:</strong> 1 ప్రధానోపాధ్యాయుడు + <b>1 : 40 నిష్పత్తిలో</b> ఉపాధ్యాయులు<br>
+                 <strong>పని దినాలు:</strong> సంవత్సరానికి <b>200 పని దినాలు</b><br>
+                 <strong>బోధనా గంటలు:</strong> సంవత్సరానికి <b>800 బోధనా గంటలు</b>
+            </div>
+
+            <div class="mini-box">
+                <strong>6 నుండి 8 తరగతులకు (ప్రాథమికోన్నత స్థాయి)</strong>
+                 <strong>ఉపాధ్యాయ–విద్యార్థి నిష్పత్తి (PTR):</strong> <b>1 : 35</b> (కనీసం ప్రతి 35 మంది విద్యార్థులకు ఒక ఉపాధ్యాయుడు).<br>
+                 ప్రతి తరగతికి ఒక ఉపాధ్యాయుడు; <b>విజ్ఞాన శాస్త్రం & గణితం, సామాజిక శాస్త్రం, భాషలకు</b> తప్పనిసరిగా ఉపాధ్యాయులు ఉండాలి.<br>
+                 <strong>100 మంది విద్యార్థులు దాటితే:</strong> ఒక పూర్తికాల ప్రధానోపాధ్యాయుడు (Full-time HM) మరియు <b>1. చిత్రకళ (Art), 2. ఆరోగ్యం & వ్యాయామ విద్య, 3. వృత్తి విద్య</b> అంశాలకు పార్ట్ టైం బోధకులు ఉండాలి.<br>
+                 <strong>పని దినాలు:</strong> సంవత్సరానికి <b>220 పని దినాలు</b><br>
+                 <strong>బోధనా గంటలు:</strong> సంవత్సరానికి <b>1,000 బోధనా గంటలు</b><br>
+                 <strong>వారానికి పని గంటలు:</strong> ఉపాధ్యాయుడు వారానికి తయారీ గంటలతో కలిపి <b>45 బోధనా గంటలు</b> పనిచేయాలి.
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. ఆంధ్రప్రదేశ్ నిర్బంధ విద్యకు బాలల హక్కుల చట్టం – 2010 -->
+    <div class="card green" id="ap-rte">
+        <h2>8. ఆంధ్రప్రదేశ్ నిర్బంధ విద్యకు బాలల హక్కుల నిబంధనలు – 2010</h2>
+        <ul>
+            <li>ఆంధ్రప్రదేశ్ ప్రభుత్వం 2009 విద్యా హక్కు చట్టానికి అనుగుణంగా ఉచిత నిర్బంధ విద్యకు బాలల హక్కుల నిబంధనలను రూపొందించింది.</li>
+            <li><strong>అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">2010 ఏప్రిల్ 1</span></li>
+            <li><strong>బాలలు అనగా:</strong> <strong>6 – 14 సంవత్సరాల</strong> మధ్య వయస్సు ఉన్నవారు.</li>
+            <li><strong>ఎలిమెంటరీ పాఠశాలలు అనగా:</strong> <strong>1 – 8 తరగతులు</strong>.</li>
+            <li><strong>ప్రతికూల పరిస్థితులలోని సమూహాల బాలలు:</strong> SC, ST, అనాథ బాలలు, వీధి బాలలు, వలస వచ్చిన పిల్లలు, ప్రత్యేక అవసరాలు గల పిల్లలు (CWSN), HIV బాధిత బాలలు.</li>
+            <li><strong>ఆదాయ పరిమితి:</strong> బలహీన వర్గాల ప్రవేశానికి వార్షికాదాయం <strong>₹60,000</strong> కు మించి ఉన్నవారు అర్హులు కాదు (₹60,000 లోపు ఉండాలి).</li>
+            <li><strong>బాల్యారంభ సంరక్షణ కేంద్రాలు (ECCE):</strong> <strong>3 నుండి 5 సంవత్సరాల</strong> పిల్లలకు పూర్వ ప్రాథమిక విద్యను అందించే కేంద్రాలను బాల్యారంభ సంరక్షణ కేంద్రాలు అంటారు.</li>
+            <li>ఆంధ్రప్రదేశ్ పంచాయతీరాజ్ చట్టం <strong>1994</strong> ప్రకారం ఏర్పాటు చేయబడిన దానిని గ్రామపంచాయతీ అని పిలుస్తారు.</li>
+            <li>ఆంధ్రప్రదేశ్ విద్యా హక్కు నిబంధనల ప్రకారం ప్రతి పాఠశాలలో <strong>పాఠశాల యాజమాన్య కమిటీ (SMC)</strong> ఏర్పాటు చేయాలి.</li>
+        </ul>
+    </div>
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

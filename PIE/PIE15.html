@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>బాలల హక్కులు, CRC (54 ప్రకరణలు), NCPCR & బాలల చట్టాలు - AP DSC / TRT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #6d28d9, #4f46e5);
+            --header-text: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #2563eb;
+            --accent-green: #059669;
+            --accent-purple: #7c3aed;
+            --accent-orange: #d97706;
+            --accent-teal: #0d9488;
+            --accent-rose: #e11d48;
+            --sub-bg: #f8fafc;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --text-color: #f1f5f9;
+            --card-bg: #1e293b;
+            --header-bg: linear-gradient(135deg, #0f172a, #4c1d95);
+            --header-text: #f8fafc;
+            --border-color: #334155;
+            --accent-blue: #60a5fa;
+            --accent-green: #34d399;
+            --accent-purple: #a78bfa;
+            --accent-orange: #fbbf24;
+            --accent-teal: #2dd4bf;
+            --accent-rose: #fb7185;
+            --sub-bg: #263345;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mandali', 'Noto Sans Telugu', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.75;
+            font-size: 18px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: var(--header-text);
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+        }
+
+        /* Theme Toggle Switch */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 30px;
+            position: relative;
+            width: 58px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #cbd5e1;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6px;
+            font-size: 14px;
+        }
+
+        .slider:before {
+            background-color: #ffffff;
+            bottom: 3px;
+            content: "";
+            height: 24px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 24px;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        input:checked + .slider {
+            background-color: #7c3aed;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Quick Navigation */
+        .toc-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .toc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .toc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .toc-links a {
+            text-decoration: none;
+            background: var(--sub-bg);
+            color: var(--text-color);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .toc-links a:hover {
+            background: var(--accent-purple);
+            color: #fff;
+            border-color: var(--accent-purple);
+        }
+
+        /* Content Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--accent-purple);
+        }
+
+        .card.blue { border-left-color: var(--accent-blue); }
+        .card.green { border-left-color: var(--accent-green); }
+        .card.orange { border-left-color: var(--accent-orange); }
+        .card.teal { border-left-color: var(--accent-teal); }
+        .card.rose { border-left-color: var(--accent-rose); }
+
+        .card h2 {
+            font-size: 1.42rem;
+            color: var(--accent-purple);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--border-color);
+        }
+
+        .card.blue h2 { color: var(--accent-blue); }
+        .card.green h2 { color: var(--accent-green); }
+        .card.orange h2 { color: var(--accent-orange); }
+        .card.teal h2 { color: var(--accent-teal); }
+        .card.rose h2 { color: var(--accent-rose); }
+
+        .sub-section {
+            background: var(--sub-bg);
+            padding: 15px 18px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .sub-section h3 {
+            font-size: 1.18rem;
+            color: var(--accent-orange);
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+        }
+
+        ul li::before {
+            content: "➤";
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-size: 0.9rem;
+            top: 2px;
+        }
+
+        .card.blue ul li::before { color: var(--accent-blue); }
+        .card.green ul li::before { color: var(--accent-green); }
+        .card.orange ul li::before { color: var(--accent-orange); }
+        .card.teal ul li::before { color: var(--accent-teal); }
+        .card.rose ul li::before { color: var(--accent-rose); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 12px 0;
+        }
+
+        .mini-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 7px 8px;
+            border-radius: 10px;
+        }
+
+        .mini-box strong {
+            color: var(--accent-blue);
+            display: block;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.14);
+            color: var(--accent-purple);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 9px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--accent-purple);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.3rem; padding-right: 65px; text-align: left; }
+            header p { text-align: left; font-size: 0.9rem; }
+            .card { padding: 16px; }
+            body { font-size: 16.5px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>బాలల హక్కులు (Child Rights – CRC), NCPCR & బాలల చట్టాలు</h1>
+    <p>1924 & 1959 ప్రకటనలు, 1989 CRC ఒడంబడిక (54 ప్రకరణలు), 4 ప్రధాన హక్కులు, NCPCR, POCSO</p>
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox" title="డార్క్ / లైట్ మోడ్ మార్చండి">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider">
+                <span>☀️</span>
+                <span>🌙</span>
+            </div>
+        </label>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- విషయ సూచిక -->
+    <div class="toc-card" id="top">
+        <div class="toc-title">📑 పాఠ్యాంశ విభాగాల సూచిక</div>
+        <div class="toc-links">
+            <a href="#history">1. బాలల హక్కుల చరిత్ర & 1959 ప్రకటన</a>
+            <a href="#crc-structure">2. చైల్డ్ రైట్స్ కన్వెన్షన్ (CRC – 1989) నిర్మాణం</a>
+            <a href="#crc-articles">3. CRC లోని ముఖ్య ప్రకరణలు (1–42)</a>
+            <a href="#four-rights">4. 4 రకాల ప్రధాన బాలల హక్కులు</a>
+            <a href="#ncpcr">5. జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR)</a>
+            <a href="#child-acts">6. బాలల సంరక్షణ & కార్మిక నిషేధ చట్టాలు (POCSO, 2006 చట్టం)</a>
+            
+        </div>
+    </div>
+
+    <!-- 1. బాలల హక్కుల చరిత్ర & 1959 ప్రకటన -->
+    <div class="card" id="history">
+        <h2>1. బాలల హక్కులు – చరిత్ర & 1959 ఐక్యరాజ్యసమితి ప్రకటన</h2>
+        <ul>
+            <li><strong>1924 – నానాజాతి సమితి (League of Nations):</strong> పుట్టుకతోనే బాలలకు హక్కులు ఉంటాయని, వాటిని ప్రతి రాజ్యం గుర్తించి కాపాడాలని నానాజాతి సమితి <strong>1924 సంవత్సరంలో</strong> తొలిసారిగా బాలల హక్కుల గురించి ప్రకటించింది (జెనీవా ప్రకటన). బాల కార్మిక వ్యవస్థను, బానిసత్వాన్ని, పిల్లల వ్యభిచారాన్ని, పిల్లల విక్రయాలను నిషేధించాలని పేర్కొంది.</li>
+            <li><strong>1945 & 1948:</strong> <strong>1945 అక్టోబర్ 24న</strong> ఐక్యరాజ్యసమితి (UNO) ఏర్పడింది. <strong>1948 డిసెంబర్ 10న</strong> విశ్వ మానవ హక్కుల ప్రకటన (UDHR) చేసింది; ఇందులో బాలల హక్కులు కూడా కలిసి ఉన్నాయి.</li>
+            <li><strong>బాలలు నిర్వచనం:</strong> <strong>18 సంవత్సరాల లోపు</strong> వారు అని అర్థము.</li>
+            <li><strong>1959 నవంబర్ 20 – ఐక్యరాజ్యసమితి బాలల హక్కుల ప్రకటన:</strong> దీనిలో <strong>10 సూత్రాలు / హక్కులు</strong> ఉన్నాయి:
+                <br>1. జాతి, మత, అంతస్తు, భాష, సంపద, జనన విచక్షణలు చూపరాదు.
+                <br>2. పిల్లలు పుట్టినప్పుడే స్పష్టమైన జాతీయత (Nationality) ఉండాలి.
+                <br>3. పిల్లలకు ప్రత్యేక రక్షణ కల్పించాలి.
+                <br>4. పిల్లలకు సాంఘిక భద్రత, ఆరోగ్య సౌకర్యాలు కల్పించాలి.
+                <br>5. వికలాంగులకు, అనాథ పిల్లలకు విద్య, రక్షణ కల్పించాలి.
+                <br>6. ప్రాథమిక దశ వరకు పిల్లలకు ఉచిత విద్యను అందించాలి.
+                <br>7. పిల్లలు తల్లిదండ్రుల సంరక్షణలో సక్రమంగా పెరగాలి.
+                <br>8. పిల్లలను జాతి, మతాలకు దూరంగా పెంచాలి.
+                <br>9. రక్షణ, ఆపద సమయంలో పిల్లలకు ప్రథమ స్థానం కల్పించాలి.
+                <br>10. పిల్లలు నిర్లక్ష్యానికి, దోపిడీకి గురి కాకుండా చూడాలి.
+            </li>
+            <li><em>(గమనిక: 1924 మరియు 1959 ప్రకటనలకు చట్టబద్ధత లేదు; అవి కేవలం నైతిక పరమైన ప్రకటనలుగానే మిగిలిపోయాయి).</em></li>
+        </ul>
+    </div>
+
+    <!-- 2. చైల్డ్ రైట్స్ కన్వెన్షన్ (CRC - 1989) నిర్మాణం -->
+    <div class="card blue" id="crc-structure">
+        <h2>2. చైల్డ్ రైట్స్ కన్వెన్షన్ (CRC – 1989) & ముఖ్య తేదీలు</h2>
+        <ul>
+            <li><strong>1979 – అంతర్జాతీయ బాలల హక్కుల సంవత్సరం:</strong> 1979 సంవత్సరాన్ని ఐక్యరాజ్యసమితి బాలల హక్కుల సంవత్సరంగా ప్రకటించింది. ఇదే సంవత్సరం ఐక్యరాజ్యసమితి <strong>పోలెండ్ (Poland)</strong> దేశంలో సమావేశమై బాలల హక్కులపై ఒక ముసాయిదాను రూపొందించింది; దీనినే <strong>CRC (Child Rights Convention)</strong> అంటారు.</li>
+            <li><strong>ఎగ్లెంటైన్ జెబ్ (Eglantyne Jebb):</strong> బాలల హక్కులకు ప్రత్యేక స్థానం కల్పించాలని ఐక్యరాజ్యసమితిలో ప్రత్యేక చర్చకు <strong>ఎగ్లెంటైన్ జెబ్</strong> అనే ఉపాధ్యాయురాలు కృషి చేయడం వలన 1989 నవంబర్ 20న 180కి పైగా దేశాలు సంతకాలు చేశాయి.</li>
+            <li><strong>CRC ఆమోదం పొందిన తేదీ:</strong> <span class="badge">1989 నవంబర్ 20</span> (1959 ప్రకటన మరియు 1989 CRC ఒడంబడిక ఆమోదించిన తేదీ రెండూ ఒకటే. అందుకే ప్రతి సంవత్సరం <strong>నవంబర్ 20న బాలల హక్కుల సంరక్షణ దినోత్సవాన్ని</strong> జరుపుకుంటాము).</li>
+            <li><strong>CRC అమలులోకి వచ్చిన తేదీ:</strong> <span class="badge">1990 సెప్టెంబర్ 2</span></li>
+            <li><strong>భారతదేశం సంతకం చేసిన తేదీ:</strong> <span class="badge">1992 డిసెంబర్ 11</span></li>
+        </ul>
+
+        <div class="sub-section">
+            <h3>CRC లోని 54 ప్రకరణలు – 3 భాగాలు:</h3>
+            <ul>
+                <li><strong>మొదటి భాగం (ప్రకరణలు 1 నుండి 41 వరకు):</strong> 18 సంవత్సరాల లోపు బాలబాలికలకు వర్తించే హక్కులు ఏమిటో పేర్కొని, వాటిని అమలు చేయడానికి మార్గదర్శక సూత్రాలను పేర్కొన్నారు. వీటిని <strong>ఆపరేషనల్ హక్కులు (Operational Rights)</strong> అంటారు.</li>
+                <li><strong>రెండవ భాగం (ప్రకరణలు 42 నుండి 45 వరకు):</strong> సభ్య దేశాలు సదస్సు పేర్కొన్న సూత్రాలను అనుసరించడంలో వాటి బాధ్యతలను తెలిపాయి. వీటిని <strong>ఎన్‌ఫోర్స్‌మెంట్ హక్కులు (Enforcement Rights)</strong> అంటారు.</li>
+                <li><strong>మూడవ భాగం (ప్రకరణలు 46 నుండి 54 వరకు):</strong> CRC లో చేరడానికి, ఆమోదించడానికి సంబంధించిన అంశాలు మరియు ఐక్యరాజ్యసమితి ప్రధాన కార్యదర్శి, భద్రతా మండలి పాత్ర గురించి పేర్కొన్నారు. వీటిని <strong>పరిపాలనా పరమైన హక్కులు (Administrative Rights)</strong> అంటారు.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. CRC లోని ముఖ్య ప్రకరణలు -->
+    <div class="card green" id="crc-articles">
+        <h2>3. చైల్డ్ రైట్స్ కన్వెన్షన్ (CRC) లోని ప్రకరణలు (1 – 42)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">ప్రకరణ (Article)</th>
+                    <th>వివరాలు</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>ప్రకరణ 1</strong></td><td>బాలలు అంటే <strong>18 సంవత్సరాల కంటే తక్కువ వయసు</strong> ఉన్న బాలబాలికలు.</td></tr>
+                <tr><td><strong>ప్రకరణ 2</strong></td><td>ఎటువంటి జాతి భేదాలు, విచక్షణ లేకుండా పిల్లలందరూ హక్కులను అనుభవించేలా రక్షణ పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 3</strong></td><td>బాలల సంక్షేమానికి (Best interests of the child) అవసరమైన రక్షణ చర్యలు చేపట్టడం.</td></tr>
+                <tr><td><strong>ప్రకరణ 4</strong></td><td>ఒడంబడికలోని హక్కుల పట్ల శాసనసభ చట్టపరమైన చర్యలు చేపట్టాలి.</td></tr>
+                <tr><td><strong>ప్రకరణ 5</strong></td><td>శిశువుకు సంరక్షకులు అయిన తల్లిదండ్రుల బాధ్యతలను, హక్కులను విధిగా గౌరవించే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 6</strong></td><td><strong>జీవించే హక్కు, మనుగడ హక్కు, అభివృద్ధి చెందే హక్కు.</strong></td></tr>
+                <tr><td><strong>ప్రకరణ 7</strong></td><td>పుట్టుకను నమోదు చేయించుకునే, జాతీయత గుర్తింపు పొందే హక్కు, తన తల్లిదండ్రులు ఎవరో తెలుసుకునే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 8</strong></td><td>తన గుర్తింపును, కుటుంబ సంబంధాలను కాపాడుకునే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 9</strong></td><td>తల్లిదండ్రుల నుండి విడిపోకుండా రక్షించుకునే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 10</strong></td><td>కుటుంబ పునరేకీకరణకు (Family reunification) జాతీయ సరిహద్దులను దాటే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 11</strong></td><td>పిల్లలను విదేశాలకు అక్రమంగా రవాణా చేయడాన్ని నిషేధించే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 12</strong></td><td>వయస్సు పరిమితి అనుసరించి అభిప్రాయాలను వ్యక్తపరిచే హక్కు (న్యాయపరమైన, పరిపాలనా వ్యాఖ్యలలో).</td></tr>
+                <tr><td><strong>ప్రకరణ 13</strong></td><td>వాక్ స్వాతంత్రపు హక్కు (Freedom of expression).</td></tr>
+                <tr><td><strong>ప్రకరణ 14</strong></td><td>ఆలోచన, మనస్సాక్షి, మత స్వాతంత్రపు హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 15</strong></td><td>సమూహాలు స్థాపించుకునే హక్కు, ఒకచోట సమావేశమయ్యే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 16</strong></td><td>ఏకాంత వాస హక్కు (Right to privacy).</td></tr>
+                <tr><td><strong>ప్రకరణ 17</strong></td><td>బహుళ ప్రసార సాధనాల (Mass media) నుండి సమాచారాన్ని పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 18</strong></td><td>తల్లిదండ్రులు, సంరక్షకులు తమ పిల్లలను బాధ్యతగా చూసుకునే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 19</strong></td><td>అన్ని రకాల హింసలు, నిందలు, నిర్లక్ష్యాలు, శారీరక-మానసిక వేధింపులను నిషేధించే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 20</strong></td><td>కుటుంబ పర్యావరణాన్ని కోల్పోయిన పిల్లలకు రాజ్యం నుండి ప్రత్యేక సహాయం, సంరక్షణ పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 21</strong></td><td>దత్తత తీసుకున్న పిల్లలకు (Adoption) సంబంధించిన హక్కులు.</td></tr>
+                <tr><td><strong>ప్రకరణ 22</strong></td><td>శరణార్థులైన పిల్లలకు (Refugee children) సంబంధించిన హక్కులు.</td></tr>
+                <tr><td><strong>ప్రకరణ 23</strong></td><td>మానసిక, శారీరక వికలాంగులైన పిల్లల హక్కులు.</td></tr>
+                <tr><td><strong>ప్రకరణ 24</strong></td><td>ఉన్నత ప్రమాణాలతో కూడిన ఆరోగ్యాన్ని పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 25</strong></td><td>శారీరక లేదా మానసిక ఆరోగ్యం బాగాలేని వారి మీద నిర్ణీత కాలంలో పర్యవేక్షణ, సమీక్ష చేయడం.</td></tr>
+                <tr><td><strong>ప్రకరణ 26</strong></td><td>సామాజిక భద్రత (Social security) కల్పించే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 27</strong></td><td>తగిన జీవన ప్రమాణాలను పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 28</strong></td><td><strong>విద్యను పొందే హక్కు (Right to Education).</strong></td></tr>
+                <tr><td><strong>ప్రకరణ 29</strong></td><td>శిశువు చదువు ద్వారా కొన్ని లక్ష్యాలను తప్పనిసరిగా సాధించవలసిన హక్కు (విద్య లక్ష్యాలు).</td></tr>
+                <tr><td><strong>ప్రకరణ 30</strong></td><td>జాతి, మత, భాషాపరమైన మైనారిటీ వర్గాల పిల్లల హక్కులు.</td></tr>
+                <tr><td><strong>ప్రకరణ 31</strong></td><td>విశ్రాంతిని, వినోదాన్ని హాయిగా గడిపే హక్కు, సాంస్కృతిక జీవనంలో పాల్గొనే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 32</strong></td><td>ఆర్థిక దోపిడీ (బాల కార్మిక వ్యవస్థ) నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 33</strong></td><td>మాదకద్రవ్యాలు, డ్రగ్స్ నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 34</strong></td><td>లైంగిక దోపిడీ, నిందల నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 35</strong></td><td>లైంగిక వ్యాపారం కోసం అమ్మడం / అక్రమ రవాణా నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 36</strong></td><td>అన్ని రకాల దోపిడీల నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 37</strong></td><td>నేరం చేసినప్పుడు క్రూరమైన, అమానుషమైన, అవమానకరమైన శిక్షల నుండి రక్షణ.</td></tr>
+                <tr><td><strong>ప్రకరణ 38</strong></td><td>యుద్ధ సన్నివేశాలలో పిల్లల హక్కులు.</td></tr>
+                <tr><td><strong>ప్రకరణ 39</strong></td><td>నింద/హింస నుండి కాపాడుకొనుటకై, స్వస్థత పొందడానికి అవసరమైన చికిత్స పొందే హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 40</strong></td><td>క్రిమినల్ న్యాయం ముందు నేరం మోపబడ్డ పిల్లల హక్కులు (బాల నేరస్థుల న్యాయం).</td></tr>
+                <tr><td><strong>ప్రకరణ 41</strong></td><td>దేశాల శాసనాలు బిడ్డలకు చెడు చేయకుండా చూడవలసిన హక్కు.</td></tr>
+                <tr><td><strong>ప్రకరణ 42</strong></td><td>ప్రభుత్వాలు ఈ బాలల హక్కుల గురించి పిల్లలకు, పెద్దలకు విస్తారంగా తెలియజేసే కార్యక్రమాలు ఏర్పాటు చేయాలి.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 4. 4 రకాల ప్రధాన బాలల హక్కులు -->
+    <div class="card orange" id="four-rights">
+        <h2>4. బాలల హక్కులు – 4 ప్రధాన రకాలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>1. మనుగడ హక్కు / జీవించే హక్కు (Right to Survival)</strong>
+                • <b>ప్రకరణలు:</b> 6, 24 మొదలైనవి.<br>
+                • ప్రతి బాలబాలికకు స్వేచ్ఛగా జీవించే హక్కు, తల్లిదండ్రులతో కలిసి జీవించే హక్కు కలదు.<br>
+                • ఆరోగ్యం, పౌష్టికాహారం, వసతి, తగిన జీవన ప్రమాణాలు కల్పించబడ్డాయి.
+            </div>
+            <div class="mini-box">
+                <strong>2. రక్షణ హక్కు (Right to Protection)</strong>
+                • <b>ప్రకరణలు:</b> 2, 19, 32, 33, 34, 36, 37, 38, 39, 40.<br>
+                • పిల్లలు పుట్టక ముందు, పుట్టిన తర్వాత ఈ హక్కును పొంది ఉంటారు.<br>
+                • జాతి, మత, వర్గ, లింగ వివక్షతల నుండి, మత్తుపదార్థాలు, వ్యభిచారం, లైంగిక దోపిడీ మరియు యుద్ధ సమయాలలో రక్షణ.
+            </div>
+            <div class="mini-box">
+                <strong>3. అభివృద్ధి చెందే హక్కు (Right to Development)</strong>
+                • <b>ప్రకరణలు:</b> 28, 29, 30, 31.<br>
+                • బాలల సర్వతోముఖ అభివృద్ధికి సంబంధించిన హక్కులు (విద్య, విశ్రాంతి, ఆటలు).<br>
+                • పిల్లల సామర్థ్యాలను వికసింపజేసుకునేలా తల్లిదండ్రులు మరియు రాజ్యం చర్యలు చేపట్టాలి.
+            </div>
+            <div class="mini-box">
+                <strong>4. భాగస్వామ్య హక్కు (Right to Participation)</strong>
+                • <b>ప్రకరణలు:</b> 12, 13, 14, 15, 16, 17.<br>
+                • బాలలు తమ భావాలను స్వతంత్రంగా వెలిబుచ్చే హక్కు, స్వంత ఆలోచన, సమాచారాన్ని పొందే స్వేచ్ఛ, భావవ్యక్తీకరణ స్వేచ్ఛ.<br>
+                • సాంస్కృతిక, వినోద కార్యక్రమాలలో, ఆటపాటలలో చురుకుగా పాల్గొనే హక్కు.
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR) -->
+    <div class="card teal" id="ncpcr">
+        <h2>5. జాతీయ బాలల హక్కుల పరిరక్షణ కమిషన్ (NCPCR) & ప్రభుత్వ చర్యలు</h2>
+        <ul>
+            <li><strong>ఏర్పాటు:</strong> పార్లమెంటు 2005 లో రూపొందించిన <em>బాలల హక్కుల పరిరక్షణ కమిషన్ చట్టం – 2005</em> ద్వారా <strong>2007 మార్చి (మార్చి 5)</strong> న NCPCR ను ఏర్పాటు చేశారు. ఇది ఒక చట్టబద్ధమైన సంస్థ. <strong>18 సంవత్సరాల లోపు</strong> బాలబాలికలందరికీ ఈ చట్టం వర్తిస్తుంది.</li>
+            <li><strong>సభ్యులు (6 + 1 = 7):</strong> ఇందులో 1 చైర్మన్ + 6 మంది సభ్యులు (మొత్తం 7 గురు) ఉంటారు. ఆరుగురు సభ్యులలో <strong>ఇద్దరు కచ్చితంగా మహిళా సభ్యులు</strong> ఉండాలి. వీరిని <strong>కేంద్ర ప్రభుత్వం</strong> నియమిస్తుంది.</li>
+            <li><strong>పదవీకాలం & వయసు పరిమితి:</strong> చైర్మన్ మరియు సభ్యుల పదవీకాలం <strong>3 సంవత్సరాలు</strong>. పదవీ విరమణ వయసు చైర్మన్ కు <strong>65 సంవత్సరాలు</strong>, సభ్యులకు <strong>60 సంవత్సరాలు</strong>.</li>
+            <li><strong>మొదటి చైర్మన్:</strong> <strong>శాంతా సిన్హా (Shantha Sinha)</strong>.</li>
+            <li><strong>ప్రభుత్వ ఇతర చర్యలు:</strong>
+                <br>• <strong>1975 అక్టోబర్ 2:</strong> భారత ప్రభుత్వం సమగ్ర శిశు సంక్షేమం కోసం <strong>ICDS (Integrated Child Development Scheme)</strong> ను ప్రారంభించింది.
+                <br>• <strong>1979:</strong> జాతీయ పిల్లల నిధి (National Children's Fund) ఏర్పాటు చేశారు. (1979 అంతర్జాతీయ బాలల సంవత్సరం తీర్మానంపై సంతకం చేసిన ఐరాస సెక్రటరీ జనరల్: <strong>కుర్ట్ వాల్దీం - Kurt Waldheim</strong>).
+                <br>• <strong>RTE చట్టం 2009:</strong> 6వ అధ్యాయం (సెక్షన్లు 31–34) బాలల హక్కుల పరిరక్షణ గురించి తెలియజేస్తుంది.
+            </li>
+        </ul>
+    </div>
+
+    <!-- 6. బాలల సంరక్షణ & కార్మిక నిషేధ చట్టాలు -->
+    <div class="card rose" id="child-acts">
+        <h2>6. బాలల సంరక్షణ & బాల కార్మిక నిషేధ చట్టాలు</h2>
+        <div class="grid-2">
+            <div class="mini-box">
+                <strong>బాల కార్మిక నిషేధ చట్టాలు (కనీస వయసు)</strong>
+                 <strong>చైల్డ్ యాక్ట్ – 1933:</strong> కనీస వయసు <b>15 సంవత్సరాలు</b> (పిల్లల శ్రమను తాకట్టు పెట్టే ఒప్పందం నిషేధం).<br>
+                 <strong>1948 ఫ్యాక్టరీల చట్టం:</strong> కనీస వయసు <b>14 సంవత్సరాలు</b> (ఇంధనంతో 10 మంది కంటే ఎక్కువ కార్మికులున్న ఫ్యాక్టరీలలో).<br>
+                 <strong>ప్లాంటేషన్ లేబర్ యాక్ట్ – 1951:</strong> కనీస వయసు <b>14 సంవత్సరాలు</b> (తేయాకు, కాఫీ, రబ్బరు, సింకోనా, యాలకులు వంటి 5 హెక్టార్ల తోటల్లో 15 మందికి పైగా పనిచేసే చోట).<br>
+                 <strong>మైన్ యాక్ట్ (గనుల చట్టం) – 1952:</strong> కనీస వయసు <b>16 నుండి 18 సంవత్సరాలు</b> (భూగర్భ పనులలో నిషేధం).<br>
+                 <strong>బీడీ, సిగార్ వర్కర్ యాక్ట్ – 1966/1986:</strong> కనీస వయసు <b>14 సంవత్సరాలు</b>.<br>
+                 <strong>బాల కార్మికుల నిషేధం, నియంత్రణ చట్టం – 1986:</strong> కనీస వయసు <b>14 సంవత్సరాలు</b>.
+            </div>
+
+            <div class="mini-box">
+                <strong>ఇతర ముఖ్య సామాజిక & బాలల చట్టాలు</strong>
+                 <strong>బాల్య వివాహ నిషేధ చట్టం (శారదా చట్టం):</strong> 1929<br>
+                 <strong>హిందూ వివాహ చట్టం:</strong> 1955<br>
+                 <strong>హిందూ దత్తత మరియు నిర్వహణ చట్టం:</strong> 1956<br>
+                 <strong>హిందూ మైనారిటీస్ అండ్ గార్డియన్స్ చట్టం:</strong> 1956<br>
+                 <strong>వరకట్న నిషేధ చట్టం:</strong> 1961<br>
+                 <strong>ప్రసూతి సదుపాయ చట్టం (Maternity Benefit):</strong> 1961<br>
+                 <strong>మోటారు రవాణా కార్మిక చట్టం:</strong> 1961<br>
+                 <strong>వెట్టి చాకిరి నిర్మూలన చట్టం:</strong> 1976<br>
+                 <strong>బాల న్యాయ చట్టం (Juvenile Justice Act):</strong> 1986<br>
+                 <strong>జాతీయ మహిళా కమిషన్ (NCW):</strong> 1990<br>
+                 <strong>గృహహింస నిరోధక చట్టం:</strong> 2005
+            </div>
+        </div>
+
+        <div class="sub-section">
+            <h3>POCSO చట్టం (2012) & బాల్య వివాహ నిషేధ చట్టం (2006):</h3>
+            <ul>
+                <li><strong>POCSO చట్టం – 2012:</strong> <em>Protection of Children from Sexual Offences Act</em> (లైంగిక నేరాల నుండి బాలలకు రక్షణ కల్పించే చట్టం). <strong>2019 సంవత్సరంలో</strong> దీనికి సవరణ చేశారు. 18 సంవత్సరాల లోపు బాలబాలికలపై జరిగే లైంగిక దాడులకు కఠిన శిక్షలు రూపొందించారు.</li>
+                <li><strong>బాల్య వివాహ నిషేధ చట్టం – 2006:</strong>
+                    <br>• <strong>సెక్షన్ 2(a):</strong> <strong>18 సంవత్సరాలు</strong> పూర్తి కాని అమ్మాయిని, <strong>21 సంవత్సరాలు</strong> పూర్తి కాని అబ్బాయిని బాలలుగా గుర్తిస్తారు.
+                    <br>• <strong>సెక్షన్ 2(b):</strong> వధూవరులలో ఏ ఒక్కరైనా నిర్దేశించిన వయసు (అమ్మాయికి 18 ఏళ్లు, అబ్బాయికి 21 ఏళ్లు) పూర్తి కాకుండా వివాహం చేస్తే దానిని బాల్య వివాహం అంటారు.
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    
+
+</div>
+
+<a href="#top" class="back-to-top" title="పైకి వెళ్ళండి">↑</a>
+
+<script>
+    const toggleSwitch = document.querySelector('#checkbox');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
