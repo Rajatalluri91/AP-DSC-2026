@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>విద్యుత్ ప్రవాహము - రసాయన ఫలితాలు - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>విద్యుత్ ప్రవాహము - రసాయన ఫలితాలు</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. ఉత్తమ మరియు అధమ విద్యుత్ వాహకాలు</h2>
+    <ul>
+        <li>ఏ పదార్థాలు అయితే తమ గుండా విద్యుత్తును ప్రసరింపజేస్తాయో వాటిని <strong>ఉత్తమ విద్యుత్ వాహకాలు</strong> అంటారు.</li>
+        <li>ఏ పదార్థాలు అయితే తమ గుండా విద్యుత్తును ప్రసరింపజేయవో అలాంటి వాటిని <strong>అధమ విద్యుత్ వాహకాలు</strong> అంటారు.</li>
+        <li>ఒక పదార్థం విద్యుత్‌ను తన గుండా పంపిస్తుందో లేదో తెలుసుకోవడానికి ఉపయోగించే పరికరం <strong>టెస్టర్</strong>.</li>
+        <li><strong>రాగి</strong> మరియు <strong>అల్యూమినియం</strong> వంటి లోహాలు తప్పకుండా విద్యుత్‌ను ప్రసరింపజేస్తాయి.</li>
+        <li><strong>రబ్బరు, ప్లాస్టిక్</strong> మరియు <strong>చెక్క</strong> వంటి పదార్థాలు విద్యుత్‌ను ప్రవహింపజేయవు.</li>
+        <li>ఘన పదార్థాలను పరీక్షించడానికి మాత్రమే టెస్టర్‌ను వాడాము.</li>
+        <li>విద్యుత్‌కు సంబంధించిన ప్రయోగాలను ప్రధాన సప్లై, జనరేటర్ లేదా ఇన్వెర్టర్ల నుండి చేయవద్దు.</li>
+    </ul>
+
+    <h2>2. ద్రవాలు విద్యుత్తును ప్రవహింపజేస్తాయా?</h2>
+    <ul>
+        <li>ద్రవాలు విద్యుత్ ప్రవాహాన్ని తమ గుండా అనుమతిస్తాయో లేదో తెలుసుకోవడానికి మనం టెస్టర్‌ను వాడతాము.</li>
+        <li>అయితే ద్రవ పదార్థాలను పరీక్షించడానికి ఉపయోగించే టెస్టర్లలో <strong>ఘటం స్థానంలో బ్యాటరీని</strong> అమర్చాలి.</li>
+        <li>టెస్టర్ యొక్క రెండు చివరలను కొద్దిసేపు కలిపితే టెస్టర్ వలయం పూర్తయి బల్బ్ వెలుగుతుంది. ఒకవేళ బల్బ్ వెలగకపోతే టెస్టర్ పనిచేయడం లేదని అర్థము.</li>
+        <li>వలయంలో <strong>తీగలు వదులుగా</strong> ఉండటం వలన, <strong>బల్బు పాడైపోవడం</strong> వలన లేదా <strong>ఘటాల పరిమితి దాటడం</strong> వలన కూడా బల్బు వెలగదు. బల్బులో లోపం ఉంటే కొత్త బల్బును మార్చాలి.</li>
+        <li>టెస్టర్‌ను పరీక్షించేటప్పుడు దాని చివరలను కొన్ని సెకండ్ల కంటే ఎక్కువ కాలం కలిపి ఉంచకూడదు. లేకుంటే బ్యాటరీ యొక్క ఘటాలు చాలా తొందరగా నిర్వీర్యం అయిపోతాయి.</li>
+        <li>విద్యుత్ యొక్క <strong>ఉష్ణ ఫలితం</strong> వల్ల ఫిలమెంటు వేడెక్కి ఎక్కువ ఉష్ణోగ్రతకు చేరుకోవడం వలన బల్బ్ వెలుగుతుంది.</li>
+        <li>వలయంలో విద్యుత్ ప్రవాహం <strong>బలహీనంగా</strong> ఉంటే ఫిలమెంటు వేడెక్కకపోవడం వలన బల్బ్ వెలగదు.</li>
+        <li>ఒకవేళ ద్రవ పదార్థం తమ గుండా విద్యుత్‌ను పంపగలిగినప్పటికీ లోహాల వలె సులభంగా పంపలేదు. అందువలన టెస్టర్ వలయం పూర్తయినప్పటికీ బలహీనంగా ఉన్న విద్యుత్ ప్రవాహం బల్బ్ వెలగడానికి సరిపోదు.</li>
+        <li>విద్యుత్ ప్రవహిస్తున్న ఒక తీగ దగ్గర <strong>దిక్సూచి</strong> ఉంచినట్లయితే విద్యుత్ ప్రవాహం బలహీనంగా ఉన్నప్పటికీ అయస్కాంత సూచీలో కదలికను మనం చూడవచ్చు.</li>
+        <li>టెస్టర్‌లోని బల్బ్ స్థానంలో మనం <strong>LED</strong> ఉపయోగించినట్లయితే LED గుండా బలహీన విద్యుత్ ప్రవాహం ప్రసరించినప్పటికీ అది వెలుగుతుంది.</li>
+        <li><strong>LED</strong> కి రెండు తీగలు ఉంటాయి; ఒకటి మరొక దాని కంటే పొడవుగా ఉంటుంది.</li>
+        <li>LED ని వలయంలో కలిపేటప్పుడు <strong>పొడవాటి తీగను బ్యాటరీ ధన ధ్రువానికి</strong>, <strong>పొట్టి తీగను బ్యాటరీ ఋణ ధ్రువానికి</strong> కలపాలి.</li>
+    </ul>
+
+    <h2>3. వాహకత స్వభావం మరియు ద్రవాలు</h2>
+    <ul>
+        <li>కొన్ని ద్రవాలు ఉత్తమ విద్యుత్ వాహకాలు, కొన్ని ద్రవాలు అధమ విద్యుత్ వాహకాలుగా ఉంటాయి.</li>
+        <li>టెస్టర్ యొక్క చివరలు ఒకదానికొకటి తాకకుండా ఉంటే వాటి మధ్య గాలి ఉంటుంది. <strong>గాలి అధమ విద్యుత్ వాహకము</strong>.</li>
+        <li>మెరుపు సంభవించినప్పుడు విద్యుత్తు గాలి ద్వారా ప్రవహిస్తుందని మనకు తెలుసు.</li>
+        <li>అధమ విద్యుత్ వాహకాలుగా వర్గీకరించిన పదార్థాలు కొన్ని ప్రత్యేక పరిస్థితుల్లో తమ ద్వారా విద్యుత్తును ప్రవహింపజేస్తాయి.</li>
+        <li>వాస్తవానికి చాలా పదార్థాలు కొన్ని ప్రత్యేక పరిస్థితుల్లో తమ ద్వారా విద్యుత్తును ప్రసరింపజేస్తాయి. అందువలన పదార్థాలను వాహకాలు మరియు బంధకాలు అని వర్గీకరించడానికి బదులుగా <strong>ఉత్తమ వాహకాలు</strong> మరియు <strong>అధమ వాహకాలు</strong> అని వర్గీకరించారు.</li>
+        <li>ఉప్పును స్వేదన జలంలో కరిగించినప్పుడు <strong>ఉప్పు ద్రావణం</strong> ఏర్పడుతుంది. ఉప్పు ద్రావణం విద్యుత్ వాహకము. స్వేదన జలంలో కలిపిన ఉప్పు దాన్ని ఉత్తమ వాహకంగా మారుస్తుంది.</li>
+        <li>కుళాయిలు, చేతి పంపులు, బావులు మరియు చెరువుల నుండి వచ్చే నీరు స్వచ్ఛమైనది కాదు; అందులో చాలా లవణాలు ఉంటాయి.</li>
+        <li>స్వతహాగా తక్కువ మోతాదులో <strong>ఖనిజ లవణాలు</strong> కుళాయి నీటిలో ఉంటాయి. ఈ నీరు మంచి విద్యుత్ వాహకము.</li>
+        <li><strong>స్వేదన జలంలో</strong> లవణాలు ఉండవు కావున స్వేదన జలం <strong>అధమ వాహకంగా</strong> పనిచేస్తుంది.</li>
+        <li>తక్కువ మోతాదులో సహజంగా నీటిలో ఉన్న ఖనిజ లవణాలు మనిషి ఆరోగ్యానికి లాభదాయకము.</li>
+        <li>ఖనిజ లవణాలు నీటిని మంచి విద్యుత్ వాహకంగా తయారుచేస్తాయి. అందువలనే <strong>విద్యుత్ ఉపకరణాలను తడి చేతితో గాని, తడి నేల మీద నిలబడి గాని తాకరాదు.</strong></li>
+        <li>ద్రవాలలో ఎక్కువగా <strong>ఆమ్ల, క్షార మరియు లవణ ద్రావణాలే</strong> తమ ద్వారా విద్యుత్తును ప్రవహింపజేస్తాయి.</li>
+    </ul>
+
+    <h2>4. విద్యుత్ ప్రవాహం యొక్క రసాయన ఫలితాలు</h2>
+    <ul>
+        <li>ఒక ద్రవ వాహకం గుండా విద్యుత్ ప్రసరిస్తున్నప్పుడు అది ఆ ద్రావణంపై ప్రభావాన్ని కలగజేస్తుంది.</li>
+        <li><strong>1800 సంవత్సరంలో</strong> బ్రిటిష్ రసాయన శాస్త్రవేత్త <strong>విలియం నికల్సన్ (1753–1815)</strong> ఎలక్ట్రోడ్లను నీటిలో ఉంచి విద్యుత్తును పంపించినప్పుడు <strong>ఆక్సిజన్</strong> మరియు <strong>హైడ్రోజన్</strong> ఉత్పత్తి అవుతాయని నిరూపించాడు.</li>
+        <li>బ్యాటరీ యొక్క <strong>ధన ధ్రువానికి</strong> కలపబడిన ఎలక్ట్రోడ్ వద్ద <strong>ఆక్సిజన్ బుడగలు</strong>, మరొక ధ్రువం వద్ద <strong>హైడ్రోజన్ బుడగలు</strong> ఏర్పడ్డాయి.</li>
+        <li>విద్యుత్‌ను ఒక వాహక ద్రావణం గుండా పంపినప్పుడు రసాయన చర్యకు కారణం అవుతుంది. ఫలితంగా ఎలక్ట్రోడ్ల వద్ద <strong>గాలి బుడగలు</strong> ఏర్పడతాయి.</li>
+        <li>ఎలక్ట్రోడ్లపై <strong>లోహ నిక్షేపాలను</strong> మనం చూడవచ్చు. ఇది చర్యకు ఉపయోగించిన ద్రావణము మరియు ఎలక్ట్రోడ్లపై ఆధారపడి ఉంటుంది.</li>
+        <li>విద్యుత్‌ను <strong>బంగాళాదుంప</strong> గుండా ప్రవహింపజేసినప్పుడు బంగాళాదుంపలో రంగు మారింది; అంటే బంగాళాదుంపలో <strong>రసాయనిక మార్పు</strong> జరిగింది అని అర్థం.</li>
+    </ul>
+
+    <h2>5. ఎలక్ట్రోప్లేటింగ్ (Electroplating)</h2>
+    <ul>
+        <li><strong>కాపర్ సల్ఫేట్</strong> ద్రావణం గుండా విద్యుత్‌ను పంపించినప్పుడు కాపర్ సల్ఫేట్ <strong>కాపర్</strong> మరియు <strong>సల్ఫేట్</strong> లాగా విడిపోతుంది.</li>
+        <li>స్వేచ్ఛగా ఉన్న రాగి, బ్యాటరీ <strong>ఋణ ధ్రువానికి</strong> కలపబడిన ఎలక్ట్రోడ్ దగ్గరకు చేరి దానిపైన నిక్షిప్తం అవుతుంది.</li>
+        <li>మరొక ఎలక్ట్రోడ్ దగ్గర ఉన్న రాగి పలక నుండి అంతే మొత్తంలో కాపర్ ద్రావణంలో కరుగుతుంది. అందువలన ద్రావణం నుండి రాగి యొక్క నష్టం పునరుద్ధరింపబడుతుంది.</li>
+        <li>ఈ ప్రక్రియ ఇలాగే కొనసాగుతుంది. ఈ విధంగా రాగి ఒక ఎలక్ట్రోడ్ నుండి మరొక దానికి బదిలీ చేయబడుతుంది.</li>
+        <li><strong>విద్యుత్‌ను ఉపయోగించి ఒక లోహంపై మనకు అవసరమైన మరియొక లోహాన్ని పూత పూసే పద్ధతిని ఎలక్ట్రోప్లేటింగ్ అంటారు.</strong></li>
+        <li>ఎలక్ట్రోప్లేటింగ్ అనేది విద్యుత్ యొక్క రసాయన ఫలితాల్లో ఒక సాధారణమైన అనువర్తనం.</li>
+        <li>ఇది చాలా ఉపయోగకరమైన పద్ధతి. దీనిని పరిశ్రమలలో లోహపు వస్తువులపై ఇతర లోహాలను పలుచటి పొరలా పూత పూయడానికి ఉపయోగిస్తారు.</li>
+        <li>పూత పూయబడిన లోహానికి అసలు లోహానికి లేని కొన్ని ప్రత్యేక ధర్మాలు ఉంటాయి.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>పూత లోహం</th>
+                <th>ఉపయోగాలు మరియు ప్రత్యేకతలు</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>క్రోమియం</strong></td>
+                <td>కారు భాగాలు, స్నానపు కొళాయిలు, వంటగదిలో గ్యాస్ బర్నర్లు, సైకిల్ హ్యాండిల్స్, చక్రాల రిమ్ములకు ఉపయోగిస్తారు. ఇది ప్రకాశవంతంగా కనిపిస్తుంది, క్షయానికి గురికాదు, గీతలను నిరోధిస్తుంది. చాలా ఖరీదైనది కాబట్టి తక్కువ ఖరీదైన లోహంపై పూతగా పూస్తారు.</td>
+            </tr>
+            <tr>
+                <td><strong>వెండి & బంగారం</strong></td>
+                <td>ఆభరణాల తయారీదారులు తక్కువ ఖరీదైన లోహాలపై వీటిని పూత పూస్తారు. ఆభరణాలు వెండి లేదా బంగారం వలె కనిపిస్తాయి కానీ చాలా తక్కువ ఖర్చు అవుతుంది.</td>
+            </tr>
+            <tr>
+                <td><strong>తగరము (Tin)</strong></td>
+                <td>ఆహారాన్ని నిల్వ చేయడానికి ఉపయోగించే తగరపు డబ్బాలు, ఇనుముపై తగరపు పూత పూయడం వలన తయారవుతాయి. ఇనుము కంటే తగరము తక్కువ చర్యాశీలత కలది. ఆహారము ఇనుముతో స్పర్శలో ఉండదు కాబట్టి చెడిపోకుండా ఉంటుంది.</td>
+            </tr>
+            <tr>
+                <td><strong>జింకు (Zinc)</strong></td>
+                <td>వంతెనలకు మరియు ఆటోమొబైల్స్‌కు ఎక్కువ బలాన్ని ఇవ్వడం కొరకు ఇనుమును వాడతారు. ఇనుమును క్షయము నుండి మరియు తుప్పు పట్టకుండా నివారించడానికి జింకు పూత పూస్తారు.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <h2>6. పర్యావరణ సమస్య & సారాంశం</h2>
+        <ul>
+            <li>ఎలక్ట్రోప్లేటింగ్ పరిశ్రమలలో వాడి వదిలివేయబడిన వాహక ద్రావణం ఒక ప్రధాన సమస్య. ఇది ఒక <strong>పర్యావరణ వ్యర్థము</strong>. పర్యావరణ రక్షణ కోసం కొన్ని ప్రత్యేక నిబంధనలు కూడా ఉన్నాయి.</li>
+            <li>కొన్ని ద్రవాలు ఉత్తమ విద్యుత్ వాహకాలు, మరికొన్ని అధమ వాహకాలు.</li>
+            <li>ద్రవ విద్యుత్ వాహకాలుగా ఎక్కువగా <strong>ఆమ్ల, క్షార మరియు లవణ ద్రావణాలు</strong> ఉంటాయి.</li>
+            <li>ఒక వాహక ద్రవం గుండా ప్రయాణించే విద్యుత్ రసాయన చర్యలకు కారణం అవుతుంది.</li>
+            <li>విద్యుత్‌ను ఉపయోగించి ఒక లోహంపై ఏదైనా కోరుకున్న లోహాన్ని పూత పూసే పద్ధతిని <strong>ఎలక్ట్రోప్లేటింగ్</strong> అంటారు.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

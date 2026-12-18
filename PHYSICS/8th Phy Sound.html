@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ధ్వని - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ధ్వని (Sound)</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+            <span></span>
+        </div>
+    </header>
+
+    <h2>1. ధ్వని ఉత్పత్తి - కంపనాలు</h2>
+    <ul>
+        <li>మన జీవితాలలో <strong>ధ్వని</strong> ముఖ్యపాత్ర వహిస్తుంది.</li>
+        <li>ఒక వస్తువు యొక్క చలనం అటు, ఇటు లేదా ముందుకు, వెనకకు కదులుతూ ఉంటే దానిని <strong>కంపనాలు</strong> అంటారు. ఈ చలనాన్ని <strong>డోలన చలనం</strong> అని కూడా అంటారు.</li>
+        <li>సాగదీసిన రబ్బరు బ్యాండ్‌ను మీటినప్పుడు అది కంపిస్తూ ధ్వనిని ఉత్పత్తి చేస్తుంది. అది కంపించడం ఆగిపోతే ఎలాంటి ధ్వనిని ఉత్పత్తి చేయదు.</li>
+        <li><strong>కంపించే వస్తువులు ధ్వనిని ఉత్పత్తి చేస్తాయి.</strong></li>
+        <li>కొన్ని సందర్భాలలో ఈ కంపనాలను మనం చూడగలుగుతాము. <strong>కంపన పరిమితి</strong> తక్కువగా ఉన్న సందర్భంలో వాటిని చూడలేము.</li>
+        <li>బోలుగా ఉన్న టెంకాయ చిప్పను లేదా మట్టి కుండ సహాయంతో <strong>ఏక్తారా</strong> అనే సంగీత పరికరాన్ని తయారు చేయవచ్చు.</li>
+        <li>సితార వంటి సంగీత వాయిద్యం తీగను మీటినప్పుడు మనం వినే ధ్వని కేవలం ఆ తీగలకు సంబంధించింది మాత్రమే కాదు, మొత్తం వాయిద్యం కంపనాలకు లోనవుతుంది.</li>
+        <li>అదేవిధంగా <strong>మృదంగం</strong> పొరను కంపనం చేసినప్పుడు కూడా మనం వినే శబ్దం కేవలం పొరకు సంబంధించిందే కాకుండా మొత్తం పరికరానికి సంబంధించినదై ఉంటుంది.</li>
+    </ul>
+
+    <h2>2. మానవునిలో ధ్వని ఉత్పత్తి</h2>
+    <ul>
+        <li>మానవునిలో <strong>స్వరపేటిక</strong> ద్వారా ధ్వని ఉత్పత్తి జరుగుతుంది.</li>
+        <li>మాట్లాడేటప్పుడు గొంతుపై చేతివేళ్లను ఉంచితే కాస్త గట్టిగా, ఉబ్బెత్తుగా ఉండే భాగం కదలడాన్ని మనం గమనిస్తాము. ఈ భాగాన్ని <strong>స్వరపేటిక</strong> అంటారు.</li>
+        <li>స్వరపేటిక <strong>స్వరనాలానికి</strong> పై చివర ఉంటుంది.</li>
+        <li>గాలి ప్రసారం కొరకు స్వరపేటికకు అడ్డంగా సాగదీయబడిన రెండు <strong>స్వర తంత్రులు</strong> సన్నని చీలికతో ఉంటాయి.</li>
+        <li>ఊపిరితిత్తులు గాలిపై ఒత్తిడి కలగజేసి ఈ సన్నని చీలికల గుండా ప్రసరింపజేసినప్పుడు స్వర తంత్రులు కంపించి ధ్వని ఉత్పత్తి అవుతుంది.</li>
+        <li>స్వర తంత్రులను అనుసంధానించి ఉన్న కండరాలు వాటిని బిగుతుగా లేదా వదులుగా మార్పు చేయగలవు.</li>
+        <li>స్వర తంత్రులు <strong>బిగుతుగా, సన్నగా</strong> ఉన్నప్పుడు ఉత్పత్తి అయ్యే ధ్వని, <strong>వదులుగా, మందంగా</strong> ఉన్నప్పుడు ఉత్పత్తి అయ్యే ధ్వని కంటే భిన్నంగా ఉంటుంది.</li>
+        <li>స్వర తంత్రుల పొడవు:
+            <ul>
+                <li>పురుషులలో: దాదాపు <strong>20 మిల్లీమీటర్లు</strong></li>
+                <li>మహిళలలో: దాదాపు <strong>15 మిల్లీమీటర్లు</strong></li>
+                <li>చిన్న పిల్లలలో: <strong>చాలా పొట్టిగా</strong> ఉంటాయి.</li>
+            </ul>
+        </li>
+        <li>పిల్లలు, మహిళలు, పురుషుల స్వరాలలో తేడాకు స్వర తంత్రుల పొడవే ముఖ్య కారణం.</li>
+    </ul>
+
+    <h2>3. ధ్వని ప్రసరణకు యానకం అవసరం</h2>
+    <ul>
+        <li>ఒక పాత్ర నుండి గాలిని పూర్తిగా తొలగిస్తే ఆ పాత్రలో <strong>శూన్యం</strong> లేదా <strong>శూన్య ప్రదేశం</strong> ఉన్నట్లు చెప్పవచ్చు.</li>
+        <li><strong>ధ్వని శూన్యం గుండా ప్రయాణించదు.</strong></li>
+        <li>ధ్వని <strong>ద్రవ పదార్థాలలో</strong> ప్రయాణిస్తుంది (ఉదాహరణకు: నీటి లోపల <strong>తిమింగలాలు, డాల్ఫిన్లు</strong> సంభాషించుకుంటాయి).</li>
+        <li>ధ్వని <strong>ఘన పదార్థాలలో</strong> కూడా ప్రయాణిస్తుంది. ఏ ఘన పదార్థం గుండా అయినా ధ్వని ప్రయాణించగలదు.</li>
+        <li>కంపించే వస్తువులు ధ్వనిని ఉత్పత్తి చేసి యానకంలో అన్ని దిశలలో ప్రసారం చేస్తాయి.</li>
+    </ul>
+
+    <h2>4. మనం ధ్వనిని ఎలా వినగలుగుతాము? (చెవి నిర్మాణం)</h2>
+    <ul>
+        <li>మన చెవి వెలుపల భాగం ఒక <strong>గరాటును</strong> పోలి ఉంటుంది.</li>
+        <li>ధ్వని చెవిలోకి ప్రవేశించాక ఒక చివరన సాగదీయబడిన పలుచటి పొర కలిగిన గొట్టం లాంటి నిర్మాణం గుండా ప్రయాణిస్తుంది. ఈ పొరను <strong>కర్ణభేరి</strong> అంటారు.</li>
+        <li>కర్ణభేరి సాగదీసిన రబ్బరు పొర లాగా ఉంటుంది. ధ్వని కంపనాలు కర్ణభేరిని కంపించేలా చేస్తాయి.</li>
+        <li>కర్ణభేరి లోపలి చెవికి కంపనాలను పంపుతుంది. అక్కడ నుండి సంకేతాలు <strong>మెదడుకు</strong> చేరవేయబడతాయి.</li>
+        <li>మన చెవిలో మొనదేలిన లేదా గట్టి వస్తువులను ఎప్పుడూ పెట్టకూడదు. ఇవి కర్ణభేరిని గాయపరచి <strong>వినికిడి శక్తిని</strong> కోల్పోయేలా చేస్తాయి.</li>
+    </ul>
+
+    <h2>5. కంపన పరిమితి మరియు పౌనఃపున్యం</h2>
+    <ul>
+        <li>ఒక సెకనులో చేసే కంపనాల సంఖ్యను <strong>తరచుదనం</strong> లేదా <strong>పౌనఃపున్యం</strong> అంటారు.</li>
+        <li>పౌనఃపున్యాన్ని <strong>హెర్ట్జ్ (Hz)</strong> లలో కొలుస్తారు.</li>
+        <li>1 Hz అంటే సెకనుకు ఒక కంపనం అని అర్థం. వస్తువు ఒక సెకనులో 20 కంపనాలు చేస్తే దాని పౌనఃపున్యం <strong>20 Hz</strong>.</li>
+        <li><strong>కంపన పరిమితి, పౌనఃపున్యం</strong> అనేవి ధ్వని యొక్క రెండు ముఖ్యమైన లక్షణాలు.</li>
+        <li>ధ్వని తీవ్రత, కంపన పరిమితి యొక్క వర్గానికి అనులోమానుపాతంలో ఉంటుంది. (ఉదాహరణకు: కంపన పరిమితిని రెట్టింపు చేస్తే ధ్వని తీవ్రత <strong>నాలుగు రెట్లు</strong> పెరుగుతుంది).</li>
+        <li>ధ్వని తీవ్రతను <strong>డెసిబెల్ (dB)</strong> అనే ప్రమాణాల్లో కొలుస్తారు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ధ్వని రకం</th>
+                <th>ధ్వని తీవ్రత (డెసిబెల్స్)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>సాధారణ శ్వాస</td>
+                <td><strong>10 dB</strong></td>
+            </tr>
+            <tr>
+                <td>గుసగుసలు</td>
+                <td><strong>30 dB</strong></td>
+            </tr>
+            <tr>
+                <td>సాధారణ సంభాషణ</td>
+                <td><strong>60 dB</strong></td>
+            </tr>
+            <tr>
+                <td>రద్దీగా ఉండే ట్రాఫిక్</td>
+                <td><strong>70 dB</strong></td>
+            </tr>
+            <tr>
+                <td>సాధారణ కర్మాగారం</td>
+                <td><strong>80 dB</strong></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ul>
+        <li><strong>80 డెసిబెల్స్</strong> కన్నా ఎక్కువగా ఉన్న శబ్దం భౌతికంగా ఇబ్బంది పెడుతుంది.</li>
+        <li>ధ్వని తీవ్రత కంపన పరిమితిపై ఆధారపడి ఉంటుంది. కంపన పరిమితి ఎక్కువగా ఉంటే ధ్వని <strong>బిగ్గరగా</strong>, తక్కువగా ఉంటే <strong>చిన్నగా</strong> ఉంటుంది.</li>
+        <li>పౌనఃపున్యం ధ్వని యొక్క <strong>కీచుదనం</strong> లేదా <strong>పిచ్ (Pitch)</strong> ను నిర్ణయిస్తుంది.</li>
+        <li>పౌనఃపున్యం ఎక్కువగా ఉంటే ధ్వని ఎక్కువ పిచ్‌ను, తక్కువగా ఉంటే తక్కువ పిచ్‌ను కలిగి ఉంటుంది.</li>
+        <li>ఉదాహరణకు: ఒక <strong>డ్రమ్ము</strong> తక్కువ పౌనఃపున్యంతో కంపించి తక్కువ పిచ్ కలిగిన శబ్దాన్ని ఉత్పత్తి చేస్తుంది. అధిక పౌనఃపున్యం కలిగిన <strong>విజిల్</strong> ఎక్కువ పిచ్ కలిగిన శబ్దాన్ని ఉత్పత్తి చేస్తుంది.</li>
+        <li><strong>పక్షి</strong> ఎక్కువ పిచ్ కలిగిన ధ్వనిని ఉత్పత్తి చేస్తుంది, కానీ <strong>సింహం</strong> తక్కువ పిచ్ కలిగిన ధ్వనితో గర్జిస్తుంది (సింహం గర్జన బిగ్గరగా ఉంటుంది, పక్షి శబ్దం తక్కువగా ఉంటుంది).</li>
+        <li>సాధారణంగా <strong>స్త్రీల స్వర పౌనఃపున్యం మగవారి కంటే ఎక్కువ</strong>.</li>
+    </ul>
+
+    <h2>6. పరశ్రావ్యాలు మరియు అతిధ్వనులు</h2>
+    <ul>
+        <li><strong>20 Hz</strong> కంటే తక్కువ పౌనఃపున్యం గల ధ్వనులను మానవ చెవి గుర్తించలేదు. ఈ ధ్వనులను <strong>పరశ్రావ్యాలు</strong> అంటారు.</li>
+        <li><strong>20,000 Hz</strong> కంటే ఎక్కువ పౌనఃపున్యం గల ధ్వనులను కూడా మానవ చెవి గుర్తించలేదు.</li>
+        <li>మానవ చెవి వినగలిగే పౌనఃపున్య అవధి: <strong>20 Hz నుండి 20,000 Hz వరకు</strong>.</li>
+        <li>కొన్ని జంతువులు (ఉదా: <strong>కుక్కలు</strong>) 20,000 Hz కంటే ఎక్కువ పౌనఃపున్యం గల శబ్దాలను వినగలవు.</li>
+        <li>పోలీసులు ఉపయోగించే అధిక పౌనఃపున్యం కలిగిన ఈలలను (విజిల్స్) కుక్కలు వినగలవు కానీ మనుషులు వినలేరు.</li>
+        <li>వైద్య సమస్యలను పరిశోధించడానికి ఉపయోగించే <strong>అల్ట్రా సౌండ్ (అతి ధ్వని)</strong> పరికరాలు <strong>20,000 Hz కంటే ఎక్కువ</strong> పౌనఃపున్యం వద్ద పనిచేస్తాయి.</li>
+    </ul>
+
+    <h2>7. కఠోర ధ్వనులు మరియు సంగీతం</h2>
+    <ul>
+        <li>వినడానికి ఆహ్లాదకరంగా లేని ధ్వనులను <strong>కఠోర ధ్వనులు</strong> అంటారు.</li>
+        <li>చెవికి వినసొంపుగా ఉండే ధ్వనులను <strong>సంగీతం</strong> అంటారు.</li>
+        <li><strong>హార్మోనియం</strong> ఉత్పత్తి చేసే ధ్వనిని <strong>సంగీత స్వరం</strong> అంటారు.</li>
+    </ul>
+
+    <h2>8. ధ్వని కాలుష్యం మరియు నియంత్రణ</h2>
+    <ul>
+        <li>గాలిలో అవాంఛిత వాయువులు, కణాలు కలిగి ఉండడాన్ని వాయు కాలుష్యం అంటారు.</li>
+        <li>వాతావరణంలో శృతికి మించిన లేదా అవాంఛిత ధ్వనులు ఉండడాన్ని <strong>ధ్వని కాలుష్యం</strong> అంటారు.</li>
+        <li><strong>కారణాలు:</strong> అధిక ధ్వనితో టెలివిజన్, రేడియోలు వినియోగించడం, కొన్ని వంటింటి ఉపకరణాలు, ఎయిర్ కండిషనర్లు, శీతలీకరణాలు (ఇంట్లో), వాహనాల శబ్దాలు, పేలుళ్లు, టపాసులు కాల్చడం, యంత్రాలు, లౌడ్ స్పీకర్లు.</li>
+        <li><strong>దుష్ప్రభావాలు:</strong> నిద్రలేమి, రక్తపోటు, ఉద్రేకపడడం తదితర ఇబ్బందులు కలుగుతాయి.</li>
+        <li>ఒక వ్యక్తి నిరంతరం అధిక ధ్వనుల ప్రభావానికి గురవుతూ ఉంటే తాత్కాలికంగా లేదా శాశ్వతంగా <strong>వినికిడి కోల్పోవచ్చు</strong>.</li>
+        <li><strong>నియంత్రణ:</strong> ఎయిర్ క్రాఫ్ట్ ఇంజన్లు, వాహనాలు, పారిశ్రామిక యంత్రాలు మరియు గృహ ఉపకరణాలకు <strong>సైలెన్సర్లను</strong> కచ్చితంగా బిగించాలి.</li>
+    </ul>
+
+    <h2>9. వినికిడి లోపం</h2>
+    <ul>
+        <li>పూర్తి వినికిడి లోపం చాలా అరుదు; ఇది సాధారణంగా పుట్టుకతో వస్తుంది.</li>
+        <li>పాక్షిక వైకల్యం సాధారణంగా వ్యాధి, గాయం లేదా వయసు ఫలితంగా వస్తుంది.</li>
+        <li><strong>సంకేత భాష</strong> నేర్చుకోవడం వలన ఇటువంటి పిల్లలు సమర్థవంతంగా సంభాషించగలరు.</li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>10. గోల్కొండ కోట - ధ్వని విజ్ఞానం</h2>
+        <ul>
+            <li>భారతదేశంలోని ప్రతిష్టాత్మకమైన కోటలలో హైదరాబాద్ సమీపాన గల <strong>గోల్కొండ కోట</strong> ఒకటి.</li>
+            <li>ఇంజనీరింగ్, వాస్తు శాస్త్ర అంశాల పరంగా ఈ కోట చాలా ప్రసిద్ధి గాంచింది. ఈ కోట పైభాగానికి నీటి సరఫరా వ్యవస్థ ఒక అద్భుతం.</li>
+            <li>ఇక్కడ ప్రవేశ ద్వారం వద్ద నిర్మితమైన <strong>కోటగుమ్మం</strong> వద్ద ఒక చోట నిలబడి చప్పట్లు కొడితే అది ప్రతిధ్వనిస్తూ దాదాపు <strong>ఒక కిలోమీటర్</strong> దూరంలో ఉన్న కోట పైభాగానికి వినిపిస్తుంది.</li>
+            <li>ఇది ఒక <strong>హెచ్చరిక వ్యవస్థ</strong> వలె రూపొందించబడింది. అనుమానాస్పద కదలికలను గమనిస్తే భటుడు చప్పట్లు కొట్టి కోట లోపల ఉన్న సైనికులను అప్రమత్తం చేసేవాడు.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

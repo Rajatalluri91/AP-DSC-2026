@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కాంతి (Light) - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>కాంతి (Light)</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. కాంతి మరియు పరావర్తనం</h2>
+    <ul>
+        <li>జ్ఞానేంద్రియాలలో అతి ముఖ్యమైనది <strong>దృష్టి జ్ఞానం</strong>. చీకట్లో వస్తువులను చూడలేము; వస్తువు నుండి వచ్చే కాంతి (విడుదలైన లేదా పరావర్తనం చెందిన) మన కళ్లలోకి ప్రవేశించినప్పుడు మాత్రమే చూడగలం.</li>
+        <li>నునుపు లేదా మెరిసే ఉపరితలం <strong>దర్పణంలా</strong> పనిచేసి కాంతి దిశను మారుస్తుంది.</li>
+        <li><strong>పతన కిరణం:</strong> ఉపరితలాన్ని తాకే కాంతి కిరణం.</li>
+        <li><strong>పరావర్తన కిరణం:</strong> ఉపరితలం నుండి వెనక్కి వచ్చే కాంతి కిరణం.</li>
+        <li><strong>లంబం:</strong> పతన బిందువు వద్ద ఉపరితలానికి 90° కోణంలో గీసిన ఊహాత్మక రేఖ.</li>
+        <li><strong>పతన కోణం (i):</strong> లంబానికి, పతన కిరణానికి మధ్య కోణం.</li>
+        <li><strong>పరావర్తన కోణం (r):</strong> లంబానికి, పరావర్తన కిరణానికి మధ్య కోణం.</li>
+        <li><strong>పరావర్తన నియమాలు:</strong>
+            <ul>
+                <li><strong>మొదటి నియమం:</strong> పతన కోణం ఎల్లప్పుడూ పరావర్తన కోణానికి సమానం (i = r).</li>
+                <li><strong>రెండవ నియమం:</strong> పతన కిరణం, పతన బిందువు వద్ద గీసిన లంబం, పరావర్తన కిరణం ఒకే తలంపై ఉంటాయి.</li>
+            </ul>
+        </li>
+        <li><strong>పార్శ్వ విలోమం:</strong> దర్పణంలో ఏర్పడే ప్రతిబింబంలో ఎడమవైపు కుడివైపుగా, కుడివైపు ఎడమవైపుగా కనిపించడం.</li>
+    </ul>
+
+    <h2>2. పరావర్తన రకాలు మరియు అనువర్తనాలు</h2>
+    <ul>
+        <li><strong>క్రమ పరావర్తనం:</strong> దర్పణం వంటి నునుపైన ఉపరితలాలపై జరిగే పరావర్తనం; దీనివల్ల స్పష్టమైన ప్రతిబింబాలు ఏర్పడతాయి.</li>
+        <li><strong>క్రమరహిత పరావర్తనం:</strong> గరుకు లేదా అసమతలాలపై జరిగే పరావర్తనం; పరావర్తన నియమాలు విఫలమవడం వల్ల కాదు, తలంలోని అసమానతల వల్ల కిరణాలు సమాంతరంగా ఉండవు.</li>
+        <li><strong>పునఃపరావర్తనం & పెరిస్కోప్:</strong> పరావర్తనం చెందిన కాంతిని మళ్లీ పరావర్తనం చెందించవచ్చు. <strong>పెరిస్కోప్</strong>లో రెండు సమతల దర్పణాలు వాడతారు; జలాంతర్గాములు, ట్యాంకులు, బంకర్లలో ఉపయోగిస్తారు.</li>
+        <li><strong>బహుళ ప్రతిబింబాలు & కెలిడియోస్కోప్:</strong> ఒక సమతల దర్పణం ఒకే ప్రతిబింబాన్ని ఇస్తుంది; కోణంలో ఉంచిన దర్పణాల మధ్య అనేక ప్రతిబింబాలు ఏర్పడతాయి. దీని ఆధారంగా <strong>కెలిడియోస్కోప్</strong> పనిచేస్తుంది.</li>
+        <li><strong>స్వయం ప్రకాశకాలు & ప్రకాశించే వస్తువులు:</strong> సూర్యుడు, కొవ్వొత్తి జ్వాల, విద్యుత్ దీపం వంటివి <strong>స్వయం ప్రకాశకాలు</strong>. చంద్రుడు సూర్యకాంతిని పరావర్తనం చేయడం వల్ల కనిపిస్తాడు.</li>
+    </ul>
+
+    <h2>3. కాంతి విక్షేపణం (Dispersion)</h2>
+    <ul>
+        <li>కాంతి రంగులుగా విడిపోవడాన్ని <strong>కాంతి విక్షేపణం</strong> అంటారు.</li>
+        <li><strong>ఇంద్రధనస్సు</strong> కాంతి విక్షేపణాన్ని చూపే సహజ ప్రక్రియ.</li>
+        <li>సూర్యకాంతి తెల్లని కాంతి; అది <strong>ఏడు రంగులు</strong> కలిగి ఉంటుంది.</li>
+    </ul>
+
+    <h2>4. మానవ నేత్రం (Human Eye)</h2>
+    <ul>
+        <li>కన్ను దాదాపు గోళాకారంలో ఉంటుంది; బాహ్య పొర తెల్లగా, దృఢంగా ఉండి లోపలి భాగాలను రక్షిస్తుంది.</li>
+        <li><strong>కార్నియా:</strong> బాహ్యంగా ఉండే పారదర్శక భాగం.</li>
+        <li><strong>ఐరిస్ (నల్లగుడ్డు):</strong> కార్నియా వెనుక ఉండే కండర నిర్మాణం; కంటికి ప్రత్యేక రంగును ఇస్తుంది (ఉదా: ఆకుపచ్చ కన్ను అంటే ఐరిస్ రంగు).</li>
+        <li><strong>కనుపాప (ప్యూపిల్):</strong> ఐరిస్‌లోని చిన్న ద్వారం; పరిమాణాన్ని ఐరిస్ నియంత్రిస్తుంది, తద్వారా కంటిలోకి ప్రవేశించే కాంతిని నియంత్రిస్తుంది.</li>
+        <li><strong>కటకం & రెటీనా:</strong> కటకం కాంతిని <strong>రెటీనా</strong>పై కేంద్రీకరిస్తుంది. నాడీ కణాల అనుభూతులు <strong>దృక్ నాడుల</strong> ద్వారా మెదడుకు చేరతాయి.</li>
+        <li><strong>నాడీ కణాలు:</strong> <strong>శంకువులు</strong> (ప్రకాశవంతమైన కాంతి, రంగులకు స్పందిస్తాయి), <strong>దండాలు</strong> (తక్కువ కాంతికి స్పందిస్తాయి).</li>
+        <li><strong>అంధ బిందువు:</strong> దృక్ నాడి, రెటీనా కలిసే చోట ఇంద్రియ కణాలు ఉండవు; అక్కడ దృష్టి సాధ్యం కాదు.</li>
+    </ul>
+
+    <h2>5. దృష్టి లక్షణాలు, లోపాలు మరియు పోషణ</h2>
+    <ul>
+        <li><strong>దృష్టి నిలకడ:</strong> ప్రతిబింబ ముద్ర రెటీనాపై <strong>1/16 సెకను</strong> ఉంటుంది. కదులుతున్న చిత్రాలు సెకనుకు 16 కంటే ఎక్కువ వేగంతో పడితే చలనంలా అనిపిస్తాయి (సినిమాలలో సాధారణంగా సెకనుకు <strong>24 చిత్రాలు</strong>).</li>
+        <li><strong>స్పష్ట దృష్టి కనీస దూరం:</strong> సాధారణంగా సుమారు <strong>25 సెంటీమీటర్లు</strong>.</li>
+        <li><strong>శుక్లాలు (Cataracts):</strong> వృద్ధాప్యంలో కటకం బిగుసుకుపోయి మసకగా మారడం; కృత్రిమ కటకం అమర్చడం ద్వారా చికిత్స చేయవచ్చు.</li>
+        <li><strong>విటమిన్ A:</strong> లోపం వల్ల <strong>రేచీకటి</strong> వస్తుంది. పచ్చి క్యారెట్, బ్రకోలీ, ఆకుపచ్చ కూరగాయలు, కాడ్ లివర్ నూనె, గుడ్లు, పాలు, పెరుగు, జున్ను, వెన్న, మామిడిలో పుష్కలంగా ఉంటుంది.</li>
+    </ul>
+
+    <h2>6. జంతువులలో కళ్లు</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>జీవి</th>
+                <th>కంటి లక్షణం / ప్రత్యేకత</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>పీత</strong></td>
+                <td>చాలా చిన్న కళ్లు; చుట్టూ చూడగలదు</td>
+            </tr>
+            <tr>
+                <td><strong>సీతాకోకచిలుక</strong></td>
+                <td>వేలాది చిన్న కళ్లతో ఏర్పడిన పెద్ద కళ్లు; ముందుకు, పక్కకు, వెనకకు చూడగలదు</td>
+            </tr>
+            <tr>
+                <td><strong>గుడ్లగూబ</strong></td>
+                <td>నిశాచర జీవి; పెద్ద కార్నియా, పెద్ద కనుపాప, ఎక్కువ దండాలు, తక్కువ శంకువులు</td>
+            </tr>
+            <tr>
+                <td><strong>గద్ద, డేగ</strong></td>
+                <td>పగటిపూట బాగా చూడగలవు; ఎక్కువ శంకువులు, తక్కువ దండాలు</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <h2>7. దృశ్య లోపం ఉన్నవారి ఉపకరణాలు మరియు బ్రెయిలీ</h2>
+        <ul>
+            <li><strong>కటక రహిత ఉపకరణాలు:</strong> దృశ్య ఉపకరణాలు (ఆవర్ధనం, వెలుతురు), స్పర్శ ఉపకరణాలు (<strong>బ్రెయిలీ పలక, స్టైలస్</strong>), శ్రవణ ఉపకరణాలు (క్యాసెట్లు, టేప్ రికార్డర్లు, మాట్లాడే పుస్తకాలు), ఎలక్ట్రానిక్ ఉపకరణాలు (మాట్లాడే కాలిక్యులేటర్లు, కంప్యూటర్లు, CCTV, ఆడియో CDలు).</li>
+            <li><strong>దృక్ సహిత ఉపకరణాలు:</strong> బహుళ నాభ్యంతర కటకాలు, కాంటాక్ట్ లెన్స్‌లు, రంగు కటకాలు, వృద్దీకరణలు, టెలిస్కోప్‌లు.</li>
+            <li><strong>బ్రెయిలీ వ్యవస్థ:</strong> 1821లో ప్రచురించబడింది; ప్రస్తుత వ్యవస్థ <strong>1932</strong>లో ఆమోదించబడింది. <strong>63 చుక్కల</strong> నమూనాలు (3 వరుసలు × 2 నిలువు వరుసలు) ఉంటాయి.</li>
+            <li><strong>ప్రముఖులు:</strong> <strong>దివాకర్</strong> (బాల గాయకుడు), <strong>రవీంద్ర జైన్</strong> (సంగీత ప్రభాకర్), <strong>లాల్ అద్వానీ</strong> (వికలాంగుల విద్య/పునరావాస సంఘం, UNESCO ప్రతినిధి), <strong>హెలెన్ కెల్లర్</strong> (<em>ది స్టోరీ ఆఫ్ మై లైఫ్</em>, 1903).</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

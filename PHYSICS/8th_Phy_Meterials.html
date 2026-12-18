@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>పదార్థాలు - లోహాలు - అలోహాలు - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+            --equation-bg: #f8f9fa;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+            --equation-bg: #262626;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        .equation-box {
+            background-color: var(--equation-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-family: monospace, sans-serif;
+            font-size: 1rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>పదార్థాలు - లోహాలు - అలోహాలు</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. భౌతిక ధర్మాలు (Physical Properties)</h2>
+    <ul>
+        <li>ఇనుప మేకు, బొగ్గు ముక్క, మందపాటి అల్యూమినియం తీగ, పెన్సిల్ లెడ్‌లను సుత్తితో కొట్టినప్పుడు <strong>ఇనుప మేకు</strong> మరియు <strong>అల్యూమినియం తీగ</strong> ఆకారం మారి రేకులుగా మారుతాయి.</li>
+        <li><strong>స్తరణీయత (Malleability):</strong> లోహాలను పలుచని రేకులుగా మార్చగలిగే ధర్మాన్ని స్తరణీయత అంటారు. ఇది లోహాల సహజ లక్షణం. బొగ్గు ముక్క, పెన్సిల్ లెడ్ ఈ లక్షణాన్ని ప్రదర్శించవు.</li>
+        <li><strong>తాంతవత (Ductility):</strong> లోహాలను తీగలుగా సాగదీయగల గుణాన్ని తాంతవత అంటారు.</li>
+        <li><strong>విద్యుత్ వాహకత:</strong> ఇనుప కడ్డీ, మేకు, రాగి తీగ <strong>ఉత్తమ వాహకాలు</strong> (విద్యుత్‌ను ప్రవహింపజేస్తాయి). సల్ఫర్, బొగ్గు ముక్క <strong>అధమ వాహకాలు</strong> (విద్యుత్‌ను ప్రవహింపజేయవు).</li>
+        <li><strong>ధ్వని గుణం (Sonority):</strong> నేలపై ఇనుప రేకు, నాణెం, బొగ్గు ముక్కలను పడవేసినప్పుడు ధ్వనిలో తేడా కనిపిస్తుంది. లోహాలను గట్టిగా కొట్టినప్పుడు ధ్వని ఉత్పత్తి అవుతుంది; ఇతర పదార్థాలకు ఈ గుణం ఉండదు.</li>
+        <li><strong>లోహాల సాధారణ లక్షణాలు:</strong> దృఢత్వం, ద్యుతి గుణం (మెరుపు), స్తరణీయత, తాంతవత, ధ్వని గుణం కలిగి ఉత్తమ ఉష్ణ, విద్యుత్ వాహకాలుగా ఉంటాయి. ఉదాహరణలు: <strong>ఇనుము, రాగి, అల్యూమినియం, క్యాల్షియం</strong>.</li>
+        <li><strong>అలోహాల సాధారణ లక్షణాలు:</strong> మృదువుగా, కాంతివిహీనంగా ఉంటాయి. సుత్తితో కొడితే పొడిగా విచ్ఛిన్నమవుతాయి. ధ్వని గుణం ఉండదు; ఉష్ణ, విద్యుత్ అధమ వాహకాలు. ఉదాహరణలు: <strong>సల్ఫర్, కార్బన్, ఫాస్ఫరస్, ఆక్సిజన్</strong>.</li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>2. లోహాల ధర్మాలకు మినహాయింపులు</h2>
+        <ul>
+            <li><strong>సోడియం, పొటాషియం:</strong> మెత్తగా ఉండే లోహాలు; వీటిని చాకుతో సులభంగా కోయవచ్చు.</li>
+            <li><strong>పాదరసం (Mercury):</strong> గది ఉష్ణోగ్రత వద్ద ద్రవ రూపంలో లభించే ఏకైక లోహం.</li>
+        </ul>
+    </div>
+
+    <h2>3. రసాయన ధర్మాలు (Chemical Properties)</h2>
+    <ul>
+        <li><strong>ఆక్సిజన్‌తో చర్య:</strong>
+            <ul>
+                <li>ఇనుముకు తుప్పు పట్టేటప్పుడు మరియు మెగ్నీషియం రిబ్బన్‌ను గాలిలో మండించేటప్పుడు ఆక్సైడ్లు ఏర్పడతాయి.</li>
+                <li>రాగి పాత్ర ఎక్కువసేపు తేమగాలికి గురైనప్పుడు దానిపై మెరవని ఆకుపచ్చ పూత ఏర్పడుతుంది. ఇది <strong>కాపర్ హైడ్రాక్సైడ్</strong> మరియు <strong>కాపర్ కార్బోనేట్</strong> మిశ్రమం.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="equation-box">
+        2Cu + H₂O + CO₂ + O₂ → Cu(OH)₂ + CuCO₃
+    </div>
+
+    <ul>
+        <li><strong>ఆక్సైడ్ల స్వభావం:</strong>
+            <ul>
+                <li><strong>లోహ ఆక్సైడ్లు:</strong> సాధారణంగా <strong>క్షార స్వభావాన్ని</strong> కలిగి ఉంటాయి (ఉదా: ఐరన్ ఆక్సైడ్, మెగ్నీషియం ఆక్సైడ్).</li>
+                <li><strong>అలోహ ఆక్సైడ్లు:</strong> <strong>ఆమ్ల స్వభావాన్ని</strong> కలిగి ఉంటాయి. సల్ఫర్‌ను ఆక్సిజన్‌తో చర్య చెందిస్తే <strong>సల్ఫర్ డయాక్సైడ్</strong> వస్తుంది; అది నీటిలో కరిగితే <strong>సల్ఫ్యూరిక్ ఆమ్లం</strong> ఏర్పడుతుంది. ఇది నీలి లిట్మస్ కాగితాన్ని ఎరుపు రంగులోకి మారుస్తుంది.</li>
+            </ul>
+        </li>
+        <li><strong>నీటితో చర్య:</strong>
+            <ul>
+                <li><strong>సోడియం:</strong> ఆక్సిజన్, నీటితో తీవ్రంగా చర్య జరిపి అధిక ఉష్ణోగ్రతను విడుదల చేస్తుంది. అందుకే సోడియంను <strong>కిరోసిన్‌లో</strong> నిల్వ చేస్తారు.</li>
+                <li><strong>ఇనుము:</strong> నీటితో నెమ్మదిగా చర్య జరుపుతుంది.</li>
+                <li><strong>అలోహాలు:</strong> సాధారణంగా నీటితో చర్య జరపవు. గాలితో అధిక చర్యాశీలత కలిగిన <strong>ఫాస్ఫరస్</strong> గాలి తగిలితే మండిపోతుంది కాబట్టి ఆక్సిజన్ తగలకుండా <strong>నీటిలో</strong> నిల్వ చేస్తారు.</li>
+            </ul>
+        </li>
+        <li><strong>ఆమ్లాలతో చర్య:</strong>
+            <ul>
+                <li>లోహాలు ఆమ్లాలతో చర్య జరిపి <strong>హైడ్రోజన్ వాయువును</strong> (మండుతూ 'టప్' అనే ధ్వనితో) ఉత్పత్తి చేస్తాయి.</li>
+                <li><strong>రాగి</strong>ని వేడి చేసినా సజల హైడ్రోక్లోరిక్ ఆమ్లంతో చర్య జరపదు, కానీ సల్ఫ్యూరిక్ ఆమ్లంతో చర్య జరుపుతుంది.</li>
+                <li>సాధారణంగా అలోహాలు ఆమ్లాలతో చర్య జరపవు.</li>
+            </ul>
+        </li>
+        <li><strong>క్షారాలతో చర్య:</strong>
+            <ul>
+                <li>లోహాలు <strong>సోడియం హైడ్రాక్సైడ్‌తో</strong> చర్య జరిపి హైడ్రోజన్ వాయువును ఉత్పత్తి చేస్తాయి.</li>
+                <li>క్షారాలతో అలోహాల చర్యలు సంక్లిష్టమైనవి.</li>
+            </ul>
+        </li>
+        <li><strong>స్థానభ్రంశ చర్యలు (Displacement Reactions):</strong>
+            <ul>
+                <li>జల ద్రావణంలో ఎక్కువ చర్యాశీలత గల లోహం, తక్కువ చర్యాశీలత గల లోహాన్ని దాని సమ్మేళనం నుండి స్థానభ్రంశం చేస్తుంది.</li>
+                <li>ఉదాహరణ: <strong>కాపర్ సల్ఫేట్ + జింక్ → జింక్ సల్ఫేట్ + కాపర్</strong> (జింకుకు రాగి, ఇనుము కంటే ఎక్కువ చర్యాశీలత ఉంటుంది).</li>
+                <li>తక్కువ చర్యాశీలత గల లోహం ఎక్కువ చర్యాశీలత గల లోహాన్ని స్థానభ్రంశం చేయలేదు.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>4. ఉపయోగాలు (Uses)</h2>
+    <ul>
+        <li><strong>లోహాల ఉపయోగాలు:</strong> యంత్రాలు, ఆటోమొబైల్స్, విమానాలు, రైళ్లు, ఉపగ్రహాలు, పారిశ్రామిక పరికరాలు, వంట పాత్రలు, నీటి బాయిలర్ల తయారీలో ఉపయోగిస్తారు.</li>
+        <li><strong>అలోహాల ఉపయోగాలు:</strong> శ్వాసక్రియకు అవసరమైన వాయువు, మొక్కల ఎరువులు, నీటి శుద్ధి ప్రక్రియ, యాంటీ సెప్టిక్‌గా వాడే ఊదా రంగు ద్రావణం, టపాసుల తయారీలో ఉపయోగిస్తారు.</li>
+        <li><strong>జీవ వ్యవస్థలలో:</strong> మొక్కలలోని క్లోరోఫిల్ వర్ణ ద్రవ్యంలో <strong>మెగ్నీషియం</strong>, మానవ శరీరంలోని హిమోగ్లోబిన్‌లో <strong>ఇనుము</strong> భాగంగా ఉంటాయి.</li>
+    </ul>
+
+    <h2>5. మూలకాలు, పరమాణువులు మరియు వర్గీకరణ</h2>
+    <ul>
+        <li>రసాయనిక చర్యలో కొత్త పదార్థాలు ఏర్పడతాయి; అవి పాల్గొన్న పదార్థాల కంటే భిన్నంగా ఉంటాయి.</li>
+        <li><strong>మూలకం (Element):</strong> చల్లపరచడం, వేడి చేయడం లేదా విద్యుత్ విశ్లేషణ ద్వారా మరింత విచ్ఛిన్నం చేయలేని పదార్థాన్ని మూలకం అంటారు (ఉదా: సల్ఫర్).</li>
+        <li><strong>పరమాణువు (Atom):</strong> మూలకం యొక్క అతి చిన్న యూనిట్. ఒక మూలకం నమూనాలో ఒకే రకమైన పరమాణువులు ఉంటాయి; భౌతిక మార్పుల వల్ల అవి ప్రభావితం కావు.</li>
+        <li>సహజంగా ఏర్పడిన మూలకాలు <strong>94</strong> కంటే ఎక్కువ లేవు. వీటిని లోహాలు, అలోహాలు, <strong>అర్ధలోహాలు</strong> (రెండింటి ధర్మాలు కలిగినవి)గా వర్గీకరిస్తారు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>లక్షణం</th>
+                <th>లోహాలు (Metals)</th>
+                <th>అలోహాలు (Non-metals)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>మెరుపు (Lustre)</strong></td>
+                <td>ద్యుతి గుణం కలిగి ఉంటాయి</td>
+                <td>కాంతివిహీనంగా ఉంటాయి</td>
+            </tr>
+            <tr>
+                <td><strong>స్తరణీయత & తాంతవత</strong></td>
+                <td>సాధారణంగా కలిగి ఉంటాయి</td>
+                <td>సాధారణంగా ఉండవు</td>
+            </tr>
+            <tr>
+                <td><strong>ఉష్ణ, విద్యుత్ వాహకత</strong></td>
+                <td>ఉత్తమ వాహకాలు</td>
+                <td>అధమ వాహకాలు</td>
+            </tr>
+            <tr>
+                <td><strong>ఆక్సైడ్ల స్వభావం</strong></td>
+                <td>క్షార స్వభావం</td>
+                <td>ఆమ్ల స్వభావం</td>
+            </tr>
+            <tr>
+                <td><strong>నీరు & ఆమ్లాలతో చర్య</strong></td>
+                <td>నీటితో హైడ్రాక్సైడ్/H₂; ఆమ్లాలతో లవణం/H₂</td>
+                <td>సాధారణంగా చర్య జరపవు</td>
+            </tr>
+            <tr>
+                <td><strong>క్షారాలతో చర్య</strong></td>
+                <td>కొన్ని లోహాలు H₂ విడుదల చేస్తాయి</td>
+                <td>చర్యలు సంక్లిష్టమైనవి</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

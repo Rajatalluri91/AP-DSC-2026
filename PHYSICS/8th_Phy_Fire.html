@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>దహనము - జ్వాల - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>దహనము - జ్వాల</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. దహనం మరియు ఇంధనాలు</h2>
+    <ul>
+        <li>మనం ఇంట్లో గానీ, వాహనాలు నడపడం కోసం గానీ అనేక రకాల ఇంధనాలను ఉపయోగిస్తూ ఉంటాము (ఉదా: ఆవు పేడ, కలప, బొగ్గు, పెట్రోలు, డీజిల్, సంపీడ్య సహజవాయువు).</li>
+        <li>కొవ్వొత్తి వెలిగించినప్పుడు <strong>జ్వాలతో</strong> మండుతుంది; బొగ్గు మండించినప్పుడు <strong>జ్వాల రాదు</strong>. జ్వాల లేకుండా మండే అనేక ఇతర పదార్థాలు కూడా ఉంటాయి.</li>
+        <li><strong>దహనం:</strong> ఒక పదార్థం ఆక్సిజన్‌తో చర్య జరిపి ఉష్ణాన్ని విడుదల చేసే రసాయన ప్రక్రియను దహనము అంటారు.</li>
+        <li>మెగ్నీషియం మండినప్పుడు <strong>మెగ్నీషియం ఆక్సైడ్</strong>, ఉష్ణము మరియు కాంతి ఏర్పడతాయి. గాలిలో బొగ్గు మండినప్పుడు <strong>కార్బన్ డయాక్సైడ్</strong>, ఉష్ణము మరియు కాంతి ఉత్పత్తి అవుతాయి.</li>
+        <li>మండే గుణం కలిగిన పదార్థాన్ని <strong>దహనశీలి పదార్థం</strong> లేదా <strong>ఇంధనం</strong> అంటారు. ఇది ఘన, ద్రవ లేదా వాయు రూపంలో ఉండవచ్చు.</li>
+        <li>కొన్నిసార్లు దహన సమయంలో జ్వాల లేదా వెలుగు రూపంలో కాంతి కూడా విడుదల అవుతుంది. <strong>మెగ్నీషియం</strong> మరియు <strong>బొగ్గు</strong> దహనశీల పదార్థాలు.</li>
+        <li>మన శరీరానికి ఆహారమే ఇంధనం; శరీరంలో ఆహారం ఆక్సిజన్‌తో చర్య జరిపి విచ్ఛిన్నమైనప్పుడు ఉష్ణం ఉత్పత్తి అవుతుంది.</li>
+        <li>దహనానికి <strong>గాలి</strong> అవసరం.</li>
+        <li><strong>సూర్యుడు</strong> ఉష్ణాన్ని, వెలుతురును స్వయంగా ఉత్పత్తి చేస్తాడు; సూర్యునిలో <strong>కేంద్రక చర్యల</strong> వలన ఉష్ణం మరియు కాంతి ఉత్పత్తి అవుతాయి.</li>
+        <li><strong>కార్చిచ్చు:</strong> వేసవిలో విపరీతమైన వేడి వలన ఎండు గడ్డిలో మంట ఏర్పడి చెట్లకు వ్యాపించి మొత్తం అడవికి మంటలు అంటుకోవడం; వీటిని అదుపు చేయడం చాలా కష్టం.</li>
+    </ul>
+
+    <h2>2. జ్వలన ఉష్ణోగ్రత మరియు అగ్గిపుల్ల చరిత్ర</h2>
+    <ul>
+        <li><strong>జ్వలన ఉష్ణోగ్రత:</strong> ఏ కనిష్ట ఉష్ణోగ్రత వద్ద ఒక పదార్థం మండుతుందో దానిని ఆ పదార్థాల జ్వలన ఉష్ణోగ్రత అంటారు.</li>
+        <li>గది ఉష్ణోగ్రత వద్ద అగ్గిపుల్ల తనంతట తానుగా మండదు; అగ్గిపెట్టె పక్క భాగంపై రుద్దడం వల్ల మండుతుంది.</li>
+        <li>దహనశీలి పదార్థ ఉష్ణోగ్రత దాని జ్వలన ఉష్ణోగ్రత కంటే తక్కువగా ఉన్నంతవరకు అది మండదు. ఒక పదార్థం మండటానికి అది తన జ్వలన ఉష్ణోగ్రతను చేరుకోవాలి.</li>
+        <li>మండుతున్న పొయ్యిపై మూకుడులో వంట నూనె ఎక్కువ సేపు ఉంచితే మంటలు అంటుకుంటాయి.</li>
+        <li>కిరోసిన్ మరియు కలప గది ఉష్ణోగ్రత వద్ద మండవు. కిరోసిన్‌ను కొద్దిగా వేడి చేస్తే మండుతుంది కానీ చెక్కను కొద్దిగా వేడి చేసినా మండదు.</li>
+        <li><strong>అగ్గిపుల్ల చరిత్ర:</strong> ఈజిప్ట్‌లో 5000 సంవత్సరాల క్రితం గంధకముతో (సల్ఫర్) ముంచిన పైన్ చెక్క చిన్న ముక్కలను అగ్గిపుల్లలుగా ఉపయోగించారు. ప్రస్తుతం వాడుతున్న సురక్షిత అగ్గిపెట్టి 200 సంవత్సరాల క్రితం మాత్రమే అభివృద్ధి చేయబడింది.</li>
+        <li>పూర్వం తగిన కలపను ఎన్నుకొని <strong>యాంటిమోనీ ట్రై సల్ఫైడ్, పొటాషియం క్లోరేట్ మరియు తెల్ల భాస్వరం</strong> మిశ్రమాన్ని జిగురు, స్టార్చ్‌లతో కలిపి అగ్గిపుల్ల తల భాగంలో పూసేవారు. గరుకుతలంపై రుద్దినప్పుడు ఘర్షణ ఉష్ణంతో తెల్ల భాస్వరం మండి దహనం మొదలయ్యేది.</li>
+        <li>ప్రస్తుత <strong>సురక్షిత అగ్గిపుల్ల</strong> తలలో <strong>యాంటిమోనీ ట్రై సల్ఫైడ్</strong> మరియు <strong>పొటాషియం క్లోరేట్</strong> మాత్రమే ఉంటాయి. అగ్గిపెట్టె గరుకుతలం <strong>గాజుపొడి</strong> మరియు కొద్దిగా <strong>ఎర్ర భాస్వరం</strong> కలిగి ఉంటుంది (తెల్ల భాస్వరం కంటే తక్కువ ప్రమాదకరం). రుద్దినప్పుడు కొంత ఎర్ర భాస్వరం తెల్ల భాస్వరంగా మారి పొటాషియం క్లోరేట్‌తో చర్య జరిపి యాంటిమోనీ ట్రై సల్ఫైడ్‌ను మండిస్తుంది.</li>
+        <li><strong>జ్వలనశీలి పదార్థాలు:</strong> జ్వలన ఉష్ణోగ్రత చాలా తక్కువగా ఉండి సులభంగా మండే పదార్థాలు (ఉదా: పెట్రోల్, ఆల్కహాల్, LPG వాయువు).</li>
+    </ul>
+
+    <h2>3. మంట నియంత్రణ మరియు అగ్నిమాపకాలు</h2>
+    <ul>
+        <li>మంటను ఉత్పత్తి చేయడానికి మూడు ముఖ్యమైన కారకాలు: <strong>ఇంధనం, గాలి, ఉష్ణోగ్రత</strong>. వీటిలో ఒకటి లేదా అంతకంటే ఎక్కువ కారకాలను తొలగించడం ద్వారా మంటను నియంత్రించవచ్చు.</li>
+        <li><strong>నీరు:</strong> సర్వసాధారణ అగ్నిమాపక సాధనం. నీరు మండే పదార్థాన్ని చల్లబరచి ఉష్ణోగ్రతను జ్వలన ఉష్ణోగ్రత కంటే తగ్గిస్తుంది; చుట్టూ నీటి ఆవిరి వ్యాపించి గాలి సరఫరాను తగ్గిస్తుంది.</li>
+        <li><strong>నీరు ఎక్కడ పనికిరాదు:</strong> విద్యుత్ పరికరాలు మండుతున్నప్పుడు నీరు వాడితే విద్యుత్ ప్రవహించి ప్రమాదం జరుగుతుంది. నూనె, పెట్రోలు మండుతున్నప్పుడు నీరు బరువుగా ఉండి అడుగుకు చేరుతుంది; పైన నూనె మండుతూనే ఉంటుంది.</li>
+        <li><strong>కార్బన్ డయాక్సైడ్ (CO₂):</strong> విద్యుత్ పరికరాలు మరియు పెట్రోలు మంటలను ఆర్పడానికి ఉత్తమమైనది. ఇది ఆక్సిజన్ కంటే బరువైనది కాబట్టి మంటను దుప్పటిలా కప్పేసి ఇంధనం–ఆక్సిజన్ సంబంధాన్ని తెంపుతుంది. విద్యుత్ పరికరాలకు హాని కలిగించదు.</li>
+        <li>CO₂ను అధిక పీడనం వద్ద ద్రవంగా సిలిండర్లలో నిల్వ చేస్తారు. విడుదలైనప్పుడు ఘనపరిమాణం వ్యాకోచించి చల్లబడి మంట చుట్టూ దుప్పటిలా ఏర్పడి ఉష్ణోగ్రతను తగ్గిస్తుంది.</li>
+        <li>CO₂ పొందడానికి <strong>సోడియం బై కార్బోనేట్</strong> (సాధారణ నామం: <strong>వంట సోడా</strong>) లేదా <strong>పొటాషియం బై కార్బోనేట్</strong> పొడిని కూడా ఉపయోగిస్తారు.</li>
+    </ul>
+
+    <h2>4. దహనంలో రకాలు మరియు జ్వాల నిర్మాణం</h2>
+    <ul>
+        <li><strong>శీఘ్ర దహనం:</strong> కొన్ని పదార్థాలు వేగంగా మండి ఉష్ణం, కాంతిని ఉత్పత్తి చేస్తాయి (ఉదా: గ్యాస్).</li>
+        <li><strong>స్వతస్సిద్ధ దహనం:</strong> ప్రత్యేక కారణం లేకుండానే స్వతహాగా జ్వాలతో మండడం (ఉదా: ఫాస్ఫరస్ గది ఉష్ణోగ్రత వద్ద గాలిలో మండుతుంది; బొగ్గు ధూళి వల్ల గనులలో మంటలు; సూర్యుని వేడి లేదా పిడుగుపాటు వల్ల కార్చిచ్చు).</li>
+        <li><strong>పేలుడు:</strong> బాణసంచా కాల్చేటప్పుడు పెద్ద మొత్తంలో వాయువులు, ధ్వని, ఉష్ణం, కాంతి విడుదల కావడం. టపాసులపై పీడనం పెరిగినా పేలుడు జరుగుతుంది.</li>
+        <li><strong>జ్వాల ఏర్పడటం:</strong> మండే సమయంలో ఆవిరి అయ్యే పదార్థాలు జ్వాలను ఏర్పరుస్తాయి (ఉదా: కిరోసిన్, కరిగిన మైనం ఒత్తి ద్వారా పైకి వెళ్లి ఆవిరి అవుతాయి). <strong>బొగ్గు ఆవిరి కాదు</strong>, కాబట్టి జ్వాలను ఉత్పత్తి చేయదు.</li>
+        <li>కొవ్వొత్తి జ్వాల స్థిరంగా ఉన్నప్పుడు ప్రకాశవంతమైన ప్రాంతంలో నల్లటి వృత్తాకార వలయం ఏర్పడుతుంది — ఇది ఇంకా మండని కార్బన్ కణాలు ఉన్నాయని సూచిస్తుంది.</li>
+        <li>సన్నని పొడవాటి రాగి తీగను ప్రకాశవంతంగా లేని చోట కొద్ది సెకండ్లు ఉంచితే ఆ భాగం ఎర్రగా వేడెక్కుతుంది — ఆ ప్రాంతం <strong>అధిక ఉష్ణోగ్రత</strong> కలిగి ఉంటుందని అర్థం.</li>
+        <li><strong>జ్వాలలో మూడు ప్రాంతాలు:</strong> చీకటి ప్రాంతము, ప్రకాశవంతమైన ప్రాంతము, ప్రకాశవంతం కాని ప్రాంతము.</li>
+    </ul>
+
+    <h2>5. ఇంధనాలు, కెలోరిఫిక్ విలువ మరియు పర్యావరణ ప్రభావాలు</h2>
+    <ul>
+        <li><strong>ఆదర్శ ఇంధనం:</strong> సులభంగా లభించేది, చౌకైనది, మధ్యస్థ వేగంతో మండేది, అధిక ఉష్ణాన్ని ఇచ్చేది, హానికర పదార్థాలు విడుదల చేయనిది. వాస్తవానికి ఏ ఇంధనమూ పూర్తిగా ఆదర్శం కాదు.</li>
+        <li><strong>కెలోరిఫిక్ విలువ:</strong> ఒక కిలోగ్రాము ఇంధనం పూర్తిగా దహనం చెందడం వల్ల ఉత్పత్తి అయ్యే ఉష్ణరాశి. ప్రమాణాలు: <strong>కిలోజౌల్ / కిలోగ్రామ్ (kJ/kg)</strong>. ఇంధన దక్షతను దీని ద్వారా తెలియజేస్తారు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ఇంధనం</th>
+                <th>కెలోరిఫిక్ విలువ (kJ/kg)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>ఆవు పేడతో చేసిన పిడక</td>
+                <td>6,000 నుండి 8,000</td>
+            </tr>
+            <tr>
+                <td>కలప</td>
+                <td>17,000 నుండి 22,000</td>
+            </tr>
+            <tr>
+                <td>బొగ్గు</td>
+                <td>25,000 నుండి 33,000</td>
+            </tr>
+            <tr>
+                <td>పెట్రోల్</td>
+                <td>45,000</td>
+            </tr>
+            <tr>
+                <td>కిరోసిన్</td>
+                <td>45,000</td>
+            </tr>
+            <tr>
+                <td>డీజిల్</td>
+                <td>45,000</td>
+            </tr>
+            <tr>
+                <td>మీథేన్</td>
+                <td>50,000</td>
+            </tr>
+            <tr>
+                <td>సంపీడ్య సహజ వాయువు (CNG)</td>
+                <td>50,000</td>
+            </tr>
+            <tr>
+                <td>ద్రవీకృత ఇంధన వాయువు (LPG)</td>
+                <td>55,000</td>
+            </tr>
+            <tr>
+                <td>బయోగ్యాస్</td>
+                <td>35,000 నుండి 40,000</td>
+            </tr>
+            <tr>
+                <td>హైడ్రోజన్</td>
+                <td>1,50,000</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <h2>6. ఇంధన వినియోగం - పర్యావరణ సమస్యలు</h2>
+        <ul>
+            <li>చెక్క, బొగ్గు, పెట్రోలియం మండని కర్బన రేణువులను విడుదల చేసి <strong>ఆస్తమా</strong> వంటి శ్వాస వ్యాధులకు కారణమవుతాయి.</li>
+            <li>అసంపూర్ణ దహనం వలన <strong>కార్బన్ మోనాక్సైడ్</strong> (విషపూరిత వాయువు) విడుదలవుతుంది. మూసి ఉన్న గదిలో బొగ్గు మండించడం అత్యంత ప్రమాదకరం.</li>
+            <li><strong>భూతాపం:</strong> వాతావరణంలో CO₂ గాఢత పెరగడం వల్ల ఉష్ణోగ్రత పెరిగి ధ్రువ హిమనీనాదాలు కరుగుతాయి, సముద్ర మట్టం పెరిగి తీర ప్రాంతాలు మునిగిపోతాయి.</li>
+            <li><strong>ఆమ్ల వర్షం:</strong> బొగ్గు, డీజిల్ నుండి <strong>సల్ఫర్ డయాక్సైడ్</strong> (క్షయకారక, ఊపిరి సలపనీయని వాయువు), పెట్రోల్ ఇంజన్ల నుండి <strong>నైట్రోజన్ ఆక్సైడ్లు</strong> విడుదలై నీటిలో కరిగి ఆమ్లాలుగా మారతాయి. ఇవి పంటలు, భవనాలు, నేలకు హానికరం.</li>
+            <li>గృహాలలో కలపకు బదులు <strong>LPG</strong>, వాహనాలలో డీజిల్/పెట్రోల్‌కు బదులు స్వచ్ఛ ఇంధనమైన <strong>CNG</strong> ఉపయోగిస్తున్నారు.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

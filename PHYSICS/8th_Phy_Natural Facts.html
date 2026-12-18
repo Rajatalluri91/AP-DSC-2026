@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కొన్ని సహజ దృగ్విషయాలు - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>కొన్ని సహజ దృగ్విషయాలు</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. మెరుపులు (Lightning)</h2>
+    <ul>
+        <li>ఈ అధ్యాయంలో మనం <strong>మెరుపులు</strong> మరియు <strong>భూకంపాల</strong> గురించి తెలుసుకుందాం.</li>
+        <li><strong>మెరుపు</strong> అనేది విద్యుత్ వలన ఏర్పడే ఒక నిప్పు రవ్వ; కానీ ఇది భారీ స్థాయిలో ఉంటుంది.</li>
+        <li>ప్రాచీన కాలంలో ఈ నిప్పురవ్వలకు గల కారణాన్ని ప్రజలు అర్థం చేసుకోలేక మెరుపులకు భయపడి దేవతలు ఆగ్రహం చెందారని భావించేవారు.</li>
+        <li>కానీ మేఘాలలో <strong>ఆవేశాలు పోగుపడడం</strong> వల్ల మెరుపులు ఏర్పడతాయని మనం ఇప్పుడు అర్థం చేసుకోగలుగుతున్నాము.</li>
+        <li><strong>అంబర్</strong> లేదా గుగ్గిలాన్ని ఉన్నితో రుద్దినప్పుడు అది జుట్టు వంటి తేలికపాటి వస్తువులను ఆకర్షించడం క్రీస్తుపూర్వం <strong>600 సంవత్సరంలో</strong> గ్రీకులకు తెలుసు. అంబర్ అనేది ఒక రకమైన <strong>రెసిన్</strong>.</li>
+        <li>మనం ఉన్ని లేదా పాలిస్టర్ దుస్తులు తీసివేసేటప్పుడు మన వెంట్రుకలు నిక్కబొడుచుకుంటాయి. చీకటిలో ఈ దుస్తులను తీసివేస్తే చిన్న మిణుకులను చూడవచ్చు మరియు చిటపట ధ్వనిని కూడా వినవచ్చు.</li>
+        <li><strong>1752 సంవత్సరంలో</strong> <strong>బెంజమిన్ ఫ్రాంక్లిన్</strong> అనే అమెరికా శాస్త్రవేత్త మెరుపులు మరియు మన దుస్తుల నుండి ఏర్పడిన మిణుకులు రెండు ఒకే దృశ్యమని చూపాడు. ఇది నిరూపించడానికి రెండువేల సంవత్సరాలు పట్టింది.</li>
+    </ul>
+
+    <h2>2. రాపిడి ద్వారా ఆవేశీకరణ & ఆవేశాల రకాలు</h2>
+    <ul>
+        <li>మనం పొడి జుట్టుపై ప్లాస్టిక్ స్కేలుతో రుద్దినప్పుడు ఆ స్కేలు చిన్న చిన్న కాగితపు ముక్కలను ఆకర్షించడం గమనిస్తాము.</li>
+        <li>ఒక ప్లాస్టిక్ రీఫిల్‌ను పాలిథిన్‌తో రుద్దినప్పుడు అది కొద్దిపాటి విద్యుత్ ఆవేశాన్ని పొందుతుంది.</li>
+        <li>ఒక ప్లాస్టిక్ దువ్వెనను పొడి జుట్టుతో రుద్దినప్పుడు అది కొద్దిగా ఆవేశాన్ని పొందుతుంది. ఈ వస్తువులను <strong>ఆవేశపూరిత వస్తువులు</strong> అంటారు.</li>
+        <li>రీఫిల్ మరియు ప్లాస్టిక్ దువ్వెనను ఆవేశపూరితం చేసే ప్రక్రియలో పాలిథిన్ మరియు జుట్టు కూడా ఆవేశపూరితమవుతాయి.</li>
+        <li>ఒక ఆవేశిత బెలూన్ మరొక ఆవేశిత బెలూన్‌ను <strong>వికర్షిస్తుంది</strong>. ఒక ఆవేశిత రీఫిల్ మరొక ఆవేశిత రీఫిల్‌ను <strong>వికర్షిస్తుంది</strong>. కానీ ఒక ఆవేశిత బెలూన్ మరొక ఆవేశిత రీఫిల్‌ను <strong>ఆకర్షిస్తుంది</strong>.</li>
+        <li>ఒక <strong>గాజు కడ్డీని పట్టు వస్త్రంతో</strong> రుద్దినప్పుడు గాజు కడ్డీ పొందిన ఆవేశాన్ని <strong>ధనావేశంగా</strong> పిలవడం ఒక సంప్రదాయం. మరొక రకమైన ఆవేశాన్ని <strong>రుణావేశం</strong> అంటారు.</li>
+        <li>పాలిథిన్‌తో రుద్దబడిన ఆవేశిత ప్లాస్టిక్ స్ట్రా దగ్గరకు ఆవేశపూరిత గాజు కడ్డీని తీసుకువచ్చినప్పుడు ఆ రెండింటి మధ్య ఆకర్షణ ఉంటుంది. ప్లాస్టిక్ స్ట్రా <strong>రుణావేశాన్ని</strong> కలిగి ఉంటుంది.</li>
+        <li>రాపిడి ద్వారా ఉత్పన్నమయ్యే విద్యుత్ ఆవేశాలు <strong>స్థిరంగా</strong> ఉంటాయి; అవి తమంతట తాము కదలవు. ఆవేశాలు కదులుతున్నప్పుడు అవి <strong>విద్యుత్ ప్రవాహాన్ని</strong> ఏర్పరుస్తాయి.</li>
+    </ul>
+
+    <h2>3. ఎలక్ట్రోస్కోప్ మరియు ఎర్తింగ్</h2>
+    <ul>
+        <li>అల్యూమినియం రేకు పట్టీలు పేపర్ క్లిప్ ద్వారా ఆవేశపూరితం చేయబడ్డ రేకుల నుంచి అదే ఆవేశాన్ని పొందుతాయి. ఇలాంటి ఒకే ఆవేశాలను కలిగి ఉన్న పట్టీలు ఒకదానికొకటి <strong>వికర్షించుకుని</strong> దూరంగా జరుగుతాయి.</li>
+        <li>ఒక వస్తువు ఆవేశాన్ని కలిగి ఉందా లేదా అని పరీక్షించడానికి ఉపయోగించే పరికరాన్ని <strong>ఎలక్ట్రోస్కోప్</strong> (<strong>విద్యుత్ దర్శని</strong>) అంటారు.</li>
+        <li>విద్యుత్ ఆవేశాన్ని ఆవేశపూరిత వస్తువు నుండి మరొక వస్తువుకు <strong>లోహ వాహకం</strong> ద్వారా బదిలీ చేయవచ్చు.</li>
+        <li>ఆవేశపూరిత వస్తువు నుండి ఆవేశాన్ని భూమికి బదిలీ చేసే ప్రక్రియను <strong>ఎర్తింగ్</strong> అంటారు.</li>
+        <li>విద్యుత్ ప్రవాహ లీకేజీ వల్ల విద్యుత్ షాక్‌ల నుండి మనల్ని సంరక్షించడం కొరకు భవనాలలో ఎర్తింగ్ చేయబడుతుంది.</li>
+    </ul>
+
+    <h2>4. మెరుపుల కథ & విద్యుత్ ఉత్సర్గం</h2>
+    <ul>
+        <li>ఉరుములతో కూడిన వర్షం కురిసే సందర్భంలో నీటి బిందువులు దిగువకు కదులుతున్నప్పుడు గాలి ప్రవాహాలు పైకి కదులుతాయి. ఈ తీవ్రమైన కదలికలు ఆవేశాలను వేరు చేస్తాయి.</li>
+        <li>మేఘాల <strong>ఎగువ అంచుల దగ్గర ధనావేశాలు</strong>, <strong>దిగువ అంచుల దగ్గర రుణావేశాలు</strong> పోగవుతాయి. భూమికి సమీపంలో కూడా ధనావేశాలు పోగవుతాయి.</li>
+        <li>ఇలా పేరుకుపోయిన ఆవేశాల పరిమాణం చాలా పెద్దదిగా మారినప్పుడు సాధారణంగా విద్యుత్ బంధకమైన <strong>గాలి</strong> వాటి ప్రవాహాన్ని నిరోధించలేకపోతుంది.</li>
+        <li>ఈ రుణావేశాలు మరియు ధనావేశాలు కలిసి ప్రకాశవంతమైన కాంతి చారలను మరియు ధ్వనిని ఉత్పత్తి చేస్తాయి. ఈ కాంతి చారలను మనం మెరుపులుగా చూస్తాము. ఈ ప్రక్రియ మొత్తాన్ని <strong>విద్యుత్ ఉత్సర్గం</strong> అంటారు.</li>
+        <li>విద్యుత్ ఉత్సర్గ ప్రక్రియ రెండు లేదా అంతకన్నా ఎక్కువ మేఘాల మధ్య లేదా మేఘాలు మరియు భూమి మధ్య జరగవచ్చు.</li>
+    </ul>
+
+    <h2>5. మెరుపుల నుండి రక్షణ & తటిద్వాహకాలు</h2>
+    <ul>
+        <li>ఉరుములు వినపడగానే సురక్షితమైన ప్రదేశానికి వెళ్లడానికి అది ఒక హెచ్చరిక. చివరి ఉరుము వినబడిన తర్వాత సురక్షిత ప్రదేశం నుండి బయటకు రావడానికి కొంత సమయం వేచి ఉండాలి.</li>
+        <li>కారులో లేదా బస్సులో ప్రయాణిస్తున్నట్లయితే వాహనం యొక్క <strong>కిటికీలు మరియు తలుపులు మూసివేయాలి</strong>.</li>
+        <li>పిడుగులు పడే సమయంలో <strong>ఓపెన్‌గా ఉన్న వాహనాలు</strong>, మోటార్ బైకులు, ట్రాక్టర్లు, నిర్మాణ యంత్రాలు, ఓపెన్ కారులు వంటివి సురక్షితం కాదు.</li>
+        <li>బహిరంగ ప్రాంతాలు, ఎత్తైన చెట్లు, పార్కులలోని ఆశ్రయాలు, ఎత్తైన ప్రదేశాలు మెరుపుల విడుదల నుండి మనల్ని రక్షించలేవు.</li>
+        <li>పిడుగులు పడే సమయంలో <strong>గొడుగును</strong> ఉపయోగించాలన్న ఆలోచన మంచిది కాదు.</li>
+        <li>ఒకవేళ అడవిలో ఉంటే <strong>తక్కువ ఎత్తు ఉన్న చెట్ల కింద</strong> ఆశ్రయం పొందాలి.</li>
+        <li>స్తంభాలు లేదా ఇతర లోహపు వస్తువులకు దూరంగా ఉండాలి. <strong>నేలపైన పడుకోవద్దు</strong>; దాని బదులు నేలపైన కూర్చోవచ్చు.</li>
+        <li>ఉరుములతో కూడిన వర్షం సమయంలో ప్రవహించే నీటిలో <strong>స్నానం చేయకూడదు</strong>.</li>
+        <li><strong>తటిద్వాహకాలు (Lightning Conductors):</strong> పిడుగుల బారి నుండి భవనాలను రక్షించడానికి ఉపయోగించే పరికరం. భవనం కంటే పొడవైన లోహపు కడ్డీని భవన నిర్మాణ సమయంలో గోడలలో ఏర్పాటు చేస్తారు. ఒక చివర గాలిలో ఉంటుంది, మరొక చివర భూమిలో లోతుగా పాతిపెడతారు. విద్యుత్ ఆవేశాన్ని నేలకు బదిలీ చేయడాన్ని ఈ కడ్డీ సులభతరం చేస్తుంది.</li>
+    </ul>
+
+    <h2>6. భూకంపాలు (Earthquakes)</h2>
+    <ul>
+        <li>ఉరుములతో కూడిన వర్షం సంభవించినప్పుడు దానితోపాటు మెరుపులు, తుఫానులు వచ్చే అవకాశం ఎల్లప్పుడూ ఉంటుంది.</li>
+        <li>ఇప్పటికీ వాతావరణ శాఖ కచ్చితంగా అంచనా వేయలేకపోతున్న ఒక సహజ విషయం — <strong>భూకంపం</strong>.</li>
+        <li>భూకంపం భారీ స్థాయిలో మానవ జీవితానికి మరియు ఆస్తికి నష్టం కలిగిస్తుంది.</li>
+        <li>భూకంపం అనేది తక్కువ కాలం పాటు ఆకస్మికంగా సంభవించే భూమి యొక్క కదలిక. ఇది <strong>భూపటలం</strong> లోపల కలిగే అలజడి వలన ఏర్పడుతుంది.</li>
+        <li>భూమి అంతటా భూకంపాలు అన్ని సమయాలలో సంభవిస్తూ ఉంటాయి. ఇవి వరదలు, కొండ చరియలు విరిగిపడడం మరియు <strong>సునామీలకు</strong> కారణమవుతాయి.</li>
+        <li>ప్రాచీన కాలంలో భూకంపాలకు అసలు కారణం ప్రజలకు తెలియదు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>సంఘటన / ప్రదేశం</th>
+                <th>తేదీ</th>
+                <th>విశేషం</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>భుజ్ జిల్లా (గుజరాత్)</strong></td>
+                <td>26 జనవరి 2001</td>
+                <td>రిక్టర్ స్కేలుపై 7.5 కంటే ఎక్కువ తీవ్రత</td>
+            </tr>
+            <tr>
+                <td><strong>హిందూ మహాసముద్ర సునామీ</strong></td>
+                <td>26 డిసెంబర్ 2004</td>
+                <td>భారీ సునామీ సంభవించింది</td>
+            </tr>
+            <tr>
+                <td><strong>యూరి & తంగ్దర్ (ఉత్తర కాశ్మీర్)</strong></td>
+                <td>8 అక్టోబర్ 2005</td>
+                <td>రిక్టర్ స్కేలుపై 7.5 కంటే ఎక్కువ తీవ్రత</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. భూపటలం పలకలు, భూకంప జోన్లు & రిక్టర్ స్కేల్</h2>
+    <ul>
+        <li>భూమిలో <strong>భూపటలం, భూప్రావారం, భూకేంద్ర మండలం</strong> అనే మూడు పొరలు ఉంటాయి.</li>
+        <li>అన్నింటికన్నా పైన ఉన్న భూపటలం మొత్తం ఒకే పొరలా లేదు; విడివిడి ముక్కలుగా ఉంది. ప్రతి విడి ముక్కను <strong>పలక లేదా ప్లేట్</strong> అంటారు.</li>
+        <li>ఈ పలకలు నిరంతరం చలనంలో ఉంటాయి. అవి ఒకదానికొకటి రుద్దుకున్నప్పుడు లేదా అభిఘాతం కారణంగా ఒక ప్లేటు మరొక దాని కిందకు వెళుతుంది. ఈ అలజడే భూ ఉపరితలంపై భూకంపంగా కనిపిస్తుంది.</li>
+        <li>భూకంపం ఎప్పుడు, ఎక్కడ సంభవిస్తుందో ముందుగా గుర్తించడం ఇంకా సాధ్యం కాలేదు.</li>
+        <li>అగ్నిపర్వతం విస్ఫోటనం చెందినప్పుడు, ఒక ఉల్క భూమిని తాకినప్పుడు లేదా భూగర్భ అణు విస్ఫోటనం వలన కూడా భూమిపై ప్రకంపనలు సంభవించవచ్చు.</li>
+        <li>పలకల యొక్క సరిహద్దులు భూకంపాలు సంభవించే అవకాశం ఎక్కువగా ఉన్న బలహీనమైన ప్రాంతాలు. వీటిని <strong>భూకంప జోన్లు</strong> లేదా <strong>ఫాల్ట్ జోన్లు</strong> అంటారు.</li>
+        <li><strong>భారతదేశంలో ఎక్కువగా ప్రభావితమయ్యే ప్రాంతాలు:</strong> కాశ్మీర్, పశ్చిమ మరియు మధ్య హిమాలయాలు, మొత్తం ఈశాన్యం, రాణ్ ఆఫ్ కచ్, రాజస్థాన్ మరియు గంగా పరివాహక ప్రాంతాలు. దక్షిణ భారతదేశంలోని కొన్ని ప్రాంతాలు కూడా ప్రమాద ప్రాంతంలో ఉన్నాయి.</li>
+        <li>పరిమాణం పరంగా భూకంప తీవ్రతను వ్యక్తీకరించడానికి <strong>రిక్టర్ స్కేల్</strong> ఉపయోగిస్తారు. నిజమైన, వినాశకరమైన భూకంపాలు రిక్టర్ స్కేలుపై <strong>7 కంటే ఎక్కువ</strong> తీవ్రతను కలిగి ఉంటాయి.</li>
+        <li>భూ అంతర్భాగంలోని కదలికలు భూ ఉపరితలంపై <strong>భూకంప తరంగాలను</strong> ఉత్పత్తి చేస్తాయి. వీటిని <strong>భూకంప లేఖిని</strong> లేదా <strong>సిస్మోగ్రాఫ్</strong> ద్వారా నమోదు చేస్తారు.</li>
+        <li>ఈ పరికరంలో భూప్రకంపనలప్పుడు మాత్రమే కంపించే ఒక కడ్డీ లేదా లోలకం ఉంటుంది. దానికి అమర్చిన పెన్ను కింద కదిలే కాగితంపై భూకంప తరంగాలను నమోదు చేస్తుంది.</li>
+        <li><strong>రిక్టర్ స్కేలు రేఖీయమైనది కాదు:</strong> 6 తీవ్రత కలిగిన భూకంపం 4 తీవ్రత కలిగిన భూకంపానికి ఒకటిన్నర రెట్లు శక్తి అని అర్థం కాదు. వాస్తవానికి రెండు పరిమాణం పెరగడం అంటే <strong>1000 రెట్లు</strong> ఎక్కువ వినాశకర శక్తి ఉందని అర్థము.</li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>8. భూకంపాల నుండి రక్షణ</h2>
+        <ul>
+            <li>భూకంపాల నుండి సురక్షితంగా ఉండడానికి <strong>సరళమైన నిర్మాణాలు</strong> రూపొందించడం మంచిది.</li>
+            <li>అలమరాలు మరియు షెల్ఫ్‌లు గోడలకు బిగించడం మంచిది; తద్వారా అవి తేలికగా పడిపోకుండా ఉంటాయి.</li>
+            <li>భూకంపం కారణంగా కొన్ని భవనాలలో మంటలు చెలరేగవచ్చు కనుక అన్ని భవనాలు, ముఖ్యంగా ఎత్తైన భవనాలు <strong>అగ్నిమాపక పరికరాలను</strong> కలిగి ఉండడం అవసరం.</li>
+            <li><strong>సెంట్రల్ బిల్డింగ్ రీసర్చ్ ఇన్స్టిట్యూట్, రూర్కీ</strong> భూకంప నిరోధక గృహాలను ఎలా నిర్మించాలో సూచనలు అందిస్తుంది.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
