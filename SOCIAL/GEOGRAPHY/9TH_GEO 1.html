@@ -1,1 +1,373 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>భారతదేశం - పరిమాణం, ఉనికి - 9వ తరగతి జియోగ్రఫీ</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
 
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>భారతదేశం - పరిమాణం, ఉనికి</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. భారతదేశం - ఉనికి (Location)</h2>
+    <ul>
+        <li>భారతదేశం ప్రపంచంలోని ప్రాచీన నాగరికతలలో ఒకటి.</li>
+        <li>భారతదేశం పూర్తిగా <strong>ఉత్తరార్థ గోళంలో</strong> ఉంది.</li>
+        <li>దేశ ప్రధాన భూభాగం <strong>8°4' ఉత్తర అక్షాంశం నుండి 37°6' ఉత్తర అక్షాంశాల</strong> వరకు మరియు <strong>68°7' తూర్పు రేఖాంశం నుండి 97°25' తూర్పు రేఖాంశం</strong> వరకు విస్తరించి ఉంది.</li>
+        <li><strong>23½° ఉత్తర అక్షాంశాన్ని కర్కట రేఖ</strong> అంటారు. ఇది భారతదేశాన్ని దాదాపు రెండు సమాన భాగాలుగా విభజిస్తుంది.</li>
+        <li>భారతదేశ ప్రధాన భూభాగానికి <strong>ఆగ్నేయ దిశలో బంగాళాఖాతంలో అండమాన్ నికోబార్ దీవులు</strong> ఉన్నాయి.</li>
+        <li><strong>నైరుతి దిశలో అరేబియా సముద్రంలో లక్షదీవులు</strong> ఉన్నాయి.</li>
+        <li>భారతదేశానికి దక్షిణాన చిట్టచివరి ప్రాంతం <strong>ఇందిరా పాయింట్</strong>. ఇది <strong>2004వ సంవత్సరంలో సునామీలో</strong> సముద్రపు నీటిలో మునిగిపోయింది.</li>
+    </ul>
+
+    <h2>2. భారతదేశం - పరిమాణం (Size)</h2>
+    <ul>
+        <li>భారతదేశం యొక్క విస్తీర్ణం <strong>3.28 మిలియన్ చదరపు కిలోమీటర్లు</strong> (లేదా 32.8 లక్షల చదరపు కిలోమీటర్లు).</li>
+        <li>భారతదేశ మొత్తం వైశాల్యం ప్రపంచంలోని మొత్తం భూభాగంలో <strong>2.4 శాతంగా</strong> ఉంది.</li>
+        <li>వైశాల్య పరంగా భారతదేశం ప్రపంచంలో <strong>ఏడవ అతిపెద్ద దేశం</strong>.</li>
+        <li>భారతదేశం దాదాపు <strong>15,200 కిలోమీటర్ల భూ సరిహద్దును</strong> కలిగి ఉంది.</li>
+        <li>అండమాన్ నికోబార్ మరియు లక్షదీవులతో సహా ప్రధాన భూభాగం యొక్క తీర ప్రాంతం మొత్తం పొడవు <strong>7,516.6 కిలోమీటర్లు</strong>.</li>
+        <li>భారతదేశానికి వాయువ్య, ఉత్తర మరియు ఈశాన్య దిశలో <strong>తరుణ ముడత పర్వతాలు</strong> సరిహద్దులుగా ఉన్నాయి.</li>
+        <li>దాదాపు <strong>22° ఉత్తర అక్షాంశానికి</strong> దక్షిణంగా దీని విస్తీర్ణం తగ్గడం ప్రారంభమై హిందూ మహాసముద్రం వైపు నుండి దానిని రెండు సముద్రాలుగా — <strong>పశ్చిమాన అరేబియా సముద్రం</strong> మరియు <strong>తూర్పున బంగాళాఖాతం</strong>గా విభజిస్తుంది.</li>
+        <li>భారతదేశ ప్రధాన భూభాగం యొక్క అక్షాంశ, రేఖాంశ విస్తరణ దాదాపు <strong>30 డిగ్రీలు</strong> ఉంటుంది. ఇది వాస్తవం అయినప్పటికీ తూర్పు-పశ్చిమ విస్తరణ, ఉత్తర-దక్షిణ విస్తరణ కంటే చిన్నదిగా కనిపిస్తుంది.</li>
+        <li><strong>గుజరాత్ నుండి అరుణాచల్ ప్రదేశ్</strong> వరకు <strong>రెండు గంటల సమయం</strong> వ్యత్యాసం ఉంది.</li>
+        <li>ఉత్తరప్రదేశ్‌లోని <strong>మీర్జాపూర్</strong> గుండా వెళ్లే <strong>82½° తూర్పు రేఖాంశాన్ని</strong> భారత ప్రామాణిక రేఖాంశంగా (భారతదేశానికి ప్రామాణిక సమయంగా) తీసుకున్నారు.</li>
+        <li>దక్షిణం నుండి ఉత్తరం వైపుకు వెళ్లే కొద్దీ అక్షాంశాల విస్తరణ పగలు, రాత్రి వ్యవధిని ప్రభావితం చేస్తుంది. పగలు మరియు రాత్రి వ్యవధుల మధ్య వ్యత్యాసం <strong>కన్యాకుమారిలో తక్కువగాను</strong>, <strong>కాశ్మీర్‌లో ఎక్కువగాను</strong> ఉంటుంది.</li>
+    </ul>
+
+    <h2>3. ప్రపంచంలో ఏడు అతిపెద్ద దేశాలు (2017 UN డెమోగ్రాఫిక్ ఇయర్ బుక్)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ర్యాంకు</th>
+                <th>దేశం</th>
+                <th>విస్తీర్ణం (మిలియన్ చ.కి.మీ.)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>రష్యా</strong></td>
+                <td>17.09</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><strong>కెనడా</strong></td>
+                <td>9.98</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><strong>అమెరికా</strong></td>
+                <td>9.83</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><strong>చైనా</strong></td>
+                <td>9.60</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><strong>బ్రెజిల్</strong></td>
+                <td>8.51</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><strong>ఆస్ట్రేలియా</strong></td>
+                <td>7.69</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><strong>భారతదేశం</strong></td>
+                <td>3.28</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. భారతదేశం మరియు ప్రపంచం</h2>
+    <ul>
+        <li>తూర్పు, పశ్చిమ ఆసియా మధ్య కేంద్ర స్థానంలో భారత భూభాగం ఉంది. ఆసియా ఖండపు దక్షిణ దిశలో విస్తరించిన భాగమే భారతదేశం.</li>
+        <li>హిందూ మహాసముద్రం గుండా పశ్చిమాన ఐరోపాను, తూర్పున ఆసియా దేశాలను కలిపే ప్రయాణ మార్గాలకు భారతదేశం వ్యూహాత్మక కేంద్రంగా ఉంది.</li>
+        <li>దక్కన్ ద్వీపకల్పం హిందూ మహాసముద్రంలోకి పొడుచుకు వచ్చింది. దీని వలన భారతదేశ పశ్చిమ తీరం — పశ్చిమ ఆసియా, ఆఫ్రికా, ఐరోపాలతోనూ మరియు తూర్పు తీరం — ఆగ్నేయ, తూర్పు ఆసియాలతోనూ సన్నిహిత సంబంధాన్ని ఏర్పరచుకోవడానికి దోహదపడింది.</li>
+        <li>భారతదేశం వలె హిందూ మహాసముద్రంలో మరే ఇతర దేశానికి సుదీర్ఘ తీర ప్రాంతం లేదు.</li>
+        <li><strong>1869వ సంవత్సరంలో సూయజ్ కాలువ</strong> అందుబాటులోకి రావడం వలన ఐరోపా నుండి భారతదేశానికి <strong>7,000 కిలోమీటర్ల</strong> దూరం తగ్గింది.</li>
+        <li>భారతదేశానికి సముద్ర మార్గాల ద్వారా కంటే <strong>భూ మార్గాల ద్వారా</strong> ఏర్పడిన సంబంధాలు ప్రాచీనమైనవి.</li>
+        <li>ఉత్తరాన పర్వతాల మధ్య ఉన్న అనేక కనుమలు ప్రాచీన కాలం నుండి ప్రయాణికులకు మార్గాలుగా ఉపయోగపడ్డాయి. కానీ సముద్ర మార్గాలు చాలా కాలం పాటు అలాంటి చర్యలను నిరోధించాయి.</li>
+        <li>ప్రాచీన కాలం నుండి భావాలు, వస్తు మార్పిడికి ఈ మార్గాలు దోహదపడ్డాయి:
+            <ul>
+                <li><strong>ఉపనిషత్తులు, రామాయణాల సందేశాలు, పంచతంత్ర కథలు, భారతీయ సంఖ్యామానం మరియు దశాంశ పద్ధతి</strong> ఇలాగే ప్రపంచంలోని అనేక ప్రాంతాలకు చేరాయి.</li>
+                <li><strong>సుగంధ ద్రవ్యాలు, మస్లిన్</strong> (సన్నని జిగురు వస్త్రం) మరియు ఇతర సరుకులు భారతదేశం నుండి వివిధ దేశాలకు తీసుకువెళ్లారు.</li>
+                <li>పశ్చిమాసియాలోని గ్రీకు వాస్తు శిల్పకళ పద్ధతులైన <strong>గుమ్మటం మరియు మినారెట్లు</strong> మనదేశంలో వివిధ ప్రాంతాలలో కనిపిస్తాయి.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>5. భారతదేశ పొరుగు దేశాలు, రాష్ట్రాలు & కేంద్రపాలిత ప్రాంతాలు</h2>
+    <ul>
+        <li>భారతదేశంలో <strong>28 రాష్ట్రాలు</strong> మరియు <strong>8 కేంద్రపాలిత ప్రాంతాలు</strong> ఉన్నాయి.</li>
+        <li>వైశాల్య పరంగా <strong>చిన్న రాష్ట్రం: గోవా</strong>; <strong>పెద్ద రాష్ట్రం: రాజస్థాన్</strong>.</li>
+        <li><strong>పశ్చిమ తీరం వెంబడి ఉన్న కేంద్రపాలిత ప్రాంతాలు:</strong> లక్షదీవులు, పుదుచ్చేరి (పాక్షికంగా), దాద్రా నగర్ హవేలీ, డామన్ మరియు డయ్యు.</li>
+        <li><strong>తూర్పు తీరం వెంబడి ఉన్న కేంద్రపాలిత ప్రాంతాలు:</strong> అండమాన్ నికోబార్ దీవులు (పుదుచ్చేరి ప్రధాన భాగం).</li>
+        <li><strong>భూ సరిహద్దు దేశాలు:</strong>
+            <ul>
+                <li>వాయువ్యాన: <strong>పాకిస్తాన్, ఆఫ్ఘనిస్తాన్</strong></li>
+                <li>ఉత్తరాన: <strong>చైనా (టిబెట్), నేపాల్, భూటాన్</strong></li>
+                <li>తూర్పున: <strong>మయన్మార్, బంగ్లాదేశ్</strong></li>
+            </ul>
+        </li>
+        <li><strong>ఉమ్మడి సరిహద్దులు గల రాష్ట్రాలు/కేంద్రపాలిత ప్రాంతాలు:</strong>
+            <ul>
+                <li><strong>పాకిస్తాన్:</strong> జమ్మూ కాశ్మీర్, లడఖ్, రాజస్థాన్, గుజరాత్, పంజాబ్</li>
+                <li><strong>చైనా:</strong> లడఖ్, అరుణాచల్ ప్రదేశ్, ఉత్తరాఖండ్, హిమాచల్ ప్రదేశ్, సిక్కిం</li>
+                <li><strong>మయన్మార్:</strong> అరుణాచల్ ప్రదేశ్, మిజోరాం, మణిపూర్, నాగాలాండ్</li>
+                <li><strong>బంగ్లాదేశ్:</strong> పశ్చిమ బెంగాల్, మేఘాలయ, మిజోరాం (అలాగే అస్సాం, త్రిపుర)</li>
+            </ul>
+        </li>
+        <li>దక్షిణ దిక్కున సముద్రం మీదుగా సరిహద్దు దేశాలుగా <strong>శ్రీలంక, మాల్దీవులు</strong> అనే రెండు ద్వీప దేశాలు ఉన్నాయి.</li>
+        <li><strong>పాక్ జల సంధి, మన్నార్ సింధు శాఖ</strong> ద్వారా ఏర్పడిన సన్నని సముద్రకాలువ శ్రీలంకను భారతదేశం నుండి వేరు చేస్తున్నాయి.</li>
+        <li>లక్షదీవులకు దక్షిణాన <strong>మాల్దీవులు</strong> ఉన్నాయి.</li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>6. ముఖ్యమైన అదనపు సమాచారం (1947కు ముందు & స్కూల్ భువన్)</h2>
+        <ul>
+            <li><strong>1947కు ముందు</strong> భారతదేశంలో రెండు రకాల రాష్ట్రాలు ఉండేవి: <strong>ప్రావిన్సులు</strong> మరియు <strong>స్వదేశీ సంస్థానాలు</strong>.
+                <ul>
+                    <li><strong>ప్రావిన్సులు:</strong> బ్రిటిష్ పాలిత ప్రాంతాలు. వైస్రాయ్ చేత నియమించబడిన బ్రిటిష్ అధికారులతో నేరుగా పాలించబడ్డాయి.</li>
+                    <li><strong>స్వదేశీ సంస్థానాలు:</strong> స్థానిక వంశపారంపర్య పాలకులు పాలించారు. వీరికి స్థానిక స్వయం ప్రతిపత్తి ఇచ్చినందుకు గాను వారు బ్రిటిష్ వారి సార్వభౌమత్వాన్ని అంగీకరించారు.</li>
+                </ul>
+            </li>
+            <li><strong>స్కూల్ భువన్:</strong> దేశంలోని సహజ వనరులు, పర్యావరణం మరియు సుస్థిరాభివృద్ధిలో వాటి పాత్ర గురించి విద్యార్థులలో అవగాహన తీసుకురావడానికి ఆధారిత అభ్యాసాన్ని అందించే పోర్టల్. దీనిని <strong>NCERT</strong> విద్యా ప్రణాళిక ఆధారంగా <strong>భువన్ (NRSC / ISRO)</strong> సౌజన్యంతో రూపొందించారు.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
+```[cite: 23, 24, 25, 26]
