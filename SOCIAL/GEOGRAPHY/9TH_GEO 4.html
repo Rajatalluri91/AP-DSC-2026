@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>శీతోష్ణస్థితి (Climate) - 9వ తరగతి జియోగ్రఫీ</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>శీతోష్ణస్థితి (Climate)</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. శీతోష్ణస్థితి, వాతావరణం & రుతుపవనాల పరిచయం</h2>
+    <ul>
+        <li>ఒక ప్రాంతంలోని సహజ పర్యావరణాన్ని గురించి ప్రతి ఒక్కరూ తెలుసుకోవలసిన మూడు ప్రధానమైన అంశాలు: <strong>భూస్వరూపాలు, నీటిపారుదల, శీతోష్ణస్థితి</strong>.</li>
+        <li><strong>శీతోష్ణస్థితి:</strong> ఒక విశాల ప్రదేశంలో ఒక సుదీర్ఘకాలంలో (<strong>30 సంవత్సరాల పైబడి</strong>) నెలకొన్న వాతావరణ పరిస్థితులలోని వైవిధ్యతల మొత్తాన్ని సూచిస్తుంది.</li>
+        <li><strong>వాతావరణం:</strong> ఏ సమయంలోనైనా ఒక ప్రాంతంలో నెలకొన్న వాతావరణ స్థితిని సూచిస్తుంది.</li>
+        <li>శీతోష్ణస్థితిలోనూ, వాతావరణంలోనూ ఉన్న అంశాలు ఒకటే: <strong>ఉష్ణోగ్రత, వాతావరణ పీడనం, పవనం, ఆర్ద్రత మరియు అవపాతం</strong>.</li>
+        <li>సాధారనీకరించిన నెలవారి వాతావరణ పరిస్థితుల ఆధారంగా సంవత్సరాన్ని శీతాకాలం, వేసవి లేదా వర్షాకాలం వంటి ఋతువులుగా విభజించారు. ప్రపంచం అనేక శీతోష్ణ ప్రాంతాలుగా విభజించబడింది.</li>
+        <li><strong>మాన్సూన్</strong> అనే అరబిక్ పదం <strong>మౌసం</strong> అనే పదం నుండి వచ్చింది; దీని అర్థం <strong>ఋతువు</strong>. మౌసం అనేది ఒక సంవత్సర కాలంలో కాలానుగుణంగా గాలి దిశ మారడాన్ని సూచిస్తుంది.</li>
+        <li>భారతదేశ శీతోష్ణస్థితిని <strong>రుతుపవన శీతోష్ణస్థితి</strong> రకంగా చెప్పవచ్చు. ఆసియాలో ఇది ప్రధానంగా దక్షిణ మరియు ఆగ్నేయ ఆసియాలో కనిపిస్తుంది.</li>
+    </ul>
+
+    <h2>2. భారతదేశంలో ప్రాంతీయ వైవిధ్యాలు (ఉష్ణోగ్రత, అవపాతం & నివాసాలు)</h2>
+    <ul>
+        <li><strong>ఉష్ణోగ్రత వైవిధ్యాలు:</strong>
+            <ul>
+                <li>వేసవిలో రాజస్థాన్ ఎడారిలోని కొన్ని ప్రాంతాలలో ఉష్ణోగ్రత అప్పుడప్పుడు <strong>50°C</strong> తాకుతుంది; జమ్మూ కాశ్మీర్‌లోని పహల్గాంలో <strong>20°C</strong> గా ఉంటుంది.</li>
+                <li>శీతాకాలపు రాత్రులలో జమ్మూ కాశ్మీర్‌లోని ద్రాస్‌లో <strong>-45°C</strong> (అంతకన్నా తక్కువ కూడా ఉండవచ్చు); తిరువనంతపురంలో <strong>22°C</strong> ఉంటుంది.</li>
+                <li><strong>థార్ ఎడారిలో</strong> పగటి ఉష్ణోగ్రత 50°Cకి పెరిగి, రాత్రి ~15°Cకి పడిపోతుంది. అండమాన్ నికోబార్ దీవులలో లేదా కేరళలో పగలు-రాత్రి ఉష్ణోగ్రతలో ఎక్కువ తేడా ఉండదు.</li>
+            </ul>
+        </li>
+        <li><strong>అవపాతం వైవిధ్యాలు:</strong>
+            <ul>
+                <li>హిమాలయాల ఎగువ ప్రాంతాలలో అవపాతం ఎక్కువగా <strong>హిమపాతం</strong> రూపంలో; మిగిలిన ప్రాంతాలలో <strong>వర్షం</strong> రూపంలో ఉంటుంది.</li>
+                <li>వార్షిక అవపాతం <strong>మేఘాలయలో 400 సెం.మీ. కంటే ఎక్కువ</strong>; <strong>లడఖ్, పశ్చిమ రాజస్థాన్‌లో 10 సెం.మీ. కంటే తక్కువ</strong>.</li>
+                <li>చాలా ప్రాంతాలు <strong>జూన్–సెప్టెంబర్</strong> మధ్య వర్షపాతం పొందుతాయి; <strong>తమిళనాడు తీరంలో</strong> కొన్ని ప్రాంతాలలో <strong>అక్టోబర్, నవంబర్</strong>లో ఎక్కువ వర్షపాతం ఉంటుంది.</li>
+                <li>తీరప్రాంతాలలో ఉష్ణోగ్రత వ్యత్యాసాలు తక్కువ; దేశం లోపలి భాగంలో కాలానుగుణ వ్యత్యాసాలు ఎక్కువ. ఉత్తర మైదానాలలో తూర్పు నుండి పడమరకు వెళ్లే కొద్దీ వర్షపాతం తగ్గుతుంది.</li>
+            </ul>
+        </li>
+        <li><strong>ఇంటి నిర్మాణాలలో వైవిధ్యం:</strong>
+            <ul>
+                <li><strong>రాజస్థాన్:</strong> మందపాటి గోడలు, చదునైన పైకప్పులు.</li>
+                <li><strong>టెరాయి ప్రాంతం, గోవా, మంగుళూరు:</strong> వాలుగా ఉండే పైకప్పులు.</li>
+                <li><strong>అస్సాం:</strong> ఊత కర్రలపై నిర్మించిన ఇళ్లు.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>3. శీతోష్ణస్థితిని ప్రభావితం చేసే 6 ప్రధాన కారకాలు</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>కారకం</th>
+                <th>ప్రభావం</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>అక్షాంశం</strong></td>
+                <td>భూమి వక్రత కారణంగా సౌరశక్తి గ్రహణంలో మార్పులు; భూమధ్యరేఖ నుండి ధ్రువాల వైపు వెళ్లే కొద్దీ గాలి ఉష్ణోగ్రత తగ్గుతుంది.</td>
+            </tr>
+            <tr>
+                <td><strong>ఎత్తు</strong></td>
+                <td>ఉపరితలం నుండి ఎత్తుకు వెళ్లే కొద్దీ వాతావరణ సాంద్రత, ఉష్ణోగ్రత తగ్గుతాయి; అందువల్ల వేసవిలో కొండలు చల్లగా ఉంటాయి.</td>
+            </tr>
+            <tr>
+                <td><strong>పీడనం మరియు పవన వ్యవస్థ</strong></td>
+                <td>అక్షాంశంపై ఆధారపడి ఉష్ణోగ్రత, వర్షపాత క్రమాన్ని ప్రభావితం చేస్తుంది.</td>
+            </tr>
+            <tr>
+                <td><strong>సముద్రం నుండి దూరం</strong></td>
+                <td>సముద్రం మితమైన ప్రభావం చూపుతుంది; దూరం పెరిగితే తీవ్రమైన వాతావరణం (<strong>ఖండాంతర్గత స్థితి</strong>: వేసవిలో వేడి, శీతాకాలంలో చలి) ఏర్పడుతుంది.</td>
+            </tr>
+            <tr>
+                <td><strong>సముద్ర ప్రవాహాలు</strong></td>
+                <td>ఉష్ణ లేదా శీతల ప్రవాహాలపై వీచే తీర పవనాలు తీర ప్రాంతాన్ని వెచ్చగా లేదా చల్లగా చేస్తాయి.</td>
+            </tr>
+            <tr>
+                <td><strong>నైసర్గిక స్వరూపాలు</strong></td>
+                <td>ఎత్తైన పర్వతాలు చల్లని/వేడి గాలులకు అడ్డంకులుగా పనిచేసి పర్వతీయ వర్షపాతానికి కారణమవుతాయి; అవతలి వైపు పొడిగా ఉంటుంది.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>4. భారతదేశ శీతోష్ణస్థితిని ప్రభావితం చేసే కారకాలు & పవన వ్యవస్థలు</h2>
+    <ul>
+        <li><strong>అక్షాంశం:</strong> కర్కట రేఖ పశ్చిమాన <strong>రాన్ ఆఫ్ కచ్</strong> నుండి తూర్పున <strong>మిజోరం</strong> వరకు దేశం మధ్యలో వెళుతుంది. దక్షిణాన ~సగం భాగం ఉష్ణమండలం; ఉత్తరాన ఉప-ఉష్ణమండలం.</li>
+        <li><strong>ఎత్తు:</strong> ఉత్తరాన ~6,000 మీ. సగటు ఎత్తు పర్వతాలు; తీరప్రాంత గరిష్ట ఎత్తు ~30 మీ. మధ్య ఆసియా నుండి వచ్చే శీతల పవనాలను <strong>హిమాలయాలు</strong> అడ్డుకుంటాయి.</li>
+        <li><strong>పీడనం మరియు పవనాలు:</strong> పీడనం మరియు భూ ఉపరితల పవనాలు, ఉపరితల గాలి ప్రసరణ, పశ్చిమ తుఫాను విక్షోభాలు, ఉష్ణమండల తుఫానులచే నియంత్రించబడతాయి.</li>
+        <li><strong>ఈశాన్య పవనాలు:</strong> ఉత్తరార్ధగోళ ఉప-ఉష్ణమండల అధిక పీడన మండలం నుండి ఉద్భవించి, కొరియాలిస్ శక్తి వల్ల కుడివైపు మరలి భూమధ్యరేఖ అల్పపీడనం వైపు వీస్తాయి; నేలపై ఉద్భవించడం వల్ల తక్కువ తేమ కలిగి ఉంటాయి.</li>
+        <li><strong>కొరియాలిస్ ప్రభావం (ఫెర్రేల్స్ లా):</strong> భూ భ్రమణం వల్ల ఏర్పడే స్పష్టమైన శక్తి; ఉత్తరార్ధగోళంలో పవనాలను <strong>కుడివైపుకు</strong>, దక్షిణార్ధగోళంలో <strong>ఎడమవైపుకు</strong> మరలుస్తుంది.</li>
+        <li><strong>రుతుపవన గాలుల మార్పు & జెట్ ప్రవాహాలు:</strong>
+            <ul>
+                <li>శీతాకాలంలో హిమాలయాలకు ఉత్తరాన అధిక పీడనం నుండి చల్లని, పొడి గాలులు దక్షిణానికి వీస్తాయి.</li>
+                <li>వేసవిలో ఆసియా అంతర్గత ప్రాంతం, వాయువ్య భారతదేశంలో అల్పపీడనం ఏర్పడి గాలి దిశ మారుతుంది. దక్షిణ హిందూ మహాసముద్రం నుండి ఆగ్నేయ వ్యాపార పవనాలు భూమధ్యరేఖ దాటి కుడివైపు తిరిగి <strong>నైరుతి రుతుపవనాలు</strong>గా మారతాయి (సగటు వేగం ~30 కి.మీ./గం.).</li>
+                <li>వేసవిలో సూర్యుని కదలికను అనుసరించి <strong>ఉప-ఉష్ణమండల పశ్చిమ జెట్ ప్రవాహం</strong> హిమాలయాలకు ఉత్తరాన వీస్తుంది; <strong>ఉప-ఉష్ణమండల తూర్పు జెట్ ప్రవాహం</strong> ద్వీపకల్ప భారతదేశంపై ~<strong>14° ఉత్తర అక్షాంశం</strong> వైపు వీస్తుంది.</li>
+            </ul>
+        </li>
+        <li><strong>తుఫాను విక్షోభాలు:</strong> మధ్యధరా ప్రాంతం నుండి పశ్చిమ పవనాలు తెచ్చే <strong>పశ్చిమ తుఫాను విక్షోభాలు</strong> ఉత్తర/వాయువ్య ప్రాంతాన్ని ప్రభావితం చేస్తాయి. రుతుపవన కాలంలో, అక్టోబర్–నవంబర్‌లో వచ్చే <strong>ఉష్ణమండల తుఫానులు</strong> తీరప్రాంతాలను ప్రభావితం చేస్తాయి.</li>
+        <li><strong>భారతీయ రుతుపవనాలు:</strong> చారిత్రక కాలంలో వచ్చిన నావికులు, అరబ్బు వ్యాపారులు ఈ కాలానుగుణ తిరోగమన పవన వ్యవస్థకు <strong>రుతుపవనాలు</strong> అని పేరు పెట్టారు.</li>
+    </ul>
+
+    <h2>5. భారతదేశంలో 4 ప్రధాన ఋతువులు</h2>
+    <ul>
+        <li><strong>1. చల్లని వాతావరణ కాలం (శీతాకాలం):</strong>
+            <ul>
+                <li>ఉత్తర భారత్‌లో <strong>నవంబర్ మధ్య నుండి ఫిబ్రవరి</strong> వరకు; <strong>డిసెంబర్, జనవరి</strong> అత్యంత చలి.</li>
+                <li>సగటు ఉష్ణోగ్రత: చెన్నైలో <strong>24°C–25°C</strong>; ఉత్తర మైదానాలలో <strong>10°C–15°C</strong>. పగలు వెచ్చగా, రాత్రులు చల్లగా; హిమాలయ వాలులలో హిమపాతం.</li>
+                <li><strong>ఈశాన్య వ్యాపార పవనాలు</strong> భూమి నుండి సముద్రానికి వీస్తాయి (పొడి కాలం); <strong>తమిళనాడు తీరంలో</strong> సముద్రం నుండి భూమికి వీచి వర్షం ఇస్తాయి.</li>
+                <li>నిర్మల ఆకాశం, తక్కువ ఉష్ణోగ్రత/ఆర్ద్రత, బలహీన గాలులు. మధ్యధరా సముద్రం, పశ్చిమ ఆసియా నుండి వచ్చే అల్పపీడనాలు శీతాకాల వర్షాలకు కారణం; దీనిని స్థానికంగా <strong>మహావత్</strong> అంటారు (<strong>రబీ పంటలకు</strong> కీలకం). ద్వీపకల్ప ప్రాంతానికి స్పష్టమైన చలికాలం లేదు.</li>
+            </ul>
+        </li>
+        <li><strong>2. వేడి వాతావరణ కాలం (వేసవికాలం):</strong>
+            <ul>
+                <li><strong>మార్చి నుండి మే</strong> వరకు. గరిష్ట ఉష్ణోగ్రతలు: మార్చిలో దక్కన్ పీఠభూమిలో <strong>38°C</strong>; ఏప్రిల్‌లో గుజరాత్, MPలో ~<strong>42°C</strong>; మేలో వాయువ్య ప్రాంతాలలో <strong>45°C</strong>.</li>
+                <li>మే చివరి నాటికి థార్ ఎడారి నుండి పాట్నా, చోటా నాగపూర్ పీఠభూమి వరకు సుదీర్ఘ అల్పపీడన ద్రోణి ఏర్పడుతుంది.</li>
+                <li><strong>లూ:</strong> ఉత్తర, వాయువ్య భారత్‌లో పగటిపూట (కొన్నిసార్లు సాయంత్రం వరకు) వీచే బలమైన, వేడి, పొడి గాలులు.</li>
+                <li>మేలో దుమ్ము తుఫానులు సాధారణం. పశ్చిమ బెంగాల్‌లో స్థానిక తుఫానులను <strong>కాల్ బైసాఖి</strong> అంటారు. కేరళ, కర్ణాటకలో తొలకరి జల్లులను (మామిడి పండ్లు త్వరగా పండటానికి) <strong>మామిడి జల్లులు</strong> అంటారు.</li>
+            </ul>
+        </li>
+        <li><strong>3. పురోగమన రుతుపవనాలు (వర్షాకాలం):</strong>
+            <ul>
+                <li><strong>జూన్ ఆరంభం</strong> నుండి దేశమంతా సుమారు నెలలో విస్తరిస్తాయి. పశ్చిమ కనుమల పవనాభిముఖ ప్రాంతంలో <strong>250 సెం.మీ. కంటే ఎక్కువ</strong> వర్షపాతం; వర్షాచాయ ప్రాంతాలలో తక్కువ.</li>
+                <li>ఖాసీ కొండల దక్షిణ శ్రేణులలోని <strong>మౌసిన్‌రామ్</strong> ప్రపంచంలో అత్యధిక సగటు వర్షపాతం పొందుతుంది. గంగా లోయలో తూర్పు నుండి పడమరకు వర్షపాతం తగ్గుతుంది.</li>
+                <li><strong>రుతుపవన విరామాలు:</strong> ద్రోణి అక్షం మైదానాలపై ఉన్నప్పుడు మంచి వర్షం; హిమాలయాలకు దగ్గరైనప్పుడు మైదానాలలో పొడి కాలం. బంగాళాఖాతంలో ఏర్పడే వాయుగుండాలు వర్ష పరిమాణం, వ్యవధిని నిర్ణయిస్తాయి. అనిశ్చితుల వల్ల ఒకచోట వరదలు, మరొకచోట కరువు రావచ్చు.</li>
+            </ul>
+        </li>
+        <li><strong>4. తిరోగమన రుతుపవనాలు (సంధి కాలం — అక్టోబర్, నవంబర్):</strong>
+            <ul>
+                <li>సూర్యుడు దక్షిణానికి కదలడంతో ఉత్తర అల్పపీడన ద్రోణి బలహీనపడి, అక్టోబర్ ప్రారంభం నాటికి రుతుపవనాలు ఉత్తర మైదానాల నుండి నిష్క్రమిస్తాయి.</li>
+                <li>నిర్మల ఆకాశాలు, ఉష్ణోగ్రతల పెరుగుదల. అధిక ఉష్ణోగ్రత, ఆర్ద్రత వల్ల పగటి పూట పరిస్థితిని <strong>అక్టోబర్ వేడిమి</strong> అంటారు.</li>
+                <li>నవంబర్ ప్రారంభం నాటికి అల్పపీడనాలు బంగాళాఖాతంలోకి మారి (అండమాన్ సముద్రంలో ఆవిర్భవించే) తుఫానులు, వాయుగుండాలకు దారితీస్తాయి. <strong>గోదావరి, కృష్ణా, కావేరి డెల్టాలు</strong>, కోరమండల్ తీరం, కొన్నిసార్లు ఒడిశా, పశ్చిమ బెంగాల్, బంగ్లాదేశ్ తీరాలు తుఫానుల బారిన పడతాయి.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>6. వర్షపాత పంపిణీ & ముఖ్యమైన అదనపు అంశాలు</h2>
+        <ul>
+            <li><strong>400 సెం.మీ. వర్షపాతం:</strong> పశ్చిమ తీరం, ఈశాన్య భారతదేశంలోని భాగాలు.</li>
+            <li><strong>60 సెం.మీ. కంటే తక్కువ వర్షపాతం:</strong> పశ్చిమ రాజస్థాన్, పరిసర గుజరాత్, హర్యానా, పంజాబ్, దక్కన్ పీఠభూమి లోపలి భాగం (తూర్పు సహ్యాద్రి), జమ్మూ కాశ్మీర్‌లోని లేహ్ పరిసరాలు.</li>
+            <li>తక్కువ వర్షపాత ప్రాంతాలలో (రాజస్థాన్, గుజరాత్, పశ్చిమ కనుమల వర్షాచాయ) వార్షిక వర్షపాత మార్పు ఎక్కువగా ఉంటుంది.</li>
+            <li><strong>మౌసిన్‌రామ్:</strong> భూమిపై అత్యంత తేమతో కూడిన ప్రదేశం; <strong>స్టాలగ్మైట్</strong> (గుహ నేల నుండి పైకి పెరిగే సున్నపురాయి), <strong>స్టాలక్టైట్</strong> (గుహ పైకప్పు నుండి క్రిందికి పెరిగే సున్నపురాయి) గుహలకు ప్రసిద్ధి.</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
+```[cite: 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
