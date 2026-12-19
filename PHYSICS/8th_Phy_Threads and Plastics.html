@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కృత్రిమ దారాలు - ప్లాస్టిక్‌లు - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>కృత్రిమ దారాలు - ప్లాస్టిక్‌లు</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. సహజ దారాలు, కృత్రిమ దారాలు మరియు పాలిమర్లు</h2>
+    <ul>
+        <li>మనం దారాలతో తయారైన దుస్తులు ధరిస్తాము. సహజ లేదా కృత్రిమ వనరుల నుండి పొందిన దారాల నుంచి వస్త్రాలు తయారు చేస్తారు.</li>
+        <li>గృహోపకరణాల తయారీలో కూడా దారాలను పెద్ద మొత్తంలో వాడతారు.</li>
+        <li>నూలు, పట్టు, ఉన్ని వంటి <strong>సహజ దారాలు</strong> మొక్కలు లేదా జంతువుల నుండి లభిస్తాయి.</li>
+        <li>మానవులచే తయారు చేయబడిన దారాలను <strong>కృత్రిమ దారాలు</strong> లేదా <strong>మానవ నిర్మిత దారాలు</strong> అంటారు.</li>
+        <li>కృత్రిమ దారము కూడా చిన్న యూనిట్లను కలిపి చేసిన ఒక గొలుసు వంటిది. నిజానికి ప్రతి యూనిట్ ఒక రసాయన పదార్థం.</li>
+        <li>ఇలా అనేక చిన్న యూనిట్లు కలిసి ఒక పెద్ద యూనిట్‌గా ఏర్పడడాన్ని <strong>పాలిమర్</strong> అంటారు.</li>
+        <li><strong>పాలిమర్</strong> అనే పదం రెండు గ్రీకు పదాల నుండి వచ్చింది:
+            <ul>
+                <li><strong>పాలి</strong> అనగా <strong>ఎక్కువ</strong></li>
+                <li><strong>మర్</strong> అనగా <strong>భాగం లేదా యూనిట్</strong></li>
+            </ul>
+        </li>
+        <li>పాలిమర్ పునరావృతమయ్యే అనేక యూనిట్లతో ఏర్పడుతుంది.</li>
+        <li>పాలిమర్లు ప్రకృతిలో కూడా లభిస్తాయి. ప్రకృతిలో లభించే పాలిమర్‌కు ఉదాహరణ: <strong>నూలు</strong>.</li>
+        <li>నూలు అనునది <strong>సెల్యులోజ్</strong> అని పిలవబడే ఒక పాలిమర్. అనేక <strong>గ్లూకోజ్ యూనిట్లు</strong> కలిసి సెల్యులోజ్ తయారవుతుంది.</li>
+    </ul>
+
+    <h2>2. కృత్రిమ దారాలలో రకాలు</h2>
+    <ul>
+        <li><strong>రేయాన్ (Rayon):</strong>
+            <ul>
+                <li>పట్టుపురుగు నుండి లభించే పట్టు దారం <strong>చైనాలో</strong> కనుగొనబడింది; ఇది చాలా కాలం పాటు నిగూఢంగా, రహస్యంగా ఉంచబడింది.</li>
+                <li>19వ శతాబ్దం చివర నాటికి శాస్త్రవేత్తలు పట్టు వంటి లక్షణాలున్న దారాన్ని కృత్రిమంగా పొందడంలో విజయం సాధించారు.</li>
+                <li>రసాయన పద్ధతిలో <strong>కలప గుజ్జు</strong> నుండి ఇటువంటి దారాలు తయారు చేస్తారు. దీనినే <strong>కృత్రిమ పట్టు</strong> లేదా <strong>రేయాన్</strong> అని అంటారు.</li>
+                <li>సహజ వనరు అయిన కలప గుజ్జు నుండి పొందినప్పటికీ ఇది <strong>మానవ నిర్మిత దారము</strong>.</li>
+                <li>ఇది పట్టు కంటే చౌకైనది, పట్టు దారం లాగ నేయవచ్చు, దీనికి ఎన్నో రకాల రంగులు అద్దవచ్చు.</li>
+                <li>రేయాన్‌ను <strong>నూలుతో</strong> కలిపి <strong>దుప్పట్లు</strong> తయారు చేస్తారు.</li>
+                <li>రేయాన్‌ను <strong>ఉన్నితో</strong> కలిపి <strong>తివాచీలు</strong> తయారు చేస్తారు.</li>
+            </ul>
+        </li>
+        <li><strong>నైలాన్ (Nylon):</strong>
+            <ul>
+                <li>నైలాన్ అనేది మరొక మానవ నిర్మిత దారము. <strong>1931వ సంవత్సరంలో</strong> ఎటువంటి సహజ ముడి పదార్థాలు ఉపయోగించకుండా ఇది తయారైంది.</li>
+                <li><strong>నేల బొగ్గు, నీరు, గాలి</strong> నుండి దీనిని తయారు చేశారు. ఇది మొట్టమొదటి <strong>సంపూర్ణ కృత్రిమ దారం</strong>.</li>
+                <li>నైలాన్ బలమైన, సాగే గుణం గల తేలికపాటి దారం. ఇది మెరుపును కలిగి, ఉతుక్కోవడానికి సులువుగా ఉంటుంది.</li>
+                <li>నైలాన్‌తో తయారైన మేజోళ్ళు, తాళ్లు, గుడారాలు, పళ్ళు తోమే బ్రష్‌లు, కారు సీటు బెల్టులు, నిద్రకు ఉపయోగించే సంచులు, తెరలు మొదలైనవి ఉపయోగిస్తాము.</li>
+                <li>పారాచూట్లు, పర్వతాలు ఎక్కడానికి ఉపయోగించే తాడులు తయారు చేసేంత బలంగా ఉంటుంది. వాస్తవానికి ఒక నైలాన్ దారం <strong>స్టీల్ తీగ కంటే బలమైనది</strong>.</li>
+                <li><strong>నైలాన్ మానియా:</strong> నైలాన్ పట్టు లాగే కనిపిస్తుంది, బలమైనది, మృదువైనది. <strong>1939లో</strong> దీనిని పరిచయం చేసినప్పుడు మనోహరమైన లక్షణాలతో సృష్టించబడ్డ నైలాన్ ఒక సంచలనం లేదా <strong>నైలాన్ మానియా</strong>గా మారింది. రెండో ప్రపంచ యుద్ధం రావడంతో చాలా నైలాన్ పారాచూట్ల తయారీ కోసం మళ్ళించారు. యుద్ధం తర్వాత దుస్తులు ఆగిపోవడం, డిమాండ్‌కు తగ్గ సరఫరా లేకపోవడంతో మహిళలు గంటల తరబడి క్యూలో వేచి ఉండేవారు, తరచుగా అల్లర్లు కూడా జరిగేవి.</li>
+            </ul>
+        </li>
+        <li><strong>పాలిస్టర్ (Polyester):</strong>
+            <ul>
+                <li>పాలిస్టర్ తో చేసిన వస్త్రం సులభంగా ముడుచుకుపోదు; ప్రస్ఫుటంగా కనిపిస్తూ ఉతుక్కోవడానికి సులువుగా ఉంటుంది.</li>
+                <li><strong>టెర్లిన్</strong> అనేది ప్రసిద్ధి పొందిన పాలిస్టర్. టెర్లిన్‌ను అతి సన్నటి దారాలుగా చేయవచ్చు, ఇతర దారాల మాదిరిగా ఉతకవచ్చు/నేయవచ్చు.</li>
+                <li><strong>PET (పాలి ఇథిలీన్ టెరాప్తలేట్)</strong> అనేది పాలిస్టర్ యొక్క ముఖ్య రూపం. బియ్యం, పంచదార నిల్వ చేయడానికి PET బాటిల్స్, PET జార్లు, సీసాలు, వంట పరికరాలు, ఫిల్ములు, తీగలు వంటి వస్తువుల తయారీలో PET ఉపయోగిస్తారు.</li>
+                <li><strong>ఎస్టర్</strong> అనే పునరావృత రసాయన యూనిట్ల వలన ఏర్పడినది పాలిస్టర్. ఎస్టర్ అంటే <strong>పండ్లకు వాసన ఇచ్చే రసాయనం</strong>.</li>
+                <li><strong>పాలికాట్</strong> = పాలిస్టర్ + నూలు మిశ్రమం.</li>
+                <li><strong>పాలీఊల్</strong> = పాలిస్టర్ + ఊలు మిశ్రమం (టెర్రీకాట్ వంటివి కూడా ఉంటాయి).</li>
+            </ul>
+        </li>
+        <li><strong>ఆక్రిలిక్ (Acrylic):</strong>
+            <ul>
+                <li>శీతాకాలంలో వేసుకునే చలి కోట్లు, శాలువాలు చాలావరకు సహజ ఊలు నుంచి తయారుచేసినవి కావు; ఇవి <strong>ఆక్రిలిక్</strong> అనే దారంతో తయారు చేస్తారు.</li>
+                <li>సహజ వనరుల నుండి లభించే ఖరీదైన ఊలు కంటే ఆక్రిలిక్ చాలా చౌకైనది మరియు అనేక రంగులలో లభిస్తుంది.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>3. కృత్రిమ దారాల లక్షణాలు & ప్రతికూలతలు</h2>
+    <ul>
+        <li>కృత్రిమ దారాలు <strong>పెట్రోకెమికల్స్</strong> అనబడే పెట్రోలియం నుండి లభించే పదార్థాలను అనేక ప్రక్రియలకు గురి చేయడం ద్వారా తయారు చేస్తారు.</li>
+        <li><strong>లక్షణాలు:</strong> త్వరగా ఆరిపోతాయి, మన్నికైనవి, చౌకగా దొరుకుతాయి, ఎప్పుడు కావాలన్నా లభిస్తాయి, సులభంగా వాడుకోవచ్చు.</li>
+        <li>వివిధ రకాల దారాలు వాటి బలం, నీటిని పీల్చుకునే సామర్థ్యం, మండే స్వభావం, ఖరీదు, మన్నిక మొదలైన వాటి పరంగా ఒకదానికొకటి భిన్నంగా ఉంటాయి.</li>
+        <li><strong>ప్రతికూలత:</strong> వేడి చేస్తే కృత్రిమ దారాలు కరుగుతాయి. ఈ బట్టలకు మంట అంటుకుంటే వస్త్రం కరిగి ధరించిన వ్యక్తి శరీరానికి అతుక్కుంటుంది. కావున <strong>వంట గదిలో లేదా ప్రయోగశాలలో కృత్రిమ వస్త్రాలు ధరించకూడదు</strong>.</li>
+        <li>కృత్రిమ దారాలు తాడులు, బకెట్లు, సామాగ్రి, పాత్రలు మొదలుకొని విమానాలు, ఓడలు, రోదసీనౌకలు, ఆరోగ్య సంరక్షణ వరకు అనేక ఉపయోగాలను కలిగి ఉన్నాయి.</li>
+    </ul>
+
+    <h2>4. ప్లాస్టిక్‌లు మరియు రకాలు</h2>
+    <ul>
+        <li>కృత్రిమ దారాల మాదిరిగానే <strong>ప్లాస్టిక్</strong> కూడా ఒక <strong>పాలిమర్</strong>.</li>
+        <li>అన్ని రకాల ప్లాస్టిక్‌లలో యూనిట్ల అమరిక ఒకే రకంగా ఉండదు: కొన్ని <strong>సరళరేఖీయంగా</strong> (రేఖీయంగా), మరికొన్ని <strong>అడ్డంగా జత చేయబడిన (క్రాస్-లింక్డ్)</strong> అమరికను కలిగి ఉంటాయి.</li>
+        <li>ప్లాస్టిక్‌ను తిరిగి వాడవచ్చు, రంగు వేయవచ్చు, కరిగించవచ్చు, చుట్టలుగా చుట్టవచ్చు లేదా తీగలుగా తయారు చేయవచ్చు.</li>
+        <li><strong>పాలిథిన్ (పాలి + ఇథీన్):</strong> ప్లాస్టిక్‌కు ఉదాహరణ; సాధారణ పాలిథిన్ సంచుల తయారీకి ఉపయోగిస్తారు.</li>
+        <li>కొన్ని ప్లాస్టిక్ వస్తువులు సులువుగా వంచగలిగినప్పటికీ బలవంతంగా వంచినప్పుడు విరిగిపోతాయి. ప్లాస్టిక్ బాటిల్‌లో వేడినీరు పోసినప్పుడు దాని రూపం మారుతుంది.</li>
+        <li><strong>ధర్మోప్లాస్టిక్‌లు (Thermoplastics):</strong> వేడి చేసినప్పుడు రూపం కోల్పోయి వంచడానికి వీలయ్యే ప్లాస్టిక్‌లు.
+            <ul>
+                <li>ఉదాహరణలు: <strong>పాలిథిన్, PVC</strong>.</li>
+                <li>ఉపయోగాలు: ఆట వస్తువులు, దువ్వెనలు, రకరకాల పాత్రల తయారీ.</li>
+            </ul>
+        </li>
+        <li><strong>ధర్మోసెట్టింగ్ ప్లాస్టిక్‌లు (Thermosetting Plastics):</strong> ఒక రూపం మలచిన తర్వాత వాటిని వేడి చేసినప్పటికీ మెత్తబడని ప్లాస్టిక్‌లు.
+            <ul>
+                <li><strong>బేకలైట్:</strong> అధమ ఉష్ణ, విద్యుత్ వాహకత్వం కలిగి ఉంటుంది. విద్యుత్ స్విచ్చులు, వివిధ రకాల వంట పాత్రల పిడుల తయారీలో ఉపయోగిస్తారు.</li>
+                <li><strong>మెలమైన్:</strong> బహుళ ప్రయోజనకర పదార్థం. మంటను నిరోధించడమే కాదు ఇతర ప్లాస్టిక్‌ల కంటే ఎక్కువ వేడిని తట్టుకోగలదు. ఫ్లోర్ టైల్స్, వంటసామాగ్రి, మంటను నిరోధించే బట్టల తయారీకి ఉపయోగిస్తారు.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>5. ప్లాస్టిక్ ధర్మాలు మరియు ఉపయోగాలు</h2>
+    <ul>
+        <li>ప్లాస్టిక్‌లు తేలికైనవి, చౌకైనవి, దృఢమైనవి, బలమైనవి, మన్నికైనవి, సులభంగా వాడుకోతగినవి.</li>
+        <li>లోహాలతో పోలిస్తే తేలికగా ఉండటం వల్ల <strong>కారులు, విమానాలు, అంతరిక్ష నౌకల</strong> తయారీలో ఉపయోగిస్తున్నారు.</li>
+        <li><strong>చర్యాశీలత లేనివి:</strong> గాలిలో తేమ వలన ఇనుము వంటి లోహాలు తుప్పు పడతాయి; కానీ గాలి, నీటితో ప్లాస్టిక్‌లు చర్య జరపవు, తొందరగా క్షయం పొందవు. అనేక రసాయనాలను నిల్వ చేయడానికి ఉపయోగిస్తారు.</li>
+        <li><strong>అధమ ఉష్ణ, విద్యుత్ వాహకాలు:</strong> విద్యుత్ తీగలకు తొడుగులుగా, స్క్రూ డ్రైవర్లకు పిడులుగా ప్లాస్టిక్ వాడతారు.</li>
+        <li>ఆరోగ్య సంరక్షణ పరిశ్రమలో విస్తృతంగా వాడతారు. <strong>మైక్రోఓవెన్‌లో</strong> ప్రత్యేక ప్లాస్టిక్ సామాగ్రి ఉపయోగిస్తారు (ఆహారం ఉడుకుతుంది కానీ ప్లాస్టిక్ పాత్ర ప్రభావితం కాదు).</li>
+        <li><strong>టెఫ్లాన్:</strong> నూనె, నీరు అంటుకోని ప్రత్యేకమైన ప్లాస్టిక్. వంట పాత్రలకు పదార్థం అంటుకోని పూత వేయడానికి ఉపయోగిస్తారు.</li>
+        <li><strong>మెలమైన్ ప్లాస్టిక్ పూతతో</strong> చేసిన అగ్నిమాపక సిబ్బంది దుస్తులు మంటకు నిరోధకంగా తయారవడం ఆసక్తికరం.</li>
+    </ul>
+
+    <h2>6. జీవ విచ్ఛిన్నం & పర్యావరణ ప్రభావం</h2>
+    <ul>
+        <li><strong>జీవ విచ్ఛిన్నం చెందే పదార్థాలు:</strong> బ్యాక్టీరియా చేత సహజ ప్రక్రియ ద్వారా సులువుగా విచ్ఛిన్నం చెందే పదార్థాలు.</li>
+        <li><strong>జీవ విచ్ఛిన్నం కాని పదార్థాలు:</strong> సహజ ప్రక్రియ ద్వారా జీవ విచ్ఛిన్నం చెందని పదార్థాలు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>వ్యర్థం</th>
+                <th>జీవ విచ్ఛిన్నం కావడానికి పట్టే సమయం</th>
+                <th>పదార్థం రకం</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>కూరగాయలు, పండ్ల తొక్కలు, మిగిలిన ఆహారపదార్థాలు</td>
+                <td>1 నుంచి 2 వారాలు</td>
+                <td>జీవవిచ్ఛిన్నం అయ్యేవి</td>
+            </tr>
+            <tr>
+                <td>కాగితం</td>
+                <td>10 నుంచి 30 రోజులు</td>
+                <td>జీవవిచ్ఛిన్నం అయ్యేవి</td>
+            </tr>
+            <tr>
+                <td>నూలు వస్త్రం</td>
+                <td>2 నుంచి 5 నెలలు</td>
+                <td>జీవవిచ్ఛిన్నం అయ్యేవి</td>
+            </tr>
+            <tr>
+                <td>కలప</td>
+                <td>10 నుంచి 15 సంవత్సరాలు</td>
+                <td>జీవవిచ్ఛిన్నం అయ్యేవి</td>
+            </tr>
+            <tr>
+                <td>ఊలు దుస్తులు</td>
+                <td>సుమారు ఒక సంవత్సరం</td>
+                <td>జీవవిచ్ఛిన్నం అయ్యేవి</td>
+            </tr>
+            <tr>
+                <td>టిన్, అల్యూమినియం, ఇతర లోహపాత్రలు</td>
+                <td>100 నుంచి 500 సంవత్సరాలు</td>
+                <td>జీవవిచ్ఛిన్నం కానివి</td>
+            </tr>
+            <tr>
+                <td>ప్లాస్టిక్ సంచులు</td>
+                <td>చాలా సంవత్సరాలు</td>
+                <td>జీవవిచ్ఛిన్నం కానివి</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <h2>7. పర్యావరణ పరిరక్షణ & 5R నియమాలు</h2>
+        <ul>
+            <li>ప్లాస్టిక్ వ్యర్థాలు పర్యావరణానికి మంచివి కావు. మండించినప్పుడు <strong>విష వాయువులను</strong> విడుదల చేస్తాయి.</li>
+            <li>వీలైనంతవరకు ప్లాస్టిక్‌ను ఉపయోగించడం మానుకోవాలి. షాపింగ్‌కు వెళ్లేటప్పుడు <strong>నూలు లేదా జనపనార సంచులను</strong> వినియోగించాలి.</li>
+            <li>జీవ విచ్ఛిన్నం అయ్యే, కాని వ్యర్థాలను వేరువేరుగా సేకరించి విడివిడిగా పారవేయాలి. ప్లాస్టిక్ సంచులను రహదారులు, నీటి వనరుల మీద విసరవద్దు.</li>
+            <li>చాలా ధర్మోప్లాస్టిక్‌లు రీసైకిల్ చేయడానికి అనుకూలం; అయితే రీసైక్లింగ్ ప్రక్రియలో వివిధ రంగు కారకాలను జోడిస్తారు కాబట్టి వాటిని <strong>ఆహార నిల్వకు వాడకూడదు</strong>.</li>
+            <li><strong>బాధ్యత గల పౌరుడిగా 5R నియమాలు:</strong>
+                <ol>
+                    <li>తగ్గించడం (<strong>Reduce</strong>)</li>
+                    <li>తిరిగి ఉపయోగించడం (<strong>Reuse</strong>)</li>
+                    <li>అనుకూలంగా తయారు చేసుకోవడం (<strong>Recycle</strong>)</li>
+                    <li>తిరిగి పొందడం (<strong>Recover</strong>)</li>
+                    <li>తిరస్కరించడం (<strong>Refuse</strong>)</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>

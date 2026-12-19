@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>నేల బొగ్గు - పెట్రోలియం - 8వ తరగతి ఫిజిక్స్</title>
+    <!-- Google Fonts: Mandali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mandali&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --heading-color: #1a5276;
+            --subheading-color: #2980b9;
+            --strong-color: #c0392b;
+            --border-color: #e0e0e0;
+            --table-header-bg: #2980b9;
+            --table-header-text: #ffffff;
+            --table-row-alt: #f9f9f9;
+            --toggle-bg: #ccc;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --accent-bg: #eaf2f8;
+            --accent-border: #3498db;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --heading-color: #64b5f6;
+            --subheading-color: #81c784;
+            --strong-color: #ffb74d;
+            --border-color: #333333;
+            --table-header-bg: #1f4e78;
+            --table-header-text: #ffffff;
+            --table-row-alt: #252525;
+            --toggle-bg: #2196F3;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            --accent-bg: #1c2833;
+            --accent-border: #5dade2;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Mandali', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: var(--heading-color);
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        /* Toggle Switch Styling */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 28px;
+            position: relative;
+            width: 54px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 20px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 20px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2196F3;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        h2 {
+            color: var(--subheading-color);
+            border-left: 5px solid var(--subheading-color);
+            padding-left: 12px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: var(--strong-color);
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: var(--accent-bg);
+            border-left: 5px solid var(--accent-border);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: var(--table-header-text);
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            body {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>నేల బొగ్గు - పెట్రోలియం</h1>
+        <div class="theme-switch-wrapper">
+            <span id="mode-label"></span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <div class="slider"></div>
+            </label>
+        </div>
+    </header>
+
+    <h2>1. సహజ వనరులు మరియు రకాలు</h2>
+    <ul>
+        <li>మనం మన ప్రాథమిక అవసరాల కోసం అనేక రకాల పదార్థాలు ఉపయోగిస్తాము. వీటిలో కొన్ని ప్రకృతి సిద్ధంగా దొరికేవి, మరికొన్ని మానవ ప్రయత్నాల ద్వారా తయారు చేయబడతాయి.</li>
+        <li>గాలి, నీరు, నేల, ఖనిజ లవణాలు ప్రకృతి నుండి లభిస్తాయి కాబట్టి వీటిని <strong>సహజ వనరులు</strong> అంటారు.</li>
+        <li>లభ్యత దృష్ట్యా సహజ వనరులను రెండు రకాలుగా వర్గీకరించవచ్చు:
+            <ul>
+                <li><strong>తరగని సహజ వనరులు:</strong> ప్రకృతిలో అపరిమిత పరిమాణంలో ఉంటాయి. మానవ కార్యకలాపాల వలన తరిగిపోవు (ఉదా: <strong>సూర్యరశ్మి, గాలి</strong>).</li>
+                <li><strong>తరిగిపోయే సహజ వనరులు:</strong> ప్రకృతిలో పరిమితంగా ఉంటాయి. మానవ కార్యకలాపాల ద్వారా తరిగిపోవచ్చు (ఉదా: <strong>అడవులు, వన్యప్రాణులు, ఖనిజాలు, నేల బొగ్గు, పెట్రోలియం, సహజవాయువు</strong>).</li>
+            </ul>
+        </li>
+        <li>బొగ్గు, పెట్రోలియం, సహజవాయువులు జీవుల మృత అవశేషాల నుండి తయారయ్యాయి కాబట్టి వీటిని <strong>శిలాజ ఇంధనాలు</strong> అంటారు.</li>
+    </ul>
+
+    <h2>2. నేల బొగ్గు (Coal) మరియు దాని ఉత్పత్తులు</h2>
+    <ul>
+        <li>నేల బొగ్గు రాయిలా గట్టిగా, నలుపు రంగులో ఉంటుంది. ఆహారాన్ని వండడానికి ఉపయోగించే ఇంధనాలలో ఇది ఒకటి.</li>
+        <li>పూర్వం రైలు ఇంజన్లలో నీటి ఆవిరిని ఉత్పత్తి చేసి ఇంజను నడపడానికి ఉపయోగించేవారు. ప్రస్తుతం <strong>థర్మల్ పవర్ స్టేషన్లలో</strong> విద్యుత్ ఉత్పత్తి చేయడానికి, వివిధ పరిశ్రమలలో ఇంధనంగా ఉపయోగిస్తారు.</li>
+        <li><strong>కార్బోనైజేషన్:</strong> సుమారు <strong>300 మిలియన్ల సంవత్సరాల</strong> క్రితం భూమి లోతట్టు, చిత్తడి ప్రాంతాలలో దట్టమైన అడవులు వరదల వలన భూమిలోనికి కూరుకుపోయాయి. భూమి లోపలికి పోయే కొద్దీ ఉష్ణోగ్రత, పీడనం పెరగడం వలన చనిపోయిన మొక్కలు నెమ్మదిగా నేల బొగ్గుగా మారాయి. నేల బొగ్గులో ప్రధానంగా కార్బన్ ఉన్నందున వృక్ష సంపద నెమ్మదిగా నేల బొగ్గుగా మారే ప్రక్రియను <strong>కార్బోనైజేషన్</strong> అంటారు.</li>
+        <li>గాలిలో వేడి చేసినప్పుడు నేల బొగ్గు ప్రధానంగా <strong>కార్బన్ డయాక్సైడ్</strong> వాయువును ఉత్పత్తి చేస్తుంది.</li>
+        <li>నేల బొగ్గును పారిశ్రామికంగా శుద్ధి చేయడం ద్వారా <strong>కోక్, కోల్ తార్, కోల్ గ్యాస్</strong> వంటి ఉపయుక్తమైన పదార్థాలు తయారు చేస్తారు:
+            <ul>
+                <li><strong>కోక్:</strong> దృఢమైన, నల్లని సచ్ఛిద్ర పదార్థం. కార్బన్ యొక్క దాదాపు స్వచ్ఛమైన రూపం. స్టీలు తయారీలోనూ, పలు లోహాల సంగ్రహణలోనూ ఉపయోగిస్తారు.</li>
+                <li><strong>కోల్ తార్:</strong> దుర్వాసన గల నల్లని చిక్కనైన ద్రవం; దాదాపు <strong>200 పదార్థాల మిశ్రమం</strong>. కృత్రిమ అద్దకాలు, ఔషధాలు, పేలుడు పదార్థాలు, పరిమళ ద్రవ్యాలు, ప్లాస్టిక్‌లు, పెయింట్లు, ఫోటోగ్రాఫిక్ పదార్థాలు, ఇంటి పైకప్పు పదార్థాలు, మాత్‌లు/కీటకాలను తరిమివేసే <strong>నాఫ్తలీన్ ఉండల</strong> తయారీలో వాడతారు. ఈ రోజుల్లో రోడ్లు వేయడానికి కోల్ తార్ బదులు <strong>బిటుమెన్</strong> అనే పెట్రోలియం ఉత్పత్తిని ఉపయోగిస్తున్నారు.</li>
+                <li><strong>కోల్ గ్యాస్:</strong> నేల బొగ్గు నుండి కోక్‌ను పొందే సంగ్రహణ ప్రక్రియలో ఉత్పత్తి అవుతుంది. కర్మాగారాలలో ఇంధనంగా వాడతారు. వీధి దీపాలను వెలిగించడానికి మొదటిసారిగా <strong>1810లో లండన్‌లో</strong>, <strong>1820లో న్యూయార్క్‌లో</strong> ఉపయోగించారు. ప్రస్తుతం కాంతి జనకంగా కంటే <strong>ఉష్ణ జనకంగా</strong> ఎక్కువగా ఉపయోగిస్తున్నారు.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>3. పెట్రోలియం (Petroleum) మరియు శుద్ధి</h2>
+    <ul>
+        <li>పెట్రోలియం అనే సహజ వనరు నుండి <strong>పెట్రోల్</strong> (మోటార్ సైకిళ్లు, స్కూటర్లు, కార్ల వంటి తేలికపాటి వాహనాలకు) మరియు <strong>డీజిల్</strong> (ట్రక్కులు, ట్రాక్టర్ల వంటి భారీ వాహనాలకు) లభిస్తాయి.</li>
+        <li>పెట్రోలియం అనే పదం <strong>పెట్రా (రాక్)</strong>, <strong>ఓలియం (నూనె)</strong> నుండి ఉద్భవించింది; దీనిని భూమి కింద ఉన్న రాళ్ల మధ్య నుండి వెలికి తీస్తారు.</li>
+        <li><strong>ఏర్పడే విధానం:</strong> సముద్రంలో నివసించే జీవులు చనిపోయాక వాటి అవశేషాలు అడుగుభాగానికి చేరుకుని ఇసుక, మట్టి పొరలతో కప్పబడతాయి. కొన్ని మిలియన్ సంవత్సరాల పాటు గాలి లేకపోవడం, అధిక ఉష్ణోగ్రత, అధిక పీడనం చేత ఇవి పెట్రోలియం, సహజవాయువులుగా రూపాంతరం చెందాయి.</li>
+        <li>చమురు, వాయువు నీటి కంటే తేలికైనవి కాబట్టి నీటితో కలవవు; <strong>పెట్రోలియం ఆయిల్ మరియు గ్యాస్ పొర నీటి పైన</strong> ఉంటుంది.</li>
+        <li>ప్రపంచంలోనే మొట్టమొదటి చమురు బావిని <strong>1859లో అమెరికాలోని పెన్సిల్వేనియాలో</strong> తవ్వారు. 8 సంవత్సరాల తర్వాత <strong>1867లో అస్సాంలోని మకుమ్‌లో</strong> చమురు గుర్తించారు.</li>
+        <li>భారతదేశంలో <strong>అస్సాం, గుజరాత్, ముంబై హై, గోదావరి, కృష్ణ పరివాహక ప్రాంతాలలో</strong> చమురు లభిస్తుంది.</li>
+        <li><strong>పెట్రోలియం శుద్ధి:</strong> పెట్రోలియం ముదురు రంగు, జిడ్డుగా, దుర్వాసన కలిగి ఉండే ద్రవం. దీని వివిధ అనుఘటకాలు (అంశీభూతాలను) శుద్ధి కర్మాగారంలో వేరు చేయడాన్ని <strong>పెట్రోలియం శుద్ధి</strong> అంటారు.</li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>పెట్రోలియం అంశీభూతం</th>
+                <th>ఉపయోగాలు</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>ద్రవరూప పెట్రోలియం గ్యాస్ (LPG)</strong></td>
+                <td>గృహాలు మరియు పరిశ్రమలకు ఇంధనం</td>
+            </tr>
+            <tr>
+                <td><strong>పెట్రోలు</strong></td>
+                <td>మోటారు ఇంధనం, విమాన ఇంధనం, డ్రై క్లీనింగ్ ద్రావణి</td>
+            </tr>
+            <tr>
+                <td><strong>కిరోసిన్</strong></td>
+                <td>స్టవ్‌లు, దీపాలు, జెట్ విమానాలలో ఇంధనం</td>
+            </tr>
+            <tr>
+                <td><strong>డీజిల్</strong></td>
+                <td>భారీ మోటారు వాహనాలకు ఇంధనం, విద్యుత్ జనరేటర్లలో</td>
+            </tr>
+            <tr>
+                <td><strong>కందెనలు</strong></td>
+                <td>తలాల మధ్య ఘర్షణను తగ్గించడానికి</td>
+            </tr>
+            <tr>
+                <td><strong>పారాఫిన్ మైనం</strong></td>
+                <td>లేపనాలు, కొవ్వొత్తులు, వాసెలిన్ తయారీ</td>
+            </tr>
+            <tr>
+                <td><strong>బిటుమెన్</strong></td>
+                <td>పెయింట్స్, రోడ్ల ఉపరితలాలు వేయడానికి</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <ul>
+        <li><strong>పెట్రోకెమికల్స్:</strong> పెట్రోలియం, సహజవాయువు నుండి లభించే ఉపయోగకరమైన పదార్థాలు. వీటిని డిటర్జెంట్లు, కృత్రిమ దారాలు (పాలిస్టర్, నైలాన్, అక్రలిక్), పాలిథిన్ మరియు ఇతర మానవ నిర్మిత ప్లాస్టిక్‌ల తయారీలో ఉపయోగిస్తారు.</li>
+        <li>సహజ వాయువు నుండి పొందిన <strong>హైడ్రోజన్ వాయువు</strong> ఎరువుల తయారీలో ఉపయోగిస్తారు.</li>
+        <li>వాణిజ్య ప్రాముఖ్యత కారణంగా పెట్రోలియంను <strong>నల్ల బంగారం</strong> అని పిలుస్తారు.</li>
+    </ul>
+
+    <h2>4. సహజవాయువు (Natural Gas) & CNG</h2>
+    <ul>
+        <li>సహజవాయువు చాలా ముఖ్యమైన శిలాజ ఇంధనం; దీనిని పైపుల ద్వారా రవాణా చేయడం సులభం.</li>
+        <li>అధిక పీడనం వద్ద <strong>సంపీడ్య సహజవాయువు (CNG)</strong>గా నిల్వ చేస్తారు. ఇది విద్యుత్ ఉత్పత్తికి, తక్కువ కాలుష్యాన్ని కలిగిస్తుంది కాబట్టి రవాణా వాహనాలకు ఇంధనంగా ఉపయోగపడుతుంది.</li>
+        <li><strong>CNG స్వచ్ఛమైన ఇంధనం.</strong> గొట్టాల ద్వారా సరఫరా చేయబడి గృహాలు, కర్మాగారాలలో నేరుగా మండడం దీని ప్రయోజనం (ఢిల్లీలోని కొన్ని ప్రాంతాలు, గుజరాత్‌లోని వడోదర మొదలైన చోట్ల ఉంది).</li>
+        <li>అనేక రసాయనాలు, ఎరువుల తయారీకి ముడి పదార్థంగా ఉపయోగిస్తారు.</li>
+        <li>భారతదేశంలో <strong>త్రిపుర, రాజస్థాన్, మహారాష్ట్ర, కృష్ణ-గోదావరి డెల్టాలలో</strong> సహజవాయువు కనుగొనబడింది.</li>
+    </ul>
+
+    <div class="highlight-box">
+        <h2>5. సంరక్షణ & PCRA సలహాలు</h2>
+        <ul>
+            <li>చనిపోయిన జీవుల నుండి ప్రయోగశాలలో బొగ్గు, పెట్రోలియం, సహజవాయువులను తయారు చేయలేము (చాలా నెమ్మదిగా జరిగే ప్రక్రియ; అవసరమైన పరిస్థితులు సృష్టించలేము).</li>
+            <li>వీటిని అధికంగా వాడటం వలన <strong>గ్లోబల్ వార్మింగ్</strong> పెరుగుతుంది. వాడకం తగ్గించడం వల్ల మెరుగైన పర్యావరణం, ఎక్కువ కాలం లభ్యత సాధ్యమవుతాయి.</li>
+            <li><strong>పెట్రోలియం కన్జర్వేషన్ రీసెర్చ్ అసోసియేషన్ (PCRA) సలహాలు:</strong>
+                <ul>
+                    <li>వీలైనంతవరకు స్థిరమైన, మితమైన వేగంతో ప్రయాణించండి.</li>
+                    <li>ట్రాఫిక్ లైట్ల వద్ద లేదా వేచి ఉండాల్సిన ప్రదేశంలో ఇంజనును ఆపివేయండి.</li>
+                    <li>టైరు పీడనం తగినంతగా ఉందని నిర్ధారించుకోండి.</li>
+                    <li>వాహనం నిర్వహణ క్రమం తప్పకుండా జరిగేటట్లు చూడండి.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+    const currentTheme = localStorage.getItem('theme');
+
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        if (currentTheme === 'dark') {
+            toggleSwitch.checked = true;
+        }
+    }
+
+    function switchTheme(e) {
+        if (e.target.checked) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+        }
+    }
+
+    toggleSwitch.addEventListener('change', switchTheme, false);
+</script>
+
+</body>
+</html>
